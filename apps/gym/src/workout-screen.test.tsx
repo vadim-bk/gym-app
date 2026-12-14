@@ -1,7 +1,7 @@
 import { check, sampleProgram, type LogDocument, type LogSet } from "@gym/core";
 import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 import { renderGymApp, useFakeFetchStub } from "./test/render-app.js";
 import type { PhoneStore } from "./storage/phone-storage.js";
 import { emptyPhoneData, type PhoneData } from "./storage/types.js";
@@ -83,7 +83,7 @@ it("opens Workout A on the first exercise with today's targets", async () => {
   expect(screen.getByRole("columnheader", { name: "Вага" })).toBeInTheDocument();
   expect(screen.getByRole("columnheader", { name: "Повтори" })).toBeInTheDocument();
   expect(screen.getByText("щоб останні два повтори було складно")).toBeInTheDocument();
-  expect(screen.getByText("Розминка · 20 кг × 20 · 37.5 кг × 12")).toBeInTheDocument();
+  expect(screen.getByText("Розминочний підхід · 20 кг × 20 · 37.5 кг × 12")).toBeInTheDocument();
   expect(screen.getAllByRole("cell", { name: "55 кг" })).toHaveLength(3);
   expect(screen.getAllByRole("cell", { name: "8" })).toHaveLength(3);
   expect(screen.queryByRole("heading", { name: "Вертикальна тяга верхнього блока" })).not.toBeInTheDocument();
@@ -183,6 +183,115 @@ it("shows the previous non-Deload Workout and leaves a Deload out", async () => 
   expect(screen.queryByText(/40 × 8/)).not.toBeInTheDocument();
 });
 
+it("reveals the latest non-Deload Workout, including a drop, when that Workout was skipped or painful", async () => {
+  const program = structuredClone(sampleProgram);
+  program.workouts = [
+    ...program.workouts,
+    {
+      id: "deload-1",
+      label: "D",
+      deload: true,
+      prescriptions: [
+        {
+          id: "deload-1-bench",
+          exerciseId: "bench",
+          setGroups: [
+            {
+              count: 1,
+              reps: 8,
+              weight: 40,
+              role: "working",
+              effort: { kind: "rir", min: 1, max: 2 },
+            },
+          ],
+        },
+      ],
+    },
+  ];
+  const user = userEvent.setup();
+  openApp({
+    ...emptyPhoneData(),
+    programs: [program],
+    exercises: program.exercises,
+    progress: { currentProgramId: program.id, nextWorkoutIndex: 0, lap: 1 },
+    log: [
+      {
+        version: 1,
+        id: "older",
+        date: "2026-11-01",
+        programId: program.id,
+        workoutId: "a1",
+        lap: 1,
+        entries: [
+          {
+            prescriptionId: "a1-bench",
+            exerciseId: "bench",
+            skipped: false,
+            sets: repeated(50, 10, 3),
+          },
+        ],
+      },
+      {
+        version: 1,
+        id: "latest-non-deload",
+        date: "2026-12-01",
+        programId: program.id,
+        workoutId: "a2",
+        lap: 1,
+        entries: [
+          {
+            prescriptionId: "a2-bench",
+            exerciseId: "bench",
+            skipped: true,
+            reason: { kind: "pain", place: "shoulder" },
+            sets: [
+              done(60, 8),
+              {
+                role: "working",
+                prefilledWeight: 62,
+                prefilledReps: 5,
+                actualWeight: null,
+                actualReps: null,
+                skipped: true,
+              },
+              {
+                role: "drop",
+                parentSetIndex: 1,
+                prefilledWeight: 45,
+                prefilledReps: 6,
+                actualWeight: 45,
+                actualReps: 6,
+                skipped: false,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        version: 1,
+        id: "newer-deload",
+        date: "2026-12-10",
+        programId: program.id,
+        workoutId: "deload-1",
+        lap: 1,
+        entries: [
+          {
+            prescriptionId: "deload-1-bench",
+            exerciseId: "bench",
+            skipped: false,
+            sets: [done(40, 8)],
+          },
+        ],
+      },
+    ],
+  });
+
+  await user.click(await screen.findByRole("button", { name: "Минулого разу" }));
+  expect(screen.getByText("60 × 8, 62 × 5, 45 × 6")).toBeInTheDocument();
+  expect(screen.queryByText(/50 × 10/)).not.toBeInTheDocument();
+  expect(screen.queryByText(/40 × 8/)).not.toBeInTheDocument();
+});
+
 it("moves with Далі and opens an exercise from its row", async () => {
   const user = userEvent.setup();
   openApp();
@@ -199,7 +308,7 @@ it("moves with Далі and opens an exercise from its row", async () => {
   await user.click(screen.getByRole("button", { name: /Жим ногами/ }));
 
   expect(await screen.findByRole("heading", { name: "Жим ногами" })).toBeInTheDocument();
-  expect(screen.getByText("Розминка · 2.5 кг × 15")).toBeInTheDocument();
+  expect(screen.getByText("Розминочний підхід · 2.5 кг × 15")).toBeInTheDocument();
 });
 
 it("opens a superset as one block and shows the drop on its parent set", async () => {
@@ -214,6 +323,17 @@ it("opens a superset as one block and shows the drop on its parent set", async (
   expect(within(block).getByRole("rowheader", { name: "Дроп" })).toBeInTheDocument();
   expect(within(block).getByRole("cell", { name: "10 кг" })).toBeInTheDocument();
   expect(within(block).getAllByRole("cell", { name: "6 кг" })).toHaveLength(3);
+});
+
+it("shows Власна вага on a closed bodyweight exercise and a dash when the weight is empty", async () => {
+  openApp();
+
+  expect(await screen.findByRole("button", { name: /Скручення на прес/ })).toHaveTextContent(
+    "Власна вага × 20, Власна вага × 20, Власна вага × 20",
+  );
+  expect(screen.getByRole("button", { name: /Підйом гантелей на біцепс/ })).toHaveTextContent(
+    "— × 12, — × 12, — × 12",
+  );
 });
 
 it("leaves a weight empty when there is no figure and no history", async () => {
@@ -270,7 +390,7 @@ it("opens the summary for untouched exercises and warns when a working set has n
   await user.click(screen.getByRole("button", { name: "Завершити" }));
 
   const dialog = await screen.findByRole("dialog", { name: "Підсумок тренування" });
-  expect(within(dialog).getByText("Є підходи без ваги.")).toBeInTheDocument();
+  expect(within(dialog).getByText("Є Робочий підхід без ваги.")).toBeInTheDocument();
   expect(within(dialog).getAllByRole("button", { name: "Змінити" })).toHaveLength(7);
   expect(within(dialog).getAllByRole("button", { name: "Не виконано" })).toHaveLength(7);
   expect(within(dialog).getAllByText("Як призначено")).toHaveLength(7);
@@ -314,13 +434,35 @@ it("marks an exercise Не виконано in the summary and records it skippe
   expect(bench?.sets[0]).toMatchObject({ actualWeight: 55, actualReps: 8, prefilledWeight: 55, prefilledReps: 8 });
 });
 
+it("saves the Log on the local date when Finish is after local midnight", async () => {
+  vi.stubEnv("TZ", "Europe/Kyiv");
+  try {
+    const user = userEvent.setup();
+    const view = renderGymApp({
+      initial: phoneWithSample(),
+      fetch: useFakeFetchStub(),
+      now: () => new Date("2026-12-14T22:30:00.000Z"),
+    });
+    await screen.findByRole("heading", { name: "Тренування A" });
+    await user.click(screen.getByRole("button", { name: "Завершити" }));
+    const dialog = await screen.findByRole("dialog", { name: "Підсумок тренування" });
+    await user.click(within(dialog).getByRole("button", { name: "Зберегти" }));
+    await screen.findByRole("heading", { name: "Тренування B" });
+
+    const saved = await view.store.read();
+    expect(saved.log[0]?.date).toBe("2026-12-15");
+  } finally {
+    vi.unstubAllEnvs();
+  }
+});
+
 it("finishes sample Workout A untouched, then the next Workout A adds a rep below the top", async () => {
   const user = userEvent.setup();
   const view = openApp();
   await screen.findByRole("heading", { name: "Тренування A" });
   await user.click(screen.getByRole("button", { name: "Завершити" }));
   const dialog = await screen.findByRole("dialog", { name: "Підсумок тренування" });
-  expect(within(dialog).getByText("Є підходи без ваги.")).toBeInTheDocument();
+  expect(within(dialog).getByText("Є Робочий підхід без ваги.")).toBeInTheDocument();
   await user.click(within(dialog).getByRole("button", { name: "Зберегти" }));
 
   expect(await screen.findByRole("heading", { name: "Тренування B" })).toBeInTheDocument();

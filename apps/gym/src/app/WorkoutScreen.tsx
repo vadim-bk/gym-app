@@ -160,7 +160,9 @@ export function WorkoutScreen({ data, refresh, program, workout, onOpenSettings 
               <li key={prescription.id}>
                 <button type="button" className="exercise-row" onClick={() => void commit(draft(unit.id))}>
                   <span className="exercise-name">{exerciseName(data.exercises, prescription.exerciseId)}</span>
-                  <span className="exercise-sets">{entry === undefined ? "" : formatClosedSets(entry)}</span>
+                  <span className="exercise-sets">
+                    {entry === undefined ? "" : formatClosedSets(entry, exerciseById(data.exercises, prescription.exerciseId))}
+                  </span>
                 </button>
               </li>
             );
@@ -308,7 +310,7 @@ function Summary({
     <div className="summary-backdrop">
       <div role="dialog" aria-modal="true" aria-label="Підсумок тренування" className="summary">
         <h2>Підсумок тренування</h2>
-        {hasMissingWeight(entries, exercises) ? <p className="summary-warning">Є підходи без ваги.</p> : null}
+        {hasMissingWeight(entries, exercises) ? <p className="summary-warning">Є Робочий підхід без ваги.</p> : null}
         {skipped.length > 0 ? (
           <ul className="summary-list">
             {skipped.map((entry) => {

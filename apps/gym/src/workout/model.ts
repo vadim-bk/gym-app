@@ -25,7 +25,10 @@ export type WorkoutUnit = {
 };
 
 export function formatWorkoutDate(now: Date): string {
-  return now.toISOString().slice(0, 10);
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
 }
 
 export function workoutUnits(workout: Workout): WorkoutUnit[] {
@@ -121,12 +124,12 @@ export function effortLine(prescription: Prescription): string | null {
 export function formatWarmUpLine(warmUps: SessionTarget[]): string | null {
   if (warmUps.length === 0) return null;
   const parts = warmUps.map((set) => `${formatKg(set.weight)} × ${formatReps(set.reps)}`);
-  return `Розминка · ${parts.join(" · ")}`;
+  return `Розминочний підхід · ${parts.join(" · ")}`;
 }
 
-export function formatClosedSets(entry: SessionEntry): string {
+export function formatClosedSets(entry: SessionEntry, exercise: Exercise | undefined): string {
   return [...entry.sets, ...entry.drops]
-    .map((set) => `${formatPlain(set.actualWeight)} × ${formatReps(set.actualReps)}`)
+    .map((set) => `${formatClosedWeight(exercise, set.actualWeight)} × ${formatReps(set.actualReps)}`)
     .join(", ");
 }
 
@@ -171,10 +174,8 @@ export function lastTimeText(
     const workout = program?.workouts.find((item) => item.id === record.workoutId);
     if (workout === undefined || workout.deload === true) continue;
     const entry = record.entries.find((item) => item.exerciseId === exerciseId);
-    if (entry === undefined || entry.skipped || entry.reason?.kind === "pain") continue;
-    const sets = entry.sets.filter((set) => set.role === "working" && !set.skipped);
-    if (sets.length === 0) continue;
-    return sets
+    if (entry === undefined || entry.sets.length === 0) continue;
+    return entry.sets
       .map((set) => {
         const weight = formatPlain(set.actualWeight ?? set.prefilledWeight);
         const reps = formatReps(set.actualReps ?? set.prefilledReps);
@@ -250,6 +251,11 @@ function logged(entrySkipped: boolean, set: SessionFigures) {
 function formatKg(weight: number | null): string {
   if (weight === null) return "—";
   return `${formatNumber(weight)} кг`;
+}
+
+function formatClosedWeight(exercise: Exercise | undefined, weight: number | null): string {
+  if ((weight === null || weight === 0) && exercise?.equipment === "bodyweight") return "Власна вага";
+  return formatPlain(weight);
 }
 
 function formatPlain(weight: number | null): string {
