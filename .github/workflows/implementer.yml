@@ -3,7 +3,7 @@ name: Factory Implementer
 on:
   issues:
     types: [closed, labeled]
-  pull_request_target:
+  pull_request:
     types: [closed]
   workflow_dispatch:
     inputs:
@@ -27,7 +27,7 @@ jobs:
       github.event_name == 'workflow_dispatch' ||
       (github.event_name == 'issues' && github.event.action == 'closed') ||
       (github.event_name == 'issues' && github.event.action == 'labeled' && github.event.label.name == 'ready-for-agent') ||
-      (github.event_name == 'pull_request_target' && github.event.pull_request.merged == true)
+      (github.event_name == 'pull_request' && github.event.pull_request.merged == true)
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
