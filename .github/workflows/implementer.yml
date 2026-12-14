@@ -1,0 +1,231 @@
+name: Factory Implementer
+
+on:
+  issues:
+    types: [closed, labeled]
+  pull_request:
+    types: [closed]
+  workflow_dispatch:
+    inputs:
+      issue_number:
+        description: "Issue number to implement (optional; defaults to first unblocked ready-for-agent issue)"
+        required: false
+        type: string
+
+concurrency:
+  group: factory-implementer
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  implement:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'issues' && github.event.action == 'closed') ||
+      (github.event_name == 'issues' && github.event.action == 'labeled' && github.event.label.name == 'ready-for-agent') ||
+      (github.event_name == 'pull_request' && github.event.pull_request.merged == true)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Mint GitHub App token
+        id: app_token
+        if: ${{ secrets.FACTORY_APP_ID != '' && secrets.FACTORY_APP_PRIVATE_KEY != '' }}
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ secrets.FACTORY_APP_ID }}
+          private-key: ${{ secrets.FACTORY_APP_PRIVATE_KEY }}
+
+      - name: Resolve active token
+        id: auth
+        run: |
+          if [ -n "${{ steps.app_token.outputs.token }}" ]; then
+            echo "token=${{ steps.app_token.outputs.token }}" >> "$GITHUB_OUTPUT"
+          elif [ -n "${{ secrets.FACTORY_GH_TOKEN }}" ]; then
+            echo "token=${{ secrets.FACTORY_GH_TOKEN }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "token=${{ github.token }}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ steps.auth.outputs.token }}
+          fetch-depth: 0
+
+      - name: Find next unblocked ready-for-agent issue
+        id: pick
+        env:
+          GH_TOKEN: ${{ steps.auth.outputs.token }}
+          REQUESTED_ISSUE: ${{ inputs.issue_number }}
+        run: |
+          node --input-type=module -e '
+            import { execFileSync } from "node:child_process";
+            import fs from "node:fs";
+
+            const issues = JSON.parse(
+              execFileSync("gh", ["issue", "list", "--state", "all", "--limit", "200", "--json", "number,title,body,state,labels"], { encoding: "utf8" })
+            );
+            const prs = JSON.parse(
+              execFileSync("gh", ["pr", "list", "--state", "all", "--limit", "200", "--json", "number,title,body,state,headRefName"], { encoding: "utf8" })
+            );
+
+            const mergedIssueNumbers = new Set();
+            for (const pr of prs.filter((p) => p.state === "MERGED")) {
+              const branchMatch = pr.headRefName.match(/^issue-(\d+)$/);
+              if (branchMatch) mergedIssueNumbers.add(Number(branchMatch[1]));
+              for (const m of (pr.body || "").matchAll(/(?:Closes|Fixes|Resolves)\s+#(\d+)/gi)) {
+                mergedIssueNumbers.add(Number(m[1]));
+              }
+            }
+
+            const closedNumbers = new Set([
+              ...issues.filter((i) => i.state === "CLOSED").map((i) => i.number),
+              ...prs.filter((p) => p.state === "MERGED" || p.state === "CLOSED").map((p) => p.number),
+              ...mergedIssueNumbers,
+            ]);
+
+            const openPrIssueNumbers = new Set();
+            for (const pr of prs.filter((p) => p.state === "OPEN")) {
+              const branchMatch = pr.headRefName.match(/^issue-(\d+)$/);
+              if (branchMatch) openPrIssueNumbers.add(Number(branchMatch[1]));
+              for (const m of (pr.body || "").matchAll(/(?:Closes|Fixes|Resolves)\s+#(\d+)/gi)) {
+                openPrIssueNumbers.add(Number(m[1]));
+              }
+            }
+
+            function isUnblocked(issue) {
+              const line = (issue.body || "").split("\n").find((l) => /\*\*Blocked by:\*\*/i.test(l));
+              if (!line || /none/i.test(line)) return true;
+              const blockers = [...line.matchAll(/#(\d+)/g)].map((m) => Number(m[1]));
+              return blockers.every((n) => closedNumbers.has(n));
+            }
+
+            const requested = process.env.REQUESTED_ISSUE ? Number(process.env.REQUESTED_ISSUE) : null;
+            const candidates = issues
+              .filter((i) => i.state === "OPEN")
+              .filter((i) => {
+                if (requested) return i.number === requested;
+                const names = new Set((i.labels || []).map((l) => l.name));
+                return names.has("ready-for-agent") && !names.has("in-progress") && !names.has("ready-for-human");
+              })
+              .filter((i) => !openPrIssueNumbers.has(i.number))
+              .filter(isUnblocked)
+              .sort((a, b) => a.number - b.number);
+
+            if (candidates.length === 0) {
+              console.log("No unblocked ready-for-agent issue found.");
+              fs.appendFileSync(process.env.GITHUB_OUTPUT, "found=false\n");
+              process.exit(0);
+            }
+
+            const picked = candidates[0];
+            console.log(`Picked issue #${picked.number}: ${picked.title}`);
+            execFileSync("gh", ["issue", "edit", String(picked.number), "--add-label", "in-progress", "--remove-label", "ready-for-agent"]);
+            fs.writeFileSync("/tmp/issue.json", JSON.stringify(picked, null, 2));
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `found=true\nissue_number=${picked.number}\n`);
+          '
+
+      - uses: pnpm/action-setup@v4
+        if: steps.pick.outputs.found == 'true'
+
+      - uses: actions/setup-node@v4
+        if: steps.pick.outputs.found == 'true'
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install workspace dependencies
+        if: steps.pick.outputs.found == 'true'
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Cursor SDK in runner temp
+        if: steps.pick.outputs.found == 'true'
+        run: npm install --prefix "$RUNNER_TEMP/cursor-sdk" @cursor/sdk
+
+      - name: Run Cursor implementer and open draft PR
+        if: steps.pick.outputs.found == 'true'
+        env:
+          GH_TOKEN: ${{ steps.auth.outputs.token }}
+          CURSOR_API_KEY: ${{ secrets.CURSOR_API_KEY }}
+          CURSOR_MODEL: ${{ vars.CURSOR_MODEL || 'composer-2.5' }}
+          NODE_PATH: ${{ runner.temp }}/cursor-sdk/node_modules
+          ISSUE_NUMBER: ${{ steps.pick.outputs.issue_number }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          BRANCH="issue-${ISSUE_NUMBER}"
+          git checkout -B "$BRANCH" origin/main
+
+          on_failure() {
+            gh issue edit "$ISSUE_NUMBER" --remove-label "in-progress" --add-label "ready-for-human"
+            gh issue comment "$ISSUE_NUMBER" --body "Implementer run failed automated checks or execution. See run: ${RUN_URL}"
+          }
+          trap on_failure ERR
+
+          node --input-type=module -e '
+            import fs from "node:fs";
+            import { createRequire } from "node:module";
+            const require = createRequire(process.env.NODE_PATH + "/_index.js");
+            const { Agent, CursorAgentError } = require("@cursor/sdk");
+
+            const issue = JSON.parse(fs.readFileSync("/tmp/issue.json", "utf8"));
+            const prompt = [
+              `Implement GitHub Issue #${issue.number}: ${issue.title}`,
+              "",
+              issue.body,
+              "",
+              "Constraints:",
+              "- Read GLOSSARY.md and PRODUCT.md before editing.",
+              "- Satisfy every checkbox in the issue and keep existing tests green.",
+              "- Run pnpm build, pnpm typecheck, and pnpm test from the root until all three exit 0.",
+              "- Do not add comments or JSDoc unless a reader without it would make a wrong change.",
+              "- Do not run git commit or git push; the runner commits and pushes after verifying checks.",
+            ].join("\n");
+
+            try {
+              const result = await Agent.prompt(prompt, {
+                apiKey: process.env.CURSOR_API_KEY,
+                model: { id: process.env.CURSOR_MODEL || "composer-2.5" },
+                local: { cwd: process.cwd() },
+              });
+              console.log("Cursor implementer status:", result.status);
+              if (result.status === "error") {
+                console.error("Cursor run failed:", result.id);
+                process.exit(2);
+              }
+            } catch (err) {
+              if (err instanceof CursorAgentError) {
+                console.error("Cursor startup failed:", err.message, "retryable=", err.isRetryable);
+                process.exit(1);
+              }
+              throw err;
+            }
+          '
+
+          pnpm build
+          pnpm typecheck
+          pnpm test
+
+          git config user.name "vadim-bk"
+          git config user.email "vadim-bk@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes produced by implementer."
+            exit 1
+          fi
+
+          ISSUE_TITLE=$(node -e 'console.log(JSON.parse(require("fs").readFileSync("/tmp/issue.json","utf8")).title)')
+          git commit -m "$ISSUE_TITLE"
+          git push -u origin "$BRANCH" --force
+
+          PR_URL=$(gh pr create \
+            --draft \
+            --base main \
+            --head "$BRANCH" \
+            --title "$ISSUE_TITLE" \
+            --label "needs-review" \
+            --body "Closes #${ISSUE_NUMBER}")
+          echo "Opened draft PR: $PR_URL"

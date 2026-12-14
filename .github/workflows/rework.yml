@@ -1,0 +1,163 @@
+name: Factory Rework
+
+on:
+  pull_request:
+    types: [labeled]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: "Pull request number to rework"
+        required: true
+        type: string
+
+concurrency:
+  group: factory-pr-${{ github.event.pull_request.number || inputs.pr_number }}
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+jobs:
+  rework:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.action == 'labeled' && github.event.label.name == 'needs-rework')
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Mint GitHub App token
+        id: app_token
+        if: ${{ secrets.FACTORY_APP_ID != '' && secrets.FACTORY_APP_PRIVATE_KEY != '' }}
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ secrets.FACTORY_APP_ID }}
+          private-key: ${{ secrets.FACTORY_APP_PRIVATE_KEY }}
+
+      - name: Resolve active token
+        id: auth
+        run: |
+          if [ -n "${{ steps.app_token.outputs.token }}" ]; then
+            echo "token=${{ steps.app_token.outputs.token }}" >> "$GITHUB_OUTPUT"
+          elif [ -n "${{ secrets.FACTORY_GH_TOKEN }}" ]; then
+            echo "token=${{ secrets.FACTORY_GH_TOKEN }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "token=${{ github.token }}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Fetch PR metadata
+        id: meta
+        env:
+          GH_TOKEN: ${{ steps.auth.outputs.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr_number }}
+        run: |
+          gh pr view "$PR_NUMBER" --json number,title,body,headRefName,comments > /tmp/pr.json
+          HEAD_REF=$(node -e 'console.log(JSON.parse(require("fs").readFileSync("/tmp/pr.json","utf8")).headRefName)')
+          echo "pr_number=$PR_NUMBER" >> "$GITHUB_OUTPUT"
+          echo "head_ref=$HEAD_REF" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.meta.outputs.head_ref }}
+          fetch-depth: 0
+          token: ${{ steps.auth.outputs.token }}
+
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Install Cursor SDK in runner temp
+        run: npm install --prefix "$RUNNER_TEMP/cursor-sdk" @cursor/sdk
+
+      - name: Fix automated review findings and push
+        env:
+          GH_TOKEN: ${{ steps.auth.outputs.token }}
+          CURSOR_API_KEY: ${{ secrets.CURSOR_API_KEY }}
+          CURSOR_MODEL: ${{ vars.CURSOR_MODEL || 'composer-2.5' }}
+          NODE_PATH: ${{ runner.temp }}/cursor-sdk/node_modules
+          PR_NUMBER: ${{ steps.meta.outputs.pr_number }}
+          HEAD_REF: ${{ steps.meta.outputs.head_ref }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+
+          on_failure() {
+            gh pr edit "$PR_NUMBER" --remove-label "needs-rework" --add-label "ready-for-human"
+            gh pr comment "$PR_NUMBER" --body "Rework run failed checks or execution. Handing off to human: ${RUN_URL}"
+          }
+          trap on_failure ERR
+
+          node --input-type=module -e '
+            import fs from "node:fs";
+            import { execFileSync } from "node:child_process";
+            import { createRequire } from "node:module";
+            const require = createRequire(process.env.NODE_PATH + "/_index.js");
+            const { Agent, CursorAgentError } = require("@cursor/sdk");
+
+            const pr = JSON.parse(fs.readFileSync("/tmp/pr.json", "utf8"));
+            const failComments = (pr.comments || []).filter((c) => (c.body || "").includes("### Automated review: FAIL"));
+            if (failComments.length === 0 || failComments.length > 2) {
+              console.error("Invalid rework state; fail count =", failComments.length);
+              process.exit(1);
+            }
+
+            const latestFail = failComments[failComments.length - 1].body;
+            const issueMatch = (pr.body || "").match(/(?:Closes|Fixes|Resolves)\s+#(\d+)/i);
+            const issue = issueMatch
+              ? JSON.parse(execFileSync("gh", ["issue", "view", issueMatch[1], "--json", "number,title,body"], { encoding: "utf8" }))
+              : null;
+
+            const prompt = [
+              `Fix only the findings reported by the automated review on PR #${pr.number}.`,
+              "",
+              "Latest automated review:",
+              latestFail,
+              issue ? `\nOriginating Ticket #${issue.number}:\n${issue.body}` : "",
+              "",
+              "Constraints:",
+              "- Change only what the automated review named.",
+              "- Run pnpm build, pnpm typecheck, and pnpm test from the root until all three exit 0.",
+              "- Do not add comments or JSDoc unless a reader without them would make a wrong change.",
+              "- Do not run git commit or git push; the runner commits and pushes after verifying checks.",
+            ].join("\n");
+
+            try {
+              const result = await Agent.prompt(prompt, {
+                apiKey: process.env.CURSOR_API_KEY,
+                model: { id: process.env.CURSOR_MODEL || "composer-2.5" },
+                local: { cwd: process.cwd() },
+              });
+              if (result.status === "error") {
+                console.error("Cursor rework failed:", result.id);
+                process.exit(2);
+              }
+            } catch (err) {
+              if (err instanceof CursorAgentError) {
+                console.error("Cursor startup failed:", err.message, "retryable=", err.isRetryable);
+                process.exit(1);
+              }
+              throw err;
+            }
+          '
+
+          pnpm build
+          pnpm typecheck
+          pnpm test
+
+          gh pr edit "$PR_NUMBER" --remove-label "needs-rework" --add-label "needs-review"
+
+          git config user.name "vadim-bk"
+          git config user.email "vadim-bk@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes produced by rework."
+            exit 1
+          fi
+
+          git commit -m "Address automated review findings"
+          git push origin "HEAD:${HEAD_REF}"

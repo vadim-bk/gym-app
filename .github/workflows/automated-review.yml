@@ -1,0 +1,180 @@
+name: Factory Automated Review
+
+on:
+  pull_request:
+    types: [opened, synchronize, labeled]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: "Pull request number to review"
+        required: true
+        type: string
+
+concurrency:
+  group: factory-pr-${{ github.event.pull_request.number || inputs.pr_number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+jobs:
+  review:
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.action == 'labeled' && github.event.label.name == 'needs-review') ||
+      ((github.event.action == 'opened' || github.event.action == 'synchronize') &&
+       contains(github.event.pull_request.labels.*.name, 'needs-review'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Mint GitHub App token
+        id: app_token
+        if: ${{ secrets.FACTORY_APP_ID != '' && secrets.FACTORY_APP_PRIVATE_KEY != '' }}
+        uses: actions/create-github-app-token@v1
+        with:
+          app-id: ${{ secrets.FACTORY_APP_ID }}
+          private-key: ${{ secrets.FACTORY_APP_PRIVATE_KEY }}
+
+      - name: Resolve active token
+        id: auth
+        run: |
+          if [ -n "${{ steps.app_token.outputs.token }}" ]; then
+            echo "token=${{ steps.app_token.outputs.token }}" >> "$GITHUB_OUTPUT"
+          elif [ -n "${{ secrets.FACTORY_GH_TOKEN }}" ]; then
+            echo "token=${{ secrets.FACTORY_GH_TOKEN }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "token=${{ github.token }}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Fetch PR metadata
+        id: meta
+        env:
+          GH_TOKEN: ${{ steps.auth.outputs.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr_number }}
+        run: |
+          gh pr view "$PR_NUMBER" --json number,title,body,headRefName,baseRefName,labels,comments > /tmp/pr.json
+          HEAD_REF=$(node -e 'console.log(JSON.parse(require("fs").readFileSync("/tmp/pr.json","utf8")).headRefName)')
+          echo "pr_number=$PR_NUMBER" >> "$GITHUB_OUTPUT"
+          echo "head_ref=$HEAD_REF" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.meta.outputs.head_ref }}
+          fetch-depth: 0
+          token: ${{ steps.auth.outputs.token }}
+
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Run deterministic automated checks
+        id: checks
+        run: |
+          if pnpm build && pnpm typecheck && pnpm test; then
+            echo "passed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "passed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install Cursor SDK in runner temp
+        run: npm install --prefix "$RUNNER_TEMP/cursor-sdk" @cursor/sdk
+
+      - name: Cold review against ticket and repo standards
+        env:
+          GH_TOKEN: ${{ steps.auth.outputs.token }}
+          CURSOR_API_KEY: ${{ secrets.CURSOR_API_KEY }}
+          CURSOR_MODEL: ${{ vars.CURSOR_MODEL || 'composer-2.5' }}
+          NODE_PATH: ${{ runner.temp }}/cursor-sdk/node_modules
+          PR_NUMBER: ${{ steps.meta.outputs.pr_number }}
+          CHECKS_PASSED: ${{ steps.checks.outputs.passed }}
+        run: |
+          git diff origin/main...HEAD > /tmp/pr.diff
+          node --input-type=module -e '
+            import fs from "node:fs";
+            import { execFileSync } from "node:child_process";
+            import { createRequire } from "node:module";
+            const require = createRequire(process.env.NODE_PATH + "/_index.js");
+            const { Agent, CursorAgentError } = require("@cursor/sdk");
+
+            const pr = JSON.parse(fs.readFileSync("/tmp/pr.json", "utf8"));
+            const issueMatch = (pr.body || "").match(/(?:Closes|Fixes|Resolves)\s+#(\d+)/i);
+            const issueNumber = issueMatch ? issueMatch[1] : null;
+            const issue = issueNumber
+              ? JSON.parse(execFileSync("gh", ["issue", "view", issueNumber, "--json", "number,title,body"], { encoding: "utf8" }))
+              : null;
+
+            const prompt = [
+              "You are the cold automated review task for this repository.",
+              `Pull request #${pr.number}: ${pr.title}`,
+              "The full PR diff is saved at /tmp/pr.diff (or run git diff origin/main...HEAD).",
+              `Deterministic checks (build, typecheck, test) passed: ${process.env.CHECKS_PASSED}`,
+              issue ? `\nOriginating Ticket #${issue.number}: ${issue.title}\n${issue.body}` : "",
+              "\nReview axes:",
+              "1. Spec compliance: Does the PR satisfy every checkbox and requirement in the originating ticket?",
+              "2. Standards compliance: Does it follow GLOSSARY.md, PRODUCT.md, external-seam testing, and the comment rule (no comments unless a reader without them would make a wrong change)?",
+              "\nWrite your verdict to /tmp/review-verdict.json with this exact JSON shape:",
+              "{\"verdict\": \"pass\" | \"fail\", \"summary\": \"1-2 sentences\", \"findings\": [\"concrete actionable finding with file:line\"]}",
+              "Do not modify any tracked repository files.",
+            ].join("\n");
+
+            try {
+              const result = await Agent.prompt(prompt, {
+                apiKey: process.env.CURSOR_API_KEY,
+                model: { id: process.env.CURSOR_MODEL || "composer-2.5" },
+                local: { cwd: process.cwd() },
+              });
+              if (result.status === "error") {
+                console.error("Cursor review failed:", result.id);
+                process.exit(2);
+              }
+            } catch (err) {
+              if (err instanceof CursorAgentError) {
+                console.error("Cursor startup failed:", err.message, "retryable=", err.isRetryable);
+                process.exit(1);
+              }
+              throw err;
+            }
+
+            const review = JSON.parse(fs.readFileSync("/tmp/review-verdict.json", "utf8"));
+            const checksPassed = process.env.CHECKS_PASSED === "true";
+            const passed = checksPassed && review.verdict === "pass" && (!review.findings || review.findings.length === 0);
+
+            const priorFails = (pr.comments || []).filter((c) => (c.body || "").includes("### Automated review: FAIL")).length;
+
+            if (passed) {
+              const body = [
+                "### Automated review: PASS",
+                "",
+                review.summary,
+              ].join("\n");
+              execFileSync("gh", ["pr", "comment", String(pr.number), "--body", body]);
+              execFileSync("gh", ["pr", "edit", String(pr.number), "--remove-label", "needs-review", "--remove-label", "needs-rework", "--add-label", "ready-for-human"]);
+              try {
+                execFileSync("gh", ["pr", "ready", String(pr.number)]);
+              } catch {}
+            } else {
+              const findingsList = (review.findings || []).map((f) => `- ${f}`).join("\n");
+              const canRework = priorFails < 2;
+              const body = [
+                `### Automated review: FAIL (attempt ${priorFails + 1}/2)`,
+                "",
+                review.summary,
+                "",
+                findingsList,
+                "",
+                canRework ? "Triggering rework run." : "Rework limit reached; handing off to human review.",
+              ].join("\n");
+              execFileSync("gh", ["pr", "comment", String(pr.number), "--body", body]);
+              if (canRework) {
+                execFileSync("gh", ["pr", "edit", String(pr.number), "--remove-label", "needs-review", "--add-label", "needs-rework"]);
+              } else {
+                execFileSync("gh", ["pr", "edit", String(pr.number), "--remove-label", "needs-review", "--remove-label", "needs-rework", "--add-label", "ready-for-human"]);
+              }
+            }
+          '
