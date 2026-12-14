@@ -430,13 +430,18 @@ function applyPrefill(
   ruleSets: ReplaySet[],
   hasHistory: boolean,
   steppedBack: boolean,
+  isSubstitution: boolean,
 ): SetTarget[] {
   return template.map((slot, i) => {
     const rule = ruleSets[i];
     let weight: number | null = rule?.weight ?? null;
     let reps: number | null = rule?.reps ?? null;
 
-    if (typeof slot.prescriptionWeight === "number") {
+    if (isSubstitution) {
+      if (!hasHistory) {
+        weight = null;
+      }
+    } else if (typeof slot.prescriptionWeight === "number") {
       if (!hasHistory || typeof slot.prescriptionReps === "number") {
         weight = roundWeightDown(exercise, slot.prescriptionWeight);
       }
@@ -529,6 +534,7 @@ export function nextWeight(context: NextWeightContext, options: NextWeightOption
     replayed.sets,
     counted.length > 0,
     replayed.steppedBack,
+    Boolean(context.substitution),
   );
   return {
     warmUps: computeWarmUps(progressionExercise, context.setGroups, working),

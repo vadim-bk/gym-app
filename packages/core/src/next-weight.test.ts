@@ -369,6 +369,25 @@ const cases = [
     expectWorking: [{ weight: 30, reps: 11 }, { weight: 30, reps: 11 }],
   },
   {
+    name: "substitution without substituted exercise history leaves weights empty and keeps prescription reps",
+    exercise: pulldown,
+    substitution: { substitutedExercise: gravitron },
+    setGroups: [working(2, { min: 8, max: 12 }, 40)],
+    prescriptionId: "a1-pull",
+    history: [],
+    workouts: program([
+      {
+        id: "a1",
+        label: "A",
+        prescriptions: [{ id: "a1-pull", exerciseId: "pulldown", setGroups: [working(2, { min: 8, max: 12 }, 40)] }],
+      },
+    ]).workouts,
+    expectWorking: [
+      { weight: null, reps: 8 },
+      { weight: null, reps: 8 },
+    ],
+  },
+  {
     name: "entries older than three months do not count",
     exercise: barbell,
     setGroups: [working(1, { min: 8, max: 12 }, benchWeightRange)],
