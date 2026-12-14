@@ -30,6 +30,21 @@ export async function upsertExercises(env: Env, exercises: Exercise[]): Promise<
   await env.DB.batch(batch);
 }
 
+export async function upsertLogExercises(env: Env, exercises: Exercise[]): Promise<void> {
+  if (exercises.length === 0) return;
+  const now = new Date().toISOString();
+  const statement = env.DB.prepare(
+    `INSERT INTO exercises (id, body, updated_at)
+     VALUES (?, ?, ?)
+     ON CONFLICT(id) DO UPDATE SET
+       body = excluded.body,
+       updated_at = excluded.updated_at
+     WHERE json_extract(exercises.body, '$.unchecked') = 1`,
+  );
+  const batch = exercises.map((exercise) => statement.bind(exercise.id, JSON.stringify(exercise), now));
+  await env.DB.batch(batch);
+}
+
 export async function acceptProgram(env: Env, program: ProgramDocument): Promise<void> {
   const now = new Date().toISOString();
   await env.DB.prepare(

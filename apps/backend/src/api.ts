@@ -1,6 +1,6 @@
 import type { Env } from "./env.js";
 import { authenticate, requireRole } from "./auth.js";
-import { acceptProgram, readLog, readRestore, upsertExercises, upsertLogRecord } from "./db.js";
+import { acceptProgram, readLog, readRestore, upsertLogExercises, upsertLogRecord } from "./db.js";
 import { parseLogUpload, parseProgram } from "./validate.js";
 
 function json(data: unknown, status = 200): Response {
@@ -36,7 +36,7 @@ export async function handleApi(request: Request, env: Env): Promise<Response> {
     const parsed = parseLogUpload(body);
     if (parsed instanceof Response) return parsed;
     await upsertLogRecord(env, parsed.record);
-    await upsertExercises(env, parsed.exercises);
+    await upsertLogExercises(env, parsed.exercises);
     return new Response(null, { status: 204 });
   }
 
