@@ -1,7 +1,7 @@
 name: Factory Automated Review
 
 on:
-  pull_request:
+  pull_request_target:
     types: [opened, synchronize, labeled]
   workflow_dispatch:
     inputs:
@@ -11,8 +11,8 @@ on:
         type: string
 
 concurrency:
-  group: factory-pr-${{ github.event.pull_request.number || inputs.pr_number }}
-  cancel-in-progress: true
+  group: factory-review-pr-${{ github.event.pull_request.number || inputs.pr_number }}
+  cancel-in-progress: false
 
 permissions:
   contents: read
