@@ -59,9 +59,9 @@ it("shows a Ukrainian error for a bad Program file and keeps the empty home stat
   expect(screen.getByText(/імпортуйте файл Програми/i)).toBeInTheDocument();
 });
 
-it("rejects another format version without changing storage", async () => {
+it("rejects another format version and keeps the empty home state", async () => {
   const user = userEvent.setup();
-  const { store } = renderGymApp({ fetch: useFakeFetchStub() });
+  renderGymApp({ fetch: useFakeFetchStub() });
 
   await waitFor(() => {
     expect(screen.getByRole("button", { name: "Налаштування" })).toBeInTheDocument();
@@ -78,6 +78,7 @@ it("rejects another format version without changing storage", async () => {
   await user.upload(input, file);
 
   expect(await screen.findByRole("alert")).toHaveTextContent(/Непідтримувана версія файлу/);
-  const data = await store.read();
-  expect(data.programs).toHaveLength(0);
+
+  await user.click(screen.getByRole("button", { name: "Назад" }));
+  expect(screen.getByText(/імпортуйте файл Програми/i)).toBeInTheDocument();
 });
