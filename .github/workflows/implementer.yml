@@ -167,12 +167,16 @@ jobs:
               "",
               issue.body,
               "",
-              "Constraints:",
-              "- Read GLOSSARY.md and PRODUCT.md before editing.",
-              "- Satisfy every checkbox in the issue and keep existing tests green.",
-              "- Run pnpm build, pnpm typecheck, and pnpm test from the root until all three exit 0.",
-              "- Do not add comments or JSDoc unless a reader without it would make a wrong change.",
-              "- Do not run git commit or git push; the runner commits and pushes after verifying checks.",
+              "Process (follow these skills in order):",
+              "1. Read GLOSSARY.md, PRODUCT.md, and .github/factory/skills/implement/SKILL.md.",
+              "2. Follow .github/factory/skills/tdd/SKILL.md (with tests.md and mocking.md) and .github/factory/skills/codebase-design/SKILL.md: build in vertical red -> green slices at the seams specified in the issue.",
+              "3. Run typechecking and targeted test files during the loop, then run pnpm build, pnpm typecheck, and pnpm test from the root until all three exit 0.",
+              `4. Read .github/factory/skills/pr/SKILL.md and write the PR description to .pr-body.md in the workspace root (Summary, Evidence with real test output from step 3, Merge Danger), ending with: Closes #${issue.number}`,
+              "",
+              "Headless factory overrides:",
+              "- Use the seams named in the issue without pausing for human confirmation.",
+              "- Keep comments or JSDoc only when a reader without them would make a wrong change.",
+              "- Leave git commit, git push, and cold code-review to the factory workflows (do not commit, push, or run code-review here).",
             ].join("\n");
 
             try {
@@ -193,6 +197,23 @@ jobs:
               }
               throw err;
             }
+          '
+
+          node --input-type=module -e '
+            import fs from "node:fs";
+            const issueNum = process.env.ISSUE_NUMBER;
+            const closeLine = `Closes #${issueNum}`;
+            let body = "";
+            if (fs.existsSync(".pr-body.md")) {
+              body = fs.readFileSync(".pr-body.md", "utf8").trim();
+              fs.unlinkSync(".pr-body.md");
+            }
+            if (!body) {
+              body = closeLine;
+            } else if (!new RegExp(`(?:Closes|Fixes|Resolves)\\s+#${issueNum}\\b`, "i").test(body)) {
+              body = `${body}\n\n${closeLine}`;
+            }
+            fs.writeFileSync("/tmp/pr-body.md", body + "\n");
           '
 
           pnpm build
@@ -217,5 +238,5 @@ jobs:
             --head "$BRANCH" \
             --title "$ISSUE_TITLE" \
             --label "needs-review" \
-            --body "Closes #${ISSUE_NUMBER}")
+            --body-file /tmp/pr-body.md)
           echo "Opened draft PR: $PR_URL"

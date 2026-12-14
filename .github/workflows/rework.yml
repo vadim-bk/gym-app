@@ -106,18 +106,23 @@ jobs:
               ? JSON.parse(execFileSync("gh", ["issue", "view", issueMatch[1], "--json", "number,title,body"], { encoding: "utf8" }))
               : null;
 
+            const closeInstruction = issue ? `, ending with: Closes #${issue.number}` : "";
             const prompt = [
-              `Fix only the findings reported by the automated review on PR #${pr.number}.`,
+              `Fix only the blocking findings reported by the automated review on PR #${pr.number}.`,
               "",
               "Latest automated review:",
               latestFail,
-              issue ? `\nOriginating Ticket #${issue.number}:\n${issue.body}` : "",
+              issue ? `\nOriginating Ticket #${issue.number}: ${issue.title}\n${issue.body}` : "",
               "",
-              "Constraints:",
-              "- Change only what the automated review named.",
-              "- Run pnpm build, pnpm typecheck, and pnpm test from the root until all three exit 0.",
-              "- Do not add comments or JSDoc unless a reader without them would make a wrong change.",
-              "- Do not run git commit or git push; the runner commits and pushes after verifying checks.",
+              "Process:",
+              "1. Read .github/factory/skills/diagnosing-bugs/SKILL.md and .github/factory/skills/tdd/SKILL.md.",
+              "2. Fix only the blocking findings named by the review (leave non-blocking judgement-call smells alone). For each behavioural bug, write a red regression test at the seam first, then apply the minimal fix.",
+              "3. Run pnpm build, pnpm typecheck, and pnpm test from the root until all three exit 0.",
+              `4. Read .github/factory/skills/pr/SKILL.md and write an updated PR description to .pr-body.md in the workspace root reflecting git diff origin/main...HEAD and fresh test output${closeInstruction}.`,
+              "",
+              "Headless factory overrides:",
+              "- Keep comments or JSDoc only when a reader without them would make a wrong change.",
+              "- Leave git commit and git push to the runner.",
             ].join("\n");
 
             try {
@@ -139,11 +144,24 @@ jobs:
             }
           '
 
+          node --input-type=module -e '
+            import fs from "node:fs";
+            if (!fs.existsSync(".pr-body.md")) process.exit(0);
+            const pr = JSON.parse(fs.readFileSync("/tmp/pr.json", "utf8"));
+            const issueMatch = (pr.body || "").match(/(?:Closes|Fixes|Resolves)\s+#(\d+)/i);
+            let body = fs.readFileSync(".pr-body.md", "utf8").trim();
+            fs.unlinkSync(".pr-body.md");
+            if (body) {
+              if (issueMatch && !new RegExp(`(?:Closes|Fixes|Resolves)\\s+#${issueMatch[1]}\\b`, "i").test(body)) {
+                body = `${body}\n\nCloses #${issueMatch[1]}`;
+              }
+              fs.writeFileSync("/tmp/pr-body.md", body + "\n");
+            }
+          '
+
           pnpm build
           pnpm typecheck
           pnpm test
-
-          gh pr edit "$PR_NUMBER" --remove-label "needs-rework" --add-label "needs-review"
 
           git config user.name "vadim-bk"
           git config user.email "vadim-bk@users.noreply.github.com"
@@ -155,3 +173,9 @@ jobs:
 
           git commit -m "Address automated review findings"
           git push origin "HEAD:${HEAD_REF}"
+
+          if [ -f /tmp/pr-body.md ]; then
+            gh pr edit "$PR_NUMBER" --body-file /tmp/pr-body.md --remove-label "needs-rework" --add-label "needs-review"
+          else
+            gh pr edit "$PR_NUMBER" --remove-label "needs-rework" --add-label "needs-review"
+          fi

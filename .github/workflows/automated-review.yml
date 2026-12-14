@@ -75,7 +75,7 @@ jobs:
       - name: Install Cursor SDK in runner temp
         run: npm install --prefix "$RUNNER_TEMP/cursor-sdk" @cursor/sdk
 
-      - name: Cold review against ticket and repo standards
+      - name: Cold two-axis review against ticket and repo standards
         env:
           GH_TOKEN: ${{ steps.app_token.outputs.token }}
           CURSOR_API_KEY: ${{ secrets.CURSOR_API_KEY }}
@@ -84,7 +84,17 @@ jobs:
           PR_NUMBER: ${{ steps.meta.outputs.pr_number }}
           CHECKS_PASSED: ${{ steps.checks.outputs.passed }}
         run: |
+          SKILLS_DIR=".github/factory/skills"
+          if [ ! -d "$SKILLS_DIR" ]; then
+            mkdir -p "$RUNNER_TEMP/factory-skills"
+            git archive origin/main .github/factory/skills | tar -x -C "$RUNNER_TEMP/factory-skills"
+            SKILLS_DIR="$RUNNER_TEMP/factory-skills/.github/factory/skills"
+          fi
+          export SKILLS_DIR
+
           git diff origin/main...HEAD > .pr.diff
+          git log origin/main..HEAD --oneline > .pr-commits.txt
+
           node --input-type=module -e '
             import fs from "node:fs";
             import { execFileSync } from "node:child_process";
@@ -93,55 +103,108 @@ jobs:
             const { Agent, CursorAgentError } = require("@cursor/sdk");
 
             const pr = JSON.parse(fs.readFileSync("/tmp/pr.json", "utf8"));
+            const skillsDir = process.env.SKILLS_DIR;
             const issueMatch = (pr.body || "").match(/(?:Closes|Fixes|Resolves)\s+#(\d+)/i);
             const issueNumber = issueMatch ? issueMatch[1] : null;
             const issue = issueNumber
               ? JSON.parse(execFileSync("gh", ["issue", "view", issueNumber, "--json", "number,title,body"], { encoding: "utf8" }))
               : null;
 
-            const prompt = [
-              "You are the cold automated review task for this repository.",
-              `Pull request #${pr.number}: ${pr.title}`,
-              "The full PR diff is saved at .pr.diff in the workspace root (or run git diff origin/main...HEAD).",
-              `Deterministic checks (build, typecheck, test) passed: ${process.env.CHECKS_PASSED}`,
-              issue ? `\nOriginating Ticket #${issue.number}: ${issue.title}\n${issue.body}` : "",
-              "\nReview axes:",
-              "1. Spec compliance: Does the PR satisfy every checkbox and requirement in the originating ticket?",
-              "2. Standards compliance: Does it follow GLOSSARY.md, PRODUCT.md, external-seam testing, and the comment rule (no comments unless a reader without them would make a wrong change)?",
-              "\nWrite your verdict to .review-verdict.json in the workspace root with this exact JSON shape:",
-              "{\"verdict\": \"pass\" | \"fail\", \"summary\": \"1-2 sentences\", \"findings\": [\"concrete actionable finding with file:line\"]}",
-              "Do not modify any tracked repository files.",
+            const standardsPrompt = [
+              `You are the Standards axis of a cold two-axis code review for PR #${pr.number}: ${pr.title}.`,
+              `Read ${skillsDir}/code-review/SKILL.md (Steps 3 and 4, Standards axis including the Fowler smell baseline), ${skillsDir}/tdd/SKILL.md, GLOSSARY.md, and PRODUCT.md.`,
+              "Inspect the PR diff in .pr.diff and commits in .pr-commits.txt (or run git diff origin/main...HEAD).",
+              "",
+              "Report two distinct lists:",
+              "1. blocking: hard violations of documented repo standards (GLOSSARY.md, PRODUCT.md, test anti-patterns in tdd/SKILL.md, or comments/JSDoc that are unnecessary because the code already states the fact). Cite file:line and the rule.",
+              "2. smells: Fowler baseline smells as labelled judgement calls (non-blocking). Suppress any smell a documented repo standard endorses, and skip anything tooling enforces.",
+              "",
+              "Set verdict to \"fail\" only when blocking is non-empty; otherwise \"pass\".",
+              "Write your result to .review-standards.json in the workspace root with this exact JSON shape:",
+              "{\"verdict\": \"pass\" | \"fail\", \"summary\": \"1 sentence\", \"blocking\": [\"file:line — violation citing rule\"], \"smells\": [\"file:line — possible <Smell>: brief note\"]}",
+              "Leave all tracked repository files untouched.",
             ].join("\n");
 
-            try {
-              const result = await Agent.prompt(prompt, {
-                apiKey: process.env.CURSOR_API_KEY,
-                model: { id: process.env.CURSOR_MODEL || "composer-2.5" },
-                local: { cwd: process.cwd() },
-              });
-              if (result.status === "error") {
-                console.error("Cursor review failed:", result.id);
-                process.exit(2);
+            const specPrompt = [
+              `You are the Spec axis of a cold two-axis code review for PR #${pr.number}: ${pr.title}.`,
+              `Read ${skillsDir}/code-review/SKILL.md (Step 4, Spec axis).`,
+              "Inspect the PR diff in .pr.diff and commits in .pr-commits.txt (or run git diff origin/main...HEAD).",
+              `Deterministic checks (build, typecheck, test) passed: ${process.env.CHECKS_PASSED}`,
+              issue ? `\nOriginating Ticket #${issue.number}: ${issue.title}\n${issue.body}` : "\nNo originating ticket found.",
+              "",
+              "Report every (a) missing or partial requirement, (b) unasked-for behaviour / scope creep, and (c) implemented requirement that looks wrong. Quote the spec line for each finding.",
+              "Set verdict to \"fail\" only when blocking is non-empty; otherwise \"pass\".",
+              "Write your result to .review-spec.json in the workspace root with this exact JSON shape:",
+              "{\"verdict\": \"pass\" | \"fail\", \"summary\": \"1 sentence\", \"blocking\": [\"file:line — finding quoting spec line\"]}",
+              "Leave all tracked repository files untouched.",
+            ].join("\n");
+
+            async function runAxis(prompt, axisName) {
+              try {
+                const result = await Agent.prompt(prompt, {
+                  apiKey: process.env.CURSOR_API_KEY,
+                  model: { id: process.env.CURSOR_MODEL || "composer-2.5" },
+                  local: { cwd: process.cwd() },
+                });
+                if (result.status === "error") {
+                  console.error(`Cursor ${axisName} review failed:`, result.id);
+                  process.exit(2);
+                }
+              } catch (err) {
+                if (err instanceof CursorAgentError) {
+                  console.error(`Cursor ${axisName} startup failed:`, err.message, "retryable=", err.isRetryable);
+                  process.exit(1);
+                }
+                throw err;
               }
-            } catch (err) {
-              if (err instanceof CursorAgentError) {
-                console.error("Cursor startup failed:", err.message, "retryable=", err.isRetryable);
-                process.exit(1);
-              }
-              throw err;
             }
 
-            const review = JSON.parse(fs.readFileSync(".review-verdict.json", "utf8"));
+            await Promise.all([
+              runAxis(standardsPrompt, "standards"),
+              runAxis(specPrompt, "spec"),
+            ]);
+
+            const standards = JSON.parse(fs.readFileSync(".review-standards.json", "utf8"));
+            const spec = JSON.parse(fs.readFileSync(".review-spec.json", "utf8"));
+            const standardsBlocking = standards.blocking || [];
+            const standardsSmells = standards.smells || [];
+            const specBlocking = spec.blocking || [];
+
             const checksPassed = process.env.CHECKS_PASSED === "true";
-            const passed = checksPassed && review.verdict === "pass" && (!review.findings || review.findings.length === 0);
+            const passed =
+              checksPassed &&
+              standards.verdict === "pass" &&
+              spec.verdict === "pass" &&
+              standardsBlocking.length === 0 &&
+              specBlocking.length === 0;
 
             const priorFails = (pr.comments || []).filter((c) => (c.body || "").includes("### Automated review: FAIL")).length;
+            const formatList = (items) => (items.length ? items.map((item) => `- ${item}`).join("\n") : "- None");
+
+            const reportSections = [
+              "## Standards",
+              standards.summary || "",
+              "",
+              "**Blocking violations:**",
+              formatList(standardsBlocking),
+              "",
+              "**Judgement-call smells (non-blocking):**",
+              formatList(standardsSmells),
+              "",
+              "## Spec",
+              spec.summary || "",
+              "",
+              "**Findings:**",
+              formatList(specBlocking),
+              "",
+              `Summary: Standards — ${standardsBlocking.length} blocking, ${standardsSmells.length} smells | Spec — ${specBlocking.length} findings | Checks — ${checksPassed ? "passed" : "failed"}`,
+            ].join("\n");
 
             if (passed) {
               const body = [
                 "### Automated review: PASS",
                 "",
-                review.summary,
+                reportSections,
               ].join("\n");
               execFileSync("gh", ["pr", "comment", String(pr.number), "--body", body]);
               execFileSync("gh", ["pr", "edit", String(pr.number), "--remove-label", "needs-review", "--remove-label", "needs-rework", "--add-label", "ready-for-human"]);
@@ -149,14 +212,11 @@ jobs:
                 execFileSync("gh", ["pr", "ready", String(pr.number)]);
               } catch {}
             } else {
-              const findingsList = (review.findings || []).map((f) => `- ${f}`).join("\n");
               const canRework = priorFails < 2;
               const body = [
                 `### Automated review: FAIL (attempt ${priorFails + 1}/2)`,
                 "",
-                review.summary,
-                "",
-                findingsList,
+                reportSections,
                 "",
                 canRework ? "Triggering rework run." : "Rework limit reached; handing off to human review.",
               ].join("\n");
