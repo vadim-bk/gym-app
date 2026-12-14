@@ -8,13 +8,19 @@
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "vitest run"
+    "test": "vitest run -c vitest.config.ts",
+    "dev": "wrangler dev",
+    "keys": "node dist/keys-cli.js"
   },
   "dependencies": {
     "@gym/core": "workspace:*"
   },
   "devDependencies": {
+    "@cloudflare/vitest-plugin": "^1.11.3",
+    "@cloudflare/workers-types": "^4.20251214.0",
+    "@types/node": "^22.15.32",
     "typescript": "^7.0.2",
-    "vitest": "^5.1.2"
+    "vitest": "^5.1.2",
+    "wrangler": "^4.54.0"
   }
 }
