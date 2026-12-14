@@ -7,33 +7,22 @@ export default defineConfig({
   plugins: [
     react(),
     VitePWA({
-      registerType: "autoUpdate",
+      registerType: "prompt",
       injectRegister: "auto",
       includeAssets: [],
       manifest: {
-        name: "Gym",
-        short_name: "Gym",
-        description: "Застосунок для залу",
+        name: "Тренування",
+        short_name: "Тренування",
         lang: "uk",
         start_url: "/",
         display: "standalone",
         background_color: "#1c1c1e",
         theme_color: "#1c1c1e",
-        icons: [
-          {
-            src: "pwa-192.png",
-            sizes: "192x192",
-            type: "image/png",
-          },
-          {
-            src: "pwa-512.png",
-            sizes: "512x512",
-            type: "image/png",
-          },
-        ],
       },
       workbox: {
         globPatterns: ["**/*.{js,css,html,ico,png,svg,woff2}"],
+        skipWaiting: false,
+        clientsClaim: false,
       },
     }),
   ],
