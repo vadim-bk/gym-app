@@ -657,6 +657,7 @@ it("stall test sees neither", () => {
     ),
   ).toBe(false);
   expect(exerciseStalled(barbell, [{ sets: [{ weight: 50, reps: 9 }] }], { sets: [{ weight: 50, reps: 10 }] })).toBe(true);
+  expect(exerciseStalled(barbell, [{ sets: [{ weight: 50, reps: 11 }] }], { sets: [{ weight: 50, reps: 10 }] })).toBe(false);
 });
 
 it("mapped unchecked exercise counts toward known exercise", () => {

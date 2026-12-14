@@ -573,16 +573,6 @@ export function exerciseStalled(
   programResults: WorkoutResult[],
   baseline: WorkoutResult | null,
 ): boolean {
-  let best = baseline;
-  for (const result of programResults) {
-    if (best === null) {
-      best = result;
-      continue;
-    }
-    if (isBetterResult(exercise, best, result)) {
-      best = result;
-    }
-  }
-  if (best === null) return false;
-  return programResults.every((r) => !isBetterResult(exercise, best!, r));
+  if (baseline === null) return false;
+  return programResults.every((r) => !isBetterResult(exercise, baseline, r));
 }
