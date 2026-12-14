@@ -25,6 +25,7 @@ const barbell = exercise({ id: "bench", equipment: "barbell" });
 const benchWeightRange = { min: 50, max: 100 };
 const dumbbell = exercise({ id: "lat_raise", equipment: "dumbbell" });
 const gravitron = exercise({ id: "gravitron", equipment: "assisted" });
+const pulldown = exercise({ id: "pulldown", equipment: "pin-stack" });
 const bodyweight = exercise({ id: "pushup", equipment: "bodyweight", repsOnly: true });
 const crunch = exercise({ id: "crunch", equipment: "bodyweight" });
 
@@ -76,7 +77,7 @@ function program(workouts: ProgramDocument["workouts"]): ProgramDocument {
     id: "p1",
     name: "Test",
     writtenOn: "2026-01-01",
-    exercises: [barbell, dumbbell, gravitron, bodyweight, crunch],
+    exercises: [barbell, dumbbell, gravitron, pulldown, bodyweight, crunch],
     workouts,
   };
 }
@@ -323,7 +324,32 @@ const cases = [
   },
   {
     name: "substitution result stays on exercise done",
-    exercise: gravitron,
+    exercise: pulldown,
+    setGroups: [working(2, { min: 8, max: 12 }, 30)],
+    prescriptionId: "a1-pull",
+    history: [
+      workoutLog("l1", "2026-11-01", "a1", [
+        logEntry("a1-pull", "gravitron", [workingSet(30, 10, 30, 10), workingSet(30, 10, 30, 10)], {
+          replacedPrescriptionId: "a1-pull",
+        }),
+      ]),
+    ],
+    workouts: program([
+      {
+        id: "a1",
+        label: "A",
+        prescriptions: [{ id: "a1-pull", exerciseId: "pulldown", setGroups: [working(2, { min: 8, max: 12 }, 30)] }],
+      },
+    ]).workouts,
+    expectWorking: [
+      { weight: 30, reps: 8 },
+      { weight: 30, reps: 8 },
+    ],
+  },
+  {
+    name: "substitution keeps prescription sets and reps with substituted history weights",
+    exercise: pulldown,
+    substitution: { substitutedExercise: gravitron },
     setGroups: [working(2, { min: 8, max: 12 }, 30)],
     prescriptionId: "a1-pull",
     history: [
@@ -579,13 +605,14 @@ for (const c of cases) {
     };
     if (c.drops) context.drops = c.drops;
     if (c.superset) context.superset = c.superset;
+    if ("substitution" in c && c.substitution) context.substitution = c.substitution;
 
     const targets = nextWeight(
       context,
       {
         log: c.history,
         programs: [program(c.workouts)],
-        exercises: [barbell, dumbbell, gravitron, bodyweight, crunch],
+        exercises: [barbell, dumbbell, gravitron, pulldown, bodyweight, crunch],
         asOf: c.asOf ?? "2026-12-01",
       },
     );

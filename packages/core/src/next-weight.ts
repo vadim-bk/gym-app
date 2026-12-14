@@ -517,22 +517,23 @@ function computeDrops(exercise: Exercise, drops: Drop[] | undefined, working: Se
 
 export function nextWeight(context: NextWeightContext, options: NextWeightOptions): NextWeightTargets {
   const template = expandWorkingGroups(context.setGroups);
+  const progressionExercise = context.substitution?.substitutedExercise ?? context.exercise;
   const counted = collectCountedEntries(context, options);
   const replayed =
     template.length === 0
       ? { sets: [] as ReplaySet[], steppedBack: false }
-      : replayProgression(context.exercise, template, counted);
+      : replayProgression(progressionExercise, template, counted);
   const working = applyPrefill(
-    context.exercise,
+    progressionExercise,
     template,
     replayed.sets,
     counted.length > 0,
     replayed.steppedBack,
   );
   return {
-    warmUps: computeWarmUps(context.exercise, context.setGroups, working),
+    warmUps: computeWarmUps(progressionExercise, context.setGroups, working),
     working,
-    drops: computeDrops(context.exercise, context.drops, working),
+    drops: computeDrops(progressionExercise, context.drops, working),
   };
 }
 
