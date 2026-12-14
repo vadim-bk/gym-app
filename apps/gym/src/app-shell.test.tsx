@@ -1,0 +1,83 @@
+import { sampleProgram } from "@gym/core";
+import { screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { expect, it } from "vitest";
+import { renderGymApp, useFakeFetchStub } from "./test/render-app.js";
+
+async function importSampleProgram() {
+  const user = userEvent.setup();
+  const fetch = useFakeFetchStub();
+  renderGymApp({ fetch });
+
+  await waitFor(() => {
+    expect(screen.getByText(/імпортуйте файл Програми/i)).toBeInTheDocument();
+  });
+
+  await user.click(screen.getByRole("button", { name: "Налаштування" }));
+  await user.click(screen.getByRole("button", { name: "Відкрити файл" }));
+
+  const file = new File([JSON.stringify(sampleProgram)], "program.json", {
+    type: "application/json",
+  });
+  const input = document.querySelector('input[type="file"]');
+  expect(input).toBeInstanceOf(HTMLInputElement);
+  await user.upload(input as HTMLInputElement, file);
+
+  await waitFor(() => {
+    expect(screen.getByText("Жим штанги лежачи")).toBeInTheDocument();
+  });
+}
+
+it("imports the sample Program and shows Workout A exercises", async () => {
+  await importSampleProgram();
+  expect(screen.getByText("Вертикальна тяга верхнього блока")).toBeInTheDocument();
+  expect(screen.getByText("Жим ногами")).toBeInTheDocument();
+  expect(screen.getByText("Махи гантелей в сторони стоячи")).toBeInTheDocument();
+  expect(screen.getByText(/55 × 8–12/)).toBeInTheDocument();
+});
+
+it("shows a Ukrainian error for a bad Program file and keeps the empty home state", async () => {
+  const user = userEvent.setup();
+  renderGymApp({ fetch: useFakeFetchStub() });
+
+  await waitFor(() => {
+    expect(screen.getByRole("button", { name: "Налаштування" })).toBeInTheDocument();
+  });
+
+  await user.click(screen.getByRole("button", { name: "Налаштування" }));
+  await user.click(screen.getByRole("button", { name: "Відкрити файл" }));
+
+  const file = new File(["not json"], "bad.json", { type: "application/json" });
+  const input = document.querySelector('input[type="file"]') as HTMLInputElement;
+  await user.upload(input, file);
+
+  expect(
+    await screen.findByRole("alert"),
+  ).toHaveTextContent(/Не вдалося прочитати файл/);
+
+  await user.click(screen.getByRole("button", { name: "Назад" }));
+  expect(screen.getByText(/імпортуйте файл Програми/i)).toBeInTheDocument();
+});
+
+it("rejects another format version without changing storage", async () => {
+  const user = userEvent.setup();
+  const { store } = renderGymApp({ fetch: useFakeFetchStub() });
+
+  await waitFor(() => {
+    expect(screen.getByRole("button", { name: "Налаштування" })).toBeInTheDocument();
+  });
+
+  await user.click(screen.getByRole("button", { name: "Налаштування" }));
+  await user.click(screen.getByRole("button", { name: "Відкрити файл" }));
+
+  const badProgram = { ...sampleProgram, version: 99 };
+  const file = new File([JSON.stringify(badProgram)], "program.json", {
+    type: "application/json",
+  });
+  const input = document.querySelector('input[type="file"]') as HTMLInputElement;
+  await user.upload(input, file);
+
+  expect(await screen.findByRole("alert")).toHaveTextContent(/Непідтримувана версія файлу/);
+  const data = await store.read();
+  expect(data.programs).toHaveLength(0);
+});
