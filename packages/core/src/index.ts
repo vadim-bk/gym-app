@@ -31,5 +31,12 @@ export type {
 } from "./format.js";
 export { check } from "./check.js";
 export { DEFAULT_WEIGHT_STEPS, weightStepsAt } from "./weight-step.js";
+export {
+  exerciseStalled,
+  isBetterResult,
+  nextWeight,
+  roundWeightDown,
+} from "./next-weight.js";
+export type { NextWeightContext, NextWeightOptions, NextWeightTargets, SetTarget, WorkoutResult, WorkingSetSnapshot } from "./next-weight.js";
 export { sampleLog } from "./sample-log.js";
 export { sampleProgram } from "./sample-program.js";
