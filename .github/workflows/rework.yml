@@ -11,7 +11,7 @@ on:
         type: string
 
 concurrency:
-  group: factory-pr-${{ github.event.pull_request.number || inputs.pr_number }}
+  group: factory-rework-pr-${{ github.event.pull_request.number || github.event.inputs.pr_number }}
   cancel-in-progress: false
 
 permissions:
@@ -26,6 +26,8 @@ jobs:
       (github.event.action == 'labeled' && github.event.label.name == 'needs-rework')
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    env:
+      GH_REPO: ${{ github.repository }}
     steps:
       - name: Mint GitHub App token
         id: app_token
@@ -38,7 +40,7 @@ jobs:
         id: meta
         env:
           GH_TOKEN: ${{ steps.app_token.outputs.token }}
-          PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr_number }}
+          PR_NUMBER: ${{ github.event.pull_request.number || github.event.inputs.pr_number }}
         run: |
           gh pr view "$PR_NUMBER" --json number,title,body,headRefName,comments > /tmp/pr.json
           HEAD_REF=$(node -e 'console.log(JSON.parse(require("fs").readFileSync("/tmp/pr.json","utf8")).headRefName)')
@@ -79,6 +81,10 @@ jobs:
             gh pr comment "$PR_NUMBER" --body "Rework run failed checks or execution. Handing off to human: ${RUN_URL}"
           }
           trap on_failure ERR
+
+          git config user.name "vadim-bk"
+          git config user.email "vadim-bk@users.noreply.github.com"
+          git merge --no-edit origin/main
 
           node --input-type=module -e '
             import fs from "node:fs";

@@ -11,8 +11,8 @@ on:
         type: string
 
 concurrency:
-  group: factory-pr-${{ github.event.pull_request.number || inputs.pr_number }}
-  cancel-in-progress: true
+  group: factory-review-pr-${{ github.event.pull_request.number || github.event.inputs.pr_number }}
+  cancel-in-progress: false
 
 permissions:
   contents: read
@@ -28,6 +28,8 @@ jobs:
        contains(github.event.pull_request.labels.*.name, 'needs-review'))
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      GH_REPO: ${{ github.repository }}
     steps:
       - name: Mint GitHub App token
         id: app_token
@@ -40,7 +42,7 @@ jobs:
         id: meta
         env:
           GH_TOKEN: ${{ steps.app_token.outputs.token }}
-          PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr_number }}
+          PR_NUMBER: ${{ github.event.pull_request.number || github.event.inputs.pr_number }}
         run: |
           gh pr view "$PR_NUMBER" --json number,title,body,headRefName,baseRefName,labels,comments > /tmp/pr.json
           HEAD_REF=$(node -e 'console.log(JSON.parse(require("fs").readFileSync("/tmp/pr.json","utf8")).headRefName)')
@@ -82,7 +84,7 @@ jobs:
           PR_NUMBER: ${{ steps.meta.outputs.pr_number }}
           CHECKS_PASSED: ${{ steps.checks.outputs.passed }}
         run: |
-          git diff origin/main...HEAD > /tmp/pr.diff
+          git diff origin/main...HEAD > .pr.diff
           node --input-type=module -e '
             import fs from "node:fs";
             import { execFileSync } from "node:child_process";
@@ -100,13 +102,13 @@ jobs:
             const prompt = [
               "You are the cold automated review task for this repository.",
               `Pull request #${pr.number}: ${pr.title}`,
-              "The full PR diff is saved at /tmp/pr.diff (or run git diff origin/main...HEAD).",
+              "The full PR diff is saved at .pr.diff in the workspace root (or run git diff origin/main...HEAD).",
               `Deterministic checks (build, typecheck, test) passed: ${process.env.CHECKS_PASSED}`,
               issue ? `\nOriginating Ticket #${issue.number}: ${issue.title}\n${issue.body}` : "",
               "\nReview axes:",
               "1. Spec compliance: Does the PR satisfy every checkbox and requirement in the originating ticket?",
               "2. Standards compliance: Does it follow GLOSSARY.md, PRODUCT.md, external-seam testing, and the comment rule (no comments unless a reader without them would make a wrong change)?",
-              "\nWrite your verdict to /tmp/review-verdict.json with this exact JSON shape:",
+              "\nWrite your verdict to .review-verdict.json in the workspace root with this exact JSON shape:",
               "{\"verdict\": \"pass\" | \"fail\", \"summary\": \"1-2 sentences\", \"findings\": [\"concrete actionable finding with file:line\"]}",
               "Do not modify any tracked repository files.",
             ].join("\n");
@@ -129,7 +131,7 @@ jobs:
               throw err;
             }
 
-            const review = JSON.parse(fs.readFileSync("/tmp/review-verdict.json", "utf8"));
+            const review = JSON.parse(fs.readFileSync(".review-verdict.json", "utf8"));
             const checksPassed = process.env.CHECKS_PASSED === "true";
             const passed = checksPassed && review.verdict === "pass" && (!review.findings || review.findings.length === 0);
 
