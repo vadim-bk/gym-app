@@ -8,6 +8,8 @@ import { afterEach } from "vitest";
 export type RenderGymAppOptions = {
   initial?: PhoneData;
   fetch?: AppFetch;
+  now?: () => Date;
+  store?: PhoneStore;
 };
 
 export function createTestStore(initial?: PhoneData): PhoneStore {
@@ -15,11 +17,11 @@ export function createTestStore(initial?: PhoneData): PhoneStore {
 }
 
 export function renderGymApp(options: RenderGymAppOptions = {}) {
-  const store = createTestStore(options.initial);
+  const store = options.store ?? createTestStore(options.initial);
   if (options.fetch !== undefined) {
     setAppFetch(options.fetch);
   }
-  const view = render(<App store={store} />);
+  const view = render(<App store={store} now={options.now ?? (() => new Date())} />);
   return { ...view, store };
 }
 

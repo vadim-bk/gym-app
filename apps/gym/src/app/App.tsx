@@ -6,15 +6,20 @@ import { SettingsScreen } from "./SettingsScreen.js";
 
 export type GymAppProps = {
   store: PhoneStore;
+  now?: () => Date;
 };
 
 type Screen = "home" | "settings";
 
-export function App({ store }: GymAppProps) {
+function defaultNow(): Date {
+  return new Date();
+}
+
+export function App({ store, now = defaultNow }: GymAppProps) {
   const [screen, setScreen] = useState<Screen>("home");
 
   return (
-    <AppDepsProvider deps={{ store }}>
+    <AppDepsProvider deps={{ store, now }}>
       {screen === "home" ? (
         <HomeScreen onOpenSettings={() => setScreen("settings")} />
       ) : (
