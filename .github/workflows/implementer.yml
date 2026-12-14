@@ -49,7 +49,7 @@ jobs:
         id: pick
         env:
           GH_TOKEN: ${{ steps.app_token.outputs.token }}
-          REQUESTED_ISSUE: ${{ inputs.issue_number }}
+          REQUESTED_ISSUE: ${{ github.event.inputs.issue_number }}
         run: |
           node --input-type=module -e '
             import { execFileSync } from "node:child_process";

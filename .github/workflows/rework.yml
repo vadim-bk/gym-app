@@ -11,7 +11,7 @@ on:
         type: string
 
 concurrency:
-  group: factory-rework-pr-${{ github.event.pull_request.number || inputs.pr_number }}
+  group: factory-rework-pr-${{ github.event.pull_request.number || github.event.inputs.pr_number }}
   cancel-in-progress: false
 
 permissions:
@@ -40,7 +40,7 @@ jobs:
         id: meta
         env:
           GH_TOKEN: ${{ steps.app_token.outputs.token }}
-          PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr_number }}
+          PR_NUMBER: ${{ github.event.pull_request.number || github.event.inputs.pr_number }}
         run: |
           gh pr view "$PR_NUMBER" --json number,title,body,headRefName,comments > /tmp/pr.json
           HEAD_REF=$(node -e 'console.log(JSON.parse(require("fs").readFileSync("/tmp/pr.json","utf8")).headRefName)')
