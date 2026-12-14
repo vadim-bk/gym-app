@@ -4,13 +4,16 @@ import userEvent from "@testing-library/user-event";
 import { expect, it } from "vitest";
 import { renderGymApp, useFakeFetchStub } from "./test/render-app.js";
 
+const emptyHomeText =
+  "Щоб почати, треба відкрити файл Програми в налаштуваннях («Відкрити файл»).";
+
 async function importSampleProgram() {
   const user = userEvent.setup();
   const fetch = useFakeFetchStub();
   renderGymApp({ fetch });
 
   await waitFor(() => {
-    expect(screen.getByText(/імпортуйте файл Програми/i)).toBeInTheDocument();
+    expect(screen.getByText(emptyHomeText)).toBeInTheDocument();
   });
 
   await user.click(screen.getByRole("button", { name: "Налаштування" }));
@@ -51,12 +54,12 @@ it("shows a Ukrainian error for a bad Program file and keeps the empty home stat
   const input = document.querySelector('input[type="file"]') as HTMLInputElement;
   await user.upload(input, file);
 
-  expect(
-    await screen.findByRole("alert"),
-  ).toHaveTextContent(/Не вдалося прочитати файл/);
+  expect((await screen.findByRole("alert")).textContent).toBe(
+    "Не вдалося прочитати файл. Очікується файл Програми у форматі JSON.",
+  );
 
   await user.click(screen.getByRole("button", { name: "Назад" }));
-  expect(screen.getByText(/імпортуйте файл Програми/i)).toBeInTheDocument();
+  expect(screen.getByText(emptyHomeText)).toBeInTheDocument();
 });
 
 it("rejects another format version and keeps the empty home state", async () => {
@@ -77,8 +80,33 @@ it("rejects another format version and keeps the empty home state", async () => 
   const input = document.querySelector('input[type="file"]') as HTMLInputElement;
   await user.upload(input, file);
 
-  expect(await screen.findByRole("alert")).toHaveTextContent(/Непідтримувана версія файлу/);
+  expect((await screen.findByRole("alert")).textContent).toBe(
+    "Непідтримувана версія файлу. Версія файлу не збігається з версією застосунку.",
+  );
 
   await user.click(screen.getByRole("button", { name: "Назад" }));
-  expect(screen.getByText(/імпортуйте файл Програми/i)).toBeInTheDocument();
+  expect(screen.getByText(emptyHomeText)).toBeInTheDocument();
+});
+
+it("shows a Ukrainian error when the Program file fails the format check and keeps the empty home state", async () => {
+  const user = userEvent.setup();
+  renderGymApp({ fetch: useFakeFetchStub() });
+
+  await waitFor(() => {
+    expect(screen.getByRole("button", { name: "Налаштування" })).toBeInTheDocument();
+  });
+
+  await user.click(screen.getByRole("button", { name: "Налаштування" }));
+  await user.click(screen.getByRole("button", { name: "Відкрити файл" }));
+
+  const file = new File([JSON.stringify({ version: 1 })], "program.json", {
+    type: "application/json",
+  });
+  const input = document.querySelector('input[type="file"]') as HTMLInputElement;
+  await user.upload(input, file);
+
+  expect((await screen.findByRole("alert")).textContent).toBe("Некоректний файл Програми.");
+
+  await user.click(screen.getByRole("button", { name: "Назад" }));
+  expect(screen.getByText(emptyHomeText)).toBeInTheDocument();
 });

@@ -8,16 +8,16 @@ function parseJson(text: string): { ok: true; payload: unknown } | { ok: false; 
   } catch {
     return {
       ok: false,
-      message: "Не вдалося прочитати файл. Перевірте, що це файл Програми у форматі JSON.",
+      message: "Не вдалося прочитати файл. Очікується файл Програми у форматі JSON.",
     };
   }
 }
 
 function ukrainianCheckMessage(field: string, message: string): string {
   if (field === "version" && message.includes("expected")) {
-    return "Непідтримувана версія файлу. Оновіть застосунок або отримайте файл поточної версії.";
+    return "Непідтримувана версія файлу. Версія файлу не збігається з версією застосунку.";
   }
-  return `Некоректний файл Програми (${field}): ${message}`;
+  return "Некоректний файл Програми.";
 }
 
 export function parseProgramFile(text: string): ImportResult {

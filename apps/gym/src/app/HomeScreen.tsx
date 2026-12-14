@@ -33,7 +33,7 @@ export function HomeScreen({ onOpenSettings }: HomeScreenProps) {
     return (
       <main className="screen">
         <p className="empty-state">
-          Щоб почати, імпортуйте файл Програми в налаштуваннях («Відкрити файл»).
+          Щоб почати, треба відкрити файл Програми в налаштуваннях («Відкрити файл»).
         </p>
         <button type="button" className="link-button" onClick={onOpenSettings}>
           Налаштування
