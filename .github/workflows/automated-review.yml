@@ -31,27 +31,15 @@ jobs:
     steps:
       - name: Mint GitHub App token
         id: app_token
-        if: ${{ secrets.FACTORY_APP_ID != '' && secrets.FACTORY_APP_PRIVATE_KEY != '' }}
         uses: actions/create-github-app-token@v1
         with:
           app-id: ${{ secrets.FACTORY_APP_ID }}
           private-key: ${{ secrets.FACTORY_APP_PRIVATE_KEY }}
 
-      - name: Resolve active token
-        id: auth
-        run: |
-          if [ -n "${{ steps.app_token.outputs.token }}" ]; then
-            echo "token=${{ steps.app_token.outputs.token }}" >> "$GITHUB_OUTPUT"
-          elif [ -n "${{ secrets.FACTORY_GH_TOKEN }}" ]; then
-            echo "token=${{ secrets.FACTORY_GH_TOKEN }}" >> "$GITHUB_OUTPUT"
-          else
-            echo "token=${{ github.token }}" >> "$GITHUB_OUTPUT"
-          fi
-
       - name: Fetch PR metadata
         id: meta
         env:
-          GH_TOKEN: ${{ steps.auth.outputs.token }}
+          GH_TOKEN: ${{ steps.app_token.outputs.token }}
           PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr_number }}
         run: |
           gh pr view "$PR_NUMBER" --json number,title,body,headRefName,baseRefName,labels,comments > /tmp/pr.json
@@ -63,7 +51,7 @@ jobs:
         with:
           ref: ${{ steps.meta.outputs.head_ref }}
           fetch-depth: 0
-          token: ${{ steps.auth.outputs.token }}
+          token: ${{ steps.app_token.outputs.token }}
 
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
@@ -87,7 +75,7 @@ jobs:
 
       - name: Cold review against ticket and repo standards
         env:
-          GH_TOKEN: ${{ steps.auth.outputs.token }}
+          GH_TOKEN: ${{ steps.app_token.outputs.token }}
           CURSOR_API_KEY: ${{ secrets.CURSOR_API_KEY }}
           CURSOR_MODEL: ${{ vars.CURSOR_MODEL || 'composer-2.5' }}
           NODE_PATH: ${{ runner.temp }}/cursor-sdk/node_modules

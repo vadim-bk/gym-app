@@ -33,32 +33,20 @@ jobs:
     steps:
       - name: Mint GitHub App token
         id: app_token
-        if: ${{ secrets.FACTORY_APP_ID != '' && secrets.FACTORY_APP_PRIVATE_KEY != '' }}
         uses: actions/create-github-app-token@v1
         with:
           app-id: ${{ secrets.FACTORY_APP_ID }}
           private-key: ${{ secrets.FACTORY_APP_PRIVATE_KEY }}
 
-      - name: Resolve active token
-        id: auth
-        run: |
-          if [ -n "${{ steps.app_token.outputs.token }}" ]; then
-            echo "token=${{ steps.app_token.outputs.token }}" >> "$GITHUB_OUTPUT"
-          elif [ -n "${{ secrets.FACTORY_GH_TOKEN }}" ]; then
-            echo "token=${{ secrets.FACTORY_GH_TOKEN }}" >> "$GITHUB_OUTPUT"
-          else
-            echo "token=${{ github.token }}" >> "$GITHUB_OUTPUT"
-          fi
-
       - uses: actions/checkout@v4
         with:
-          token: ${{ steps.auth.outputs.token }}
+          token: ${{ steps.app_token.outputs.token }}
           fetch-depth: 0
 
       - name: Find next unblocked ready-for-agent issue
         id: pick
         env:
-          GH_TOKEN: ${{ steps.auth.outputs.token }}
+          GH_TOKEN: ${{ steps.app_token.outputs.token }}
           REQUESTED_ISSUE: ${{ inputs.issue_number }}
         run: |
           node --input-type=module -e '
@@ -148,7 +136,7 @@ jobs:
       - name: Run Cursor implementer and open draft PR
         if: steps.pick.outputs.found == 'true'
         env:
-          GH_TOKEN: ${{ steps.auth.outputs.token }}
+          GH_TOKEN: ${{ steps.app_token.outputs.token }}
           CURSOR_API_KEY: ${{ secrets.CURSOR_API_KEY }}
           CURSOR_MODEL: ${{ vars.CURSOR_MODEL || 'composer-2.5' }}
           NODE_PATH: ${{ runner.temp }}/cursor-sdk/node_modules
