@@ -26,6 +26,8 @@ jobs:
       (github.event.action == 'labeled' && github.event.label.name == 'needs-rework')
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    env:
+      GH_REPO: ${{ github.repository }}
     steps:
       - name: Mint GitHub App token
         id: app_token
