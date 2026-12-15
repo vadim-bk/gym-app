@@ -1,9 +1,9 @@
 import { check, sampleProgram, type LogDocument, type LogSet } from "@gym/core";
-import { screen, waitFor, within } from "@testing-library/react";
+import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, it, vi } from "vitest";
 import { renderGymApp, useFakeFetchStub } from "./test/render-app.js";
-import type { PhoneStore } from "./storage/phone-storage.js";
+import { createMemoryAdapter, createPhoneStorage, type PhoneStore } from "./storage/phone-storage.js";
 import { emptyPhoneData, type PhoneData } from "./storage/types.js";
 
 const now = () => new Date("2026-12-14T08:00:00.000Z");
@@ -609,6 +609,43 @@ it("takes one rep off a tap, marks it, and keeps it after a relaunch", async () 
   const closed = await screen.findByRole("button", { name: /Жим штанги лежачи/ });
   const sets = within(closed).getByText("55 × 8, 55 × 8, 55 × 7");
   expect(sets.style.color).toBe("var(--edit)");
+});
+
+it("takes another rep off when reps is tapped again while the phone write is still in flight", async () => {
+  const memory = createMemoryAdapter(phoneWithSample());
+  let holdWrites = false;
+  const waiting: Array<() => void> = [];
+  const store = createPhoneStorage({
+    read: () => memory.read(),
+    async write(next) {
+      if (holdWrites) {
+        await new Promise<void>((resolve) => {
+          waiting.push(resolve);
+        });
+      }
+      await memory.write(next);
+    },
+  });
+
+  const first = openApp(phoneWithSample(), store);
+  await screen.findByRole("heading", { name: "Жим штанги лежачи" });
+
+  holdWrites = true;
+  const reps = within(rowIn("Жим штанги лежачи", "3")).getByRole("button", { name: "8" });
+  fireEvent.click(reps);
+  fireEvent.click(reps);
+  await waitFor(() => {
+    expect(waiting.length).toBeGreaterThan(0);
+  });
+  holdWrites = false;
+  waiting.splice(0).forEach((release) => release());
+
+  expect(await within(rowIn("Жим штанги лежачи", "3")).findByRole("button", { name: "6" })).toBeInTheDocument();
+
+  first.unmount();
+  openApp(phoneWithSample(), store);
+  await screen.findByRole("heading", { name: "Жим штанги лежачи" });
+  expect(within(rowIn("Жим штанги лежачи", "3")).getByRole("button", { name: "6" })).toBeInTheDocument();
 });
 
 it("opens a reps number pad from the context menu or Shift+Enter and applies the typed count", async () => {

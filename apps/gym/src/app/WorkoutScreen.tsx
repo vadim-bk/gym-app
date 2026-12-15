@@ -87,6 +87,10 @@ export function WorkoutScreen({ data, refresh, program, workout, onOpenSettings 
   const asOf = formatWorkoutDate(now());
   const session = sessionForWorkout(data.inProgress, program.id, workout.id);
   const entries = session?.entries ?? freshEntries(workout, data.exercises, data.programs, data.log, asOf);
+  const entriesRef = useRef(entries);
+  const updatesInFlight = useRef(0);
+  const updateChain = useRef(Promise.resolve());
+  if (updatesInFlight.current === 0) entriesRef.current = entries;
   const units = workoutUnits(workout);
   const currentUnit = units.find((unit) => unit.id === session?.openUnitId) ?? units[0];
   const summaryOpen = summaryFor === workout.id;
@@ -116,8 +120,22 @@ export function WorkoutScreen({ data, refresh, program, workout, onOpenSettings 
 
   async function updateEntry(prescriptionId: string, change: (entry: SessionEntry) => SessionEntry) {
     if (currentUnit === undefined) return;
-    const nextEntries = entries.map((entry) => (entry.prescriptionId === prescriptionId ? change(entry) : entry));
-    await commit(draft(currentUnit.id, nextEntries));
+    const unitId = currentUnit.id;
+    updatesInFlight.current += 1;
+    const nextEntries = entriesRef.current.map((entry) =>
+      entry.prescriptionId === prescriptionId ? change(entry) : entry,
+    );
+    entriesRef.current = nextEntries;
+    const run = updateChain.current.then(() => commit(draft(unitId, nextEntries)));
+    updateChain.current = run.then(
+      () => undefined,
+      () => undefined,
+    );
+    try {
+      await run;
+    } finally {
+      updatesInFlight.current -= 1;
+    }
   }
 
   async function onFinish() {
