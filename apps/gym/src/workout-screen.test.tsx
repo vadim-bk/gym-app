@@ -14,6 +14,7 @@ function phoneWithSample(nextWorkoutIndex = 0): PhoneData {
     programs: [sampleProgram],
     exercises: sampleProgram.exercises,
     progress: {
+      ...emptyPhoneData().progress,
       currentProgramId: sampleProgram.id,
       nextWorkoutIndex,
       lap: 1,
@@ -141,7 +142,7 @@ it("shows the previous non-Deload Workout and leaves a Deload out", async () => 
     ...emptyPhoneData(),
     programs: [program],
     exercises: program.exercises,
-    progress: { currentProgramId: program.id, nextWorkoutIndex: 2, lap: 1 },
+    progress: { ...emptyPhoneData().progress, currentProgramId: program.id, nextWorkoutIndex: 2, lap: 1 },
     log: [
       {
         version: 1,
@@ -213,7 +214,7 @@ it("reveals the latest non-Deload Workout, including a drop, when that Workout w
     ...emptyPhoneData(),
     programs: [program],
     exercises: program.exercises,
-    progress: { currentProgramId: program.id, nextWorkoutIndex: 0, lap: 1 },
+    progress: { ...emptyPhoneData().progress, currentProgramId: program.id, nextWorkoutIndex: 0, lap: 1 },
     log: [
       {
         version: 1,

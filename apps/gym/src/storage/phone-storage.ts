@@ -1,17 +1,54 @@
 import type { Exercise, LogDocument, ProgramDocument } from "@gym/core";
 import { mergeExercises } from "./merge-exercises.js";
-import type { InProgressWorkout, OutboxRecord, PhoneData, PhoneStorage } from "./types.js";
+import type { AppProgress, InProgressWorkout, OutboxRecord, PhoneData, PhoneStorage } from "./types.js";
 import { emptyPhoneData } from "./types.js";
+
+function normalize(data: PhoneData): PhoneData {
+  const empty = emptyPhoneData();
+  return {
+    ...empty,
+    ...data,
+    progress: { ...empty.progress, ...data.progress },
+    inProgress: data.inProgress ?? null,
+  };
+}
+
+function activateProgram(program: ProgramDocument): AppProgress {
+  return {
+    currentProgramId: program.id,
+    nextWorkoutIndex: 0,
+    lap: 1,
+    pendingProgramId: null,
+    newProgramNotice: program.name,
+  };
+}
+
+function loggedThisLap(log: LogDocument[], programId: string, workoutId: string, lap: number): boolean {
+  return log.some((record) => record.programId === programId && record.workoutId === workoutId && record.lap === lap);
+}
+
+function advanceAfterFinish(
+  progress: AppProgress,
+  program: ProgramDocument,
+  log: LogDocument[],
+  finishedWorkoutId: string,
+): AppProgress {
+  const finishedIndex = program.workouts.findIndex((workout) => workout.id === finishedWorkoutId);
+  let index = finishedIndex === progress.nextWorkoutIndex ? finishedIndex + 1 : progress.nextWorkoutIndex;
+  while (index < program.workouts.length) {
+    const workout = program.workouts[index];
+    if (workout === undefined || !loggedThisLap(log, program.id, workout.id, progress.lap)) break;
+    index += 1;
+  }
+  if (index >= program.workouts.length) {
+    return { ...progress, nextWorkoutIndex: 0, lap: progress.lap + 1 };
+  }
+  return { ...progress, nextWorkoutIndex: index };
+}
 
 export function createPhoneStorage(adapter: PhoneStorage) {
   async function read(): Promise<PhoneData> {
-    const data = await adapter.read();
-    return {
-      ...emptyPhoneData(),
-      ...data,
-      progress: { ...emptyPhoneData().progress, ...data.progress },
-      inProgress: data.inProgress ?? null,
-    };
+    return normalize(await adapter.read());
   }
 
   async function importProgram(program: ProgramDocument): Promise<void> {
@@ -23,13 +60,22 @@ export function createPhoneStorage(adapter: PhoneStorage) {
       ...data,
       programs,
       exercises: mergeExercises(data.exercises, program.exercises),
-      inProgress: null,
-      progress: {
+    };
+    if (data.progress.currentProgramId === null) {
+      next.progress = {
         currentProgramId: program.id,
         nextWorkoutIndex: 0,
-        lap: data.progress.currentProgramId === program.id ? data.progress.lap : 1,
-      },
-    };
+        lap: 1,
+        pendingProgramId: null,
+        newProgramNotice: null,
+      };
+    } else if (data.progress.currentProgramId === program.id) {
+      next.progress = data.progress;
+    } else if (data.inProgress !== null) {
+      next.progress = { ...data.progress, pendingProgramId: program.id };
+    } else {
+      next.progress = activateProgram(program);
+    }
     await adapter.write(next);
   }
 
@@ -70,23 +116,41 @@ export function createPhoneStorage(adapter: PhoneStorage) {
     await adapter.write({ ...data, inProgress });
   }
 
+  async function clearNewProgramNotice(): Promise<void> {
+    const data = await read();
+    if (data.progress.newProgramNotice === null) return;
+    await adapter.write({
+      ...data,
+      progress: { ...data.progress, newProgramNotice: null },
+    });
+  }
+
+  async function skipUnfinishedWorkout(): Promise<void> {
+    const data = await read();
+    const pending = data.programs.find((item) => item.id === data.progress.pendingProgramId);
+    await adapter.write({
+      ...data,
+      inProgress: null,
+      progress: pending === undefined ? data.progress : activateProgram(pending),
+    });
+  }
+
   async function finishWorkout(record: LogDocument): Promise<void> {
     const data = await read();
-    const program = data.programs.find((item) => item.id === record.programId);
+    const log = [...data.log, record];
+    const pending = data.programs.find((item) => item.id === data.progress.pendingProgramId);
     let progress = data.progress;
-    if (program !== undefined && progress.currentProgramId === program.id) {
-      const index = program.workouts.findIndex((workout) => workout.id === record.workoutId);
-      if (index === progress.nextWorkoutIndex) {
-        const nextIndex = index + 1;
-        progress =
-          nextIndex >= program.workouts.length
-            ? { ...progress, nextWorkoutIndex: 0, lap: progress.lap + 1 }
-            : { ...progress, nextWorkoutIndex: nextIndex };
+    if (pending !== undefined) {
+      progress = activateProgram(pending);
+    } else {
+      const program = data.programs.find((item) => item.id === record.programId);
+      if (program !== undefined && progress.currentProgramId === program.id) {
+        progress = advanceAfterFinish(progress, program, log, record.workoutId);
       }
     }
     await adapter.write({
       ...data,
-      log: [...data.log, record],
+      log,
       inProgress: null,
       progress,
     });
@@ -102,6 +166,8 @@ export function createPhoneStorage(adapter: PhoneStorage) {
     dequeueOutbox,
     saveInProgress,
     addExercise,
+    clearNewProgramNotice,
+    skipUnfinishedWorkout,
     finishWorkout,
   };
 }

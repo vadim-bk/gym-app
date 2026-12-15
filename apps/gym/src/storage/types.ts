@@ -10,6 +10,8 @@ export type AppProgress = {
   currentProgramId: string | null;
   nextWorkoutIndex: number;
   lap: number;
+  pendingProgramId: string | null;
+  newProgramNotice: string | null;
 };
 
 export type SessionTarget = {
@@ -41,6 +43,7 @@ export type InProgressWorkout = {
   programId: string;
   workoutId: string;
   openUnitId: string;
+  startedOn: string;
   entries: SessionEntry[];
 };
 
@@ -64,6 +67,8 @@ export const emptyPhoneData = (): PhoneData => ({
       currentProgramId: null,
       nextWorkoutIndex: 0,
       lap: 1,
+      pendingProgramId: null,
+      newProgramNotice: null,
     },
     inProgress: null,
   });
