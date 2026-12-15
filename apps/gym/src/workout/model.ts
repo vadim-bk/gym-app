@@ -150,11 +150,21 @@ export function noteCopy(
   return { preview, parts };
 }
 
+function countedExerciseIds(exerciseId: string, exercises: Exercise[]): Set<string> {
+  const ids = new Set<string>([exerciseId]);
+  for (const exercise of exercises) {
+    if (exercise.unchecked && exercise.mapsTo === exerciseId) ids.add(exercise.id);
+  }
+  return ids;
+}
+
 export function lastTimeText(
   exerciseId: string,
   programs: ProgramDocument[],
   log: LogDocument[],
+  exercises: Exercise[],
 ): string | null {
+  const ids = countedExerciseIds(exerciseId, exercises);
   const ordered = log.map((record, index) => ({ record, index }));
   ordered.sort((a, b) => {
     const byDate = b.record.date.localeCompare(a.record.date);
@@ -165,7 +175,7 @@ export function lastTimeText(
     const program = programs.find((item) => item.id === record.programId);
     const workout = program?.workouts.find((item) => item.id === record.workoutId);
     if (workout === undefined || workout.deload === true) continue;
-    const entry = record.entries.find((item) => item.exerciseId === exerciseId);
+    const entry = record.entries.find((item) => ids.has(item.exerciseId));
     if (entry === undefined || entry.sets.length === 0) continue;
     return entry.sets
       .map((set) => {

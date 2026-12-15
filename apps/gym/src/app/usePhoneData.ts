@@ -6,7 +6,7 @@ export function usePhoneData(): {
   data: PhoneData | null;
   refresh: () => Promise<void>;
 } {
-  const { store } = useAppDeps();
+  const { store, sync } = useAppDeps();
   const [data, setData] = useState<PhoneData | null>(null);
 
   const refresh = useCallback(async () => {
@@ -16,6 +16,19 @@ export function usePhoneData(): {
   useEffect(() => {
     void refresh();
   }, [refresh]);
+
+  useEffect(() => {
+    let active = true;
+    const unsubscribe = store.onPastWorkoutEdited(async () => {
+      await sync.afterLocalChange();
+      if (!active) return;
+      await refresh();
+    });
+    return () => {
+      active = false;
+      unsubscribe();
+    };
+  }, [store, sync, refresh]);
 
   return { data, refresh };
 }

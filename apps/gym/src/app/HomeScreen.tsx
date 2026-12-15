@@ -3,6 +3,7 @@ import { useState } from "react";
 import type { PhoneData } from "../storage/types.js";
 import { formatWorkoutDate } from "../workout/model.js";
 import { useAppDeps } from "./AppDeps.js";
+import { CloudLines } from "./CloudLines.js";
 import { usePhoneData } from "./usePhoneData.js";
 import { WorkoutScreen } from "./WorkoutScreen.js";
 
@@ -60,6 +61,7 @@ export function HomeScreen({ onOpenSettings }: HomeScreenProps) {
   if (program === null) {
     return (
       <main className="screen">
+        <CloudLines data={data} now={now()} />
         <p className="empty-state">
           Щоб почати, треба відкрити файл Програми в налаштуваннях («Відкрити файл»).
         </p>
@@ -76,6 +78,7 @@ export function HomeScreen({ onOpenSettings }: HomeScreenProps) {
       <main className="screen">
         <div className="summary-backdrop">
           <div role="dialog" aria-modal="true" aria-label="Незавершене Тренування" className="summary">
+            <CloudLines data={data} now={now()} />
             <h1>Незавершене Тренування</h1>
             <p>Почалось іншого дня.</p>
             <div className="summary-actions">
@@ -102,6 +105,7 @@ export function HomeScreen({ onOpenSettings }: HomeScreenProps) {
   if (active === null) {
     return (
       <main className="screen">
+        <CloudLines data={data} now={now()} />
         <p className="empty-state">У цій Програмі немає такого Тренування.</p>
       </main>
     );

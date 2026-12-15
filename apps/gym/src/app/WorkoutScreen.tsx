@@ -2,6 +2,7 @@ import type { Exercise, PainPlace, Prescription, ProgramDocument, Workout } from
 import { useEffect, useRef, useState } from "react";
 import type { InProgressWorkout, PhoneData, SessionEntry } from "../storage/types.js";
 import { useAppDeps } from "./AppDeps.js";
+import { CloudLines } from "./CloudLines.js";
 import {
   applyWeight,
   decrementReps,
@@ -90,7 +91,7 @@ export function WorkoutScreen({
   startOnSummary = false,
   onOpenSettings,
 }: WorkoutScreenProps) {
-  const { store, now } = useAppDeps();
+  const { store, now, sync } = useAppDeps();
   const [summaryFor, setSummaryFor] = useState<string | null>(startOnSummary ? workout.id : null);
   const [openNoteId, setOpenNoteId] = useState<string | null>(null);
   const [openLastTimeId, setOpenLastTimeId] = useState<string | null>(null);
@@ -197,6 +198,7 @@ export function WorkoutScreen({
       lap: data.progress.lap,
     });
     await store.finishWorkout(record);
+    await sync.afterLocalChange();
     setSummaryFor(null);
     await refresh();
   }
@@ -267,6 +269,7 @@ export function WorkoutScreen({
 
   return (
     <main className="screen workout-screen">
+      <CloudLines data={data} now={now()} />
       {timeForNewProgram ? <p className="home-line">Час для нової Програми.</p> : null}
       {notice !== null ? <p className="home-line">Нова програма: {notice}</p> : null}
       <header className="workout-header">
@@ -485,7 +488,7 @@ function OpenExercise({
   const headingId = `exercise-${prescription.id}`;
   const phrase = effortLine(prescription);
   const warmUp = entry === undefined ? null : formatWarmUpLine(entry.warmUps);
-  const previous = lastTimeText(shownId, programs, log);
+  const previous = lastTimeText(shownId, programs, log, exercises);
   const note = noteCopy(prescription.notes, workoutNote);
   const noteOpen = openNoteId === prescription.id;
   const lastTimeOpen = openLastTimeId === prescription.id;

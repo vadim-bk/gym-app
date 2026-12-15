@@ -88,6 +88,27 @@ button:focus-visible {
   margin: 0;
 }
 
+.home-warning {
+  margin: 0;
+  color: var(--error);
+}
+
+.settings-key {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.settings-key input {
+  font: inherit;
+  font-size: 1rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+}
+
 .exercise-list {
   list-style: none;
   margin: 0;

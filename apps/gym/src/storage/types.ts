@@ -4,6 +4,13 @@ export type OutboxRecord = {
   id: string;
   kind: "log";
   body: LogDocument;
+  exercises: Exercise[];
+};
+
+export type RestoreNotice = {
+  workoutCount: number;
+  nextWorkoutLabel: string;
+  programName: string;
 };
 
 export type AppProgress = {
@@ -54,6 +61,9 @@ export type PhoneData = {
   log: LogDocument[];
   outbox: OutboxRecord[];
   deviceKey: string | null;
+  cloudSavedAt: string | null;
+  keyRejected: boolean;
+  restoreNotice: RestoreNotice | null;
   progress: AppProgress;
   inProgress: InProgressWorkout | null;
 };
@@ -64,16 +74,19 @@ export const emptyPhoneData = (): PhoneData => ({
   log: [],
   outbox: [],
   deviceKey: null,
-    progress: {
-      currentProgramId: null,
-      nextWorkoutIndex: 0,
-      lap: 1,
-      pendingProgramId: null,
-      pendingUntilWorkoutId: null,
-      newProgramNotice: null,
-    },
-    inProgress: null,
-  });
+  cloudSavedAt: null,
+  keyRejected: false,
+  restoreNotice: null,
+  progress: {
+    currentProgramId: null,
+    nextWorkoutIndex: 0,
+    lap: 1,
+    pendingProgramId: null,
+    pendingUntilWorkoutId: null,
+    newProgramNotice: null,
+  },
+  inProgress: null,
+});
 
 export interface PhoneStorage {
   read(): Promise<PhoneData>;
