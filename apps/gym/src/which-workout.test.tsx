@@ -226,6 +226,81 @@ it("holds a new Program until the Workout in progress is finished", async () => 
   expect(screen.queryByText("Нова програма: Програма 2")).not.toBeInTheDocument();
 });
 
+it("leaves the skipped Workout next when a new Program arrived during it", async () => {
+  vi.stubEnv("TZ", "Europe/Kyiv");
+  try {
+    const user = userEvent.setup();
+    const store = createTestStore(phoneWithSample());
+    const first = renderGymApp({ store, fetch: useFakeFetchStub(), now: day("2026-12-14") });
+    await user.click(await screen.findByRole("button", { name: "Далі" }));
+    await screen.findByRole("heading", { name: "Вертикальна тяга верхнього блока" });
+    await importProgram(user, programNamed("program-2", "Програма 2"));
+    expect(await screen.findByRole("heading", { name: "Вертикальна тяга верхнього блока" })).toBeInTheDocument();
+    expect(screen.getByText("Програма 1")).toBeInTheDocument();
+    first.unmount();
+
+    const nextDay = renderGymApp({ store, fetch: useFakeFetchStub(), now: day("2026-12-16") });
+    const question = await screen.findByRole("dialog", { name: "Незавершене Тренування" });
+    await user.click(within(question).getByRole("button", { name: "Пропущено" }));
+
+    expect(await screen.findByRole("heading", { name: "Тренування A" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Жим штанги лежачи" })).toBeInTheDocument();
+    expect(screen.getByText("Програма 1")).toBeInTheDocument();
+    expect(screen.getByText("1 з 8")).toBeInTheDocument();
+    expect(screen.queryByText("Нова програма: Програма 2")).not.toBeInTheDocument();
+    expect(screen.queryByText("Програма 2")).not.toBeInTheDocument();
+    expect((await store.read()).log).toEqual([]);
+
+    await finishOpenWorkout(user);
+
+    expect(await screen.findByText("Нова програма: Програма 2")).toBeInTheDocument();
+    expect(screen.getByText("Програма 2")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Тренування A" })).toBeInTheDocument();
+    expect(screen.getByText("1 з 8")).toBeInTheDocument();
+    const saved = await store.read();
+    expect(saved.log).toHaveLength(1);
+    expect(saved.log[0]).toMatchObject({ programId: "program-1", workoutId: "a1", lap: 1 });
+    nextDay.unmount();
+  } finally {
+    vi.unstubAllEnvs();
+  }
+});
+
+it("keeps the Workout in progress next when a hand-picked Workout is finished while a new Program waits", async () => {
+  const user = userEvent.setup();
+  const view = renderGymApp({ initial: phoneWithSample(), fetch: useFakeFetchStub(), now: day("2026-12-14") });
+  await user.click(await screen.findByRole("button", { name: "Далі" }));
+  await screen.findByRole("heading", { name: "Вертикальна тяга верхнього блока" });
+  await importProgram(user, programNamed("program-2", "Програма 2"));
+  expect(await screen.findByRole("heading", { name: "Вертикальна тяга верхнього блока" })).toBeInTheDocument();
+  expect(screen.getByText("Програма 1")).toBeInTheDocument();
+
+  await user.click(screen.getByRole("button", { name: "Інше тренування" }));
+  const picker = await screen.findByRole("dialog", { name: "Інше тренування" });
+  await user.click(within(picker).getByRole("button", { name: "2. Тренування B" }));
+  expect(await screen.findByRole("heading", { name: "Тренування B" })).toBeInTheDocument();
+  await finishOpenWorkout(user);
+
+  expect(await screen.findByRole("heading", { name: "Тренування A" })).toBeInTheDocument();
+  expect(screen.getByRole("heading", { name: "Жим штанги лежачи" })).toBeInTheDocument();
+  expect(screen.getByText("Програма 1")).toBeInTheDocument();
+  expect(screen.getByText("1 з 8")).toBeInTheDocument();
+  expect(screen.queryByText("Нова програма: Програма 2")).not.toBeInTheDocument();
+  expect(screen.queryByText("Програма 2")).not.toBeInTheDocument();
+  expect((await view.store.read()).log.map((record) => record.workoutId)).toEqual(["b1"]);
+
+  await finishOpenWorkout(user);
+
+  expect(await screen.findByText("Нова програма: Програма 2")).toBeInTheDocument();
+  expect(screen.getByText("Програма 2")).toBeInTheDocument();
+  expect(screen.getByRole("heading", { name: "Тренування A" })).toBeInTheDocument();
+  expect(screen.getByText("1 з 8")).toBeInTheDocument();
+  const saved = await view.store.read();
+  expect(saved.log.map((record) => record.workoutId)).toEqual(["b1", "a1"]);
+  expect(saved.log[0]).toMatchObject({ programId: "program-1", workoutId: "b1", lap: 1 });
+  expect(saved.log[1]).toMatchObject({ programId: "program-1", workoutId: "a1", lap: 1 });
+});
+
 it("keeps a started lap's Workouts in the Log when a new Program comes next", async () => {
   const user = userEvent.setup();
   const initial = phoneWithSample(1);

@@ -11,6 +11,7 @@ export type AppProgress = {
   nextWorkoutIndex: number;
   lap: number;
   pendingProgramId: string | null;
+  pendingUntilWorkoutId: string | null;
   newProgramNotice: string | null;
 };
 
@@ -68,6 +69,7 @@ export const emptyPhoneData = (): PhoneData => ({
       nextWorkoutIndex: 0,
       lap: 1,
       pendingProgramId: null,
+      pendingUntilWorkoutId: null,
       newProgramNotice: null,
     },
     inProgress: null,

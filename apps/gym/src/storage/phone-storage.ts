@@ -19,6 +19,7 @@ function activateProgram(program: ProgramDocument): AppProgress {
     nextWorkoutIndex: 0,
     lap: 1,
     pendingProgramId: null,
+    pendingUntilWorkoutId: null,
     newProgramNotice: program.name,
   };
 }
@@ -67,12 +68,17 @@ export function createPhoneStorage(adapter: PhoneStorage) {
         nextWorkoutIndex: 0,
         lap: 1,
         pendingProgramId: null,
+        pendingUntilWorkoutId: null,
         newProgramNotice: null,
       };
     } else if (data.progress.currentProgramId === program.id) {
       next.progress = data.progress;
     } else if (data.inProgress !== null) {
-      next.progress = { ...data.progress, pendingProgramId: program.id };
+      next.progress = {
+        ...data.progress,
+        pendingProgramId: program.id,
+        pendingUntilWorkoutId: data.inProgress.workoutId,
+      };
     } else {
       next.progress = activateProgram(program);
     }
@@ -127,12 +133,7 @@ export function createPhoneStorage(adapter: PhoneStorage) {
 
   async function skipUnfinishedWorkout(): Promise<void> {
     const data = await read();
-    const pending = data.programs.find((item) => item.id === data.progress.pendingProgramId);
-    await adapter.write({
-      ...data,
-      inProgress: null,
-      progress: pending === undefined ? data.progress : activateProgram(pending),
-    });
+    await adapter.write({ ...data, inProgress: null });
   }
 
   async function finishWorkout(record: LogDocument): Promise<void> {
@@ -140,7 +141,7 @@ export function createPhoneStorage(adapter: PhoneStorage) {
     const log = [...data.log, record];
     const pending = data.programs.find((item) => item.id === data.progress.pendingProgramId);
     let progress = data.progress;
-    if (pending !== undefined) {
+    if (pending !== undefined && record.workoutId === data.progress.pendingUntilWorkoutId) {
       progress = activateProgram(pending);
     } else {
       const program = data.programs.find((item) => item.id === record.programId);
