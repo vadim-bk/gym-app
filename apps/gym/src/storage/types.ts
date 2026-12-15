@@ -1,4 +1,4 @@
-import type { Exercise, LogDocument, ProgramDocument } from "@gym/core";
+import type { Exercise, LogDocument, PainReason, ProgramDocument } from "@gym/core";
 
 export type OutboxRecord = {
   id: string;
@@ -23,12 +23,15 @@ export type SessionFigures = {
   actualWeight: number | null;
   actualReps: number | null;
   skipped: boolean;
+  weightEdited: boolean;
 };
 
 export type SessionEntry = {
   prescriptionId: string;
   exerciseId: string;
+  replacedPrescriptionId?: string;
   skipped: boolean;
+  reason?: PainReason;
   warmUps: SessionTarget[];
   sets: SessionFigures[];
   drops: SessionFigures[];

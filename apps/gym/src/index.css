@@ -109,8 +109,31 @@ button:focus-visible {
   cursor: pointer;
 }
 
+.exercise-title {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.exercise-title h3 {
+  margin: 0;
+}
+
 .exercise-name {
   font-size: 1rem;
+}
+
+.icon-button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--soft);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
 }
 
 .exercise-sets {
@@ -161,6 +184,25 @@ button:focus-visible {
 .set-table td {
   font-variant-numeric: tabular-nums;
   font-size: 1.05rem;
+}
+
+.set-table td:nth-child(2),
+.set-table td:nth-child(3) {
+  width: 7.5rem;
+}
+
+.figure-button {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.35rem 0.5rem;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  cursor: pointer;
 }
 
 .disclosure {
@@ -273,6 +315,85 @@ button:focus-visible {
   flex-wrap: wrap;
   gap: 0.5rem;
   margin-top: 0.45rem;
+}
+
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgb(0 0 0 / 55%);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 3;
+}
+
+.sheet {
+  background: var(--surface);
+  color: var(--ink);
+  width: min(100%, 36rem);
+  max-height: 92dvh;
+  overflow: auto;
+  border-radius: 12px 12px 0 0;
+  padding: 1rem 1rem 1.5rem;
+}
+
+.sheet h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.2rem;
+}
+
+.sheet label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0.75rem 0;
+}
+
+.sheet input {
+  font: inherit;
+  font-size: 1.25rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.choice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.figure-button.changed {
+  background: var(--edit-bg);
+  color: var(--edit);
+}
+
+.choice-list button,
+.pain-choices button {
+  font: inherit;
+  text-align: left;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.8rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--soft);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.pain-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.45rem;
+}
+
+.pain-choices button[aria-pressed="true"] {
+  background: var(--edit-bg);
+  color: var(--edit);
+  border-color: var(--edit);
 }
 
 .error {

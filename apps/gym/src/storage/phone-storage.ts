@@ -1,4 +1,4 @@
-import type { LogDocument, ProgramDocument } from "@gym/core";
+import type { Exercise, LogDocument, ProgramDocument } from "@gym/core";
 import { mergeExercises } from "./merge-exercises.js";
 import type { InProgressWorkout, OutboxRecord, PhoneData, PhoneStorage } from "./types.js";
 import { emptyPhoneData } from "./types.js";
@@ -59,6 +59,12 @@ export function createPhoneStorage(adapter: PhoneStorage) {
     await adapter.write({ ...data, outbox: data.outbox.filter((item) => item.id !== id) });
   }
 
+  async function addExercise(exercise: Exercise): Promise<void> {
+    const data = await read();
+    if (data.exercises.some((item) => item.id === exercise.id)) return;
+    await adapter.write({ ...data, exercises: [...data.exercises, exercise] });
+  }
+
   async function saveInProgress(inProgress: InProgressWorkout): Promise<void> {
     const data = await read();
     await adapter.write({ ...data, inProgress });
@@ -95,6 +101,7 @@ export function createPhoneStorage(adapter: PhoneStorage) {
     enqueueOutbox,
     dequeueOutbox,
     saveInProgress,
+    addExercise,
     finishWorkout,
   };
 }
