@@ -6,7 +6,6 @@ import { useAppDeps } from "./AppDeps.js";
 import { usePhoneData } from "./usePhoneData.js";
 import { WorkoutScreen } from "./WorkoutScreen.js";
 
-// Same calendar day resumes the sets. An earlier day asks once; that split was chosen while slicing the spec.
 function beganOnEarlierDay(startedOn: string, today: string): boolean {
   return startedOn < today;
 }
