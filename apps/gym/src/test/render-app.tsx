@@ -1,5 +1,5 @@
 import { cleanup, render } from "@testing-library/react";
-import { App } from "../app/App.js";
+import { App, type AppUpdates } from "../app/App.js";
 import { resetAppFetch, setAppFetch, type AppFetch } from "../network/fetch.js";
 import { createMemoryAdapter, createPhoneStorage, type PhoneStore } from "../storage/phone-storage.js";
 import type { PhoneData } from "../storage/types.js";
@@ -10,6 +10,7 @@ export type RenderGymAppOptions = {
   fetch?: AppFetch;
   now?: () => Date;
   store?: PhoneStore;
+  updates?: AppUpdates;
 };
 
 export function createTestStore(initial?: PhoneData): PhoneStore {
@@ -21,7 +22,13 @@ export function renderGymApp(options: RenderGymAppOptions = {}) {
   if (options.fetch !== undefined) {
     setAppFetch(options.fetch);
   }
-  const view = render(<App store={store} now={options.now ?? (() => new Date())} />);
+  const view = render(
+    <App
+      store={store}
+      now={options.now ?? (() => new Date())}
+      {...(options.updates === undefined ? {} : { updates: options.updates })}
+    />,
+  );
   return { ...view, store };
 }
 

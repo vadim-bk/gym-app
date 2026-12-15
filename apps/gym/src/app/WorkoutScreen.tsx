@@ -43,6 +43,9 @@ type WorkoutScreenProps = {
   refresh: () => Promise<void>;
   program: ProgramDocument;
   workout: Workout;
+  notice: string | null;
+  timeForNewProgram: boolean;
+  startOnSummary?: boolean;
   onOpenSettings: () => void;
 };
 
@@ -77,12 +80,22 @@ function skipLabel(list: SetList, index: number, differs: boolean, dropCount: nu
   return differs ? `Скинути зміни: ${which}` : `Пропустити: ${which}`;
 }
 
-export function WorkoutScreen({ data, refresh, program, workout, onOpenSettings }: WorkoutScreenProps) {
+export function WorkoutScreen({
+  data,
+  refresh,
+  program,
+  workout,
+  notice,
+  timeForNewProgram,
+  startOnSummary = false,
+  onOpenSettings,
+}: WorkoutScreenProps) {
   const { store, now } = useAppDeps();
-  const [summaryFor, setSummaryFor] = useState<string | null>(null);
+  const [summaryFor, setSummaryFor] = useState<string | null>(startOnSummary ? workout.id : null);
   const [openNoteId, setOpenNoteId] = useState<string | null>(null);
   const [openLastTimeId, setOpenLastTimeId] = useState<string | null>(null);
   const [editor, setEditor] = useState<Editor | null>(null);
+  const [picking, setPicking] = useState(false);
 
   const asOf = formatWorkoutDate(now());
   const session = sessionForWorkout(data.inProgress, program.id, workout.id);
@@ -96,19 +109,22 @@ export function WorkoutScreen({ data, refresh, program, workout, onOpenSettings 
   const summaryOpen = summaryFor === workout.id;
 
   useEffect(() => {
-    if (editor === null) return;
+    if (editor === null && !picking) return;
     function onKey(event: KeyboardEvent) {
-      if (event.key === "Escape") setEditor(null);
+      if (event.key !== "Escape") return;
+      setEditor(null);
+      setPicking(false);
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [editor]);
+  }, [editor, picking]);
 
   function draft(openUnitId: string, nextEntries: SessionEntry[] = entries): InProgressWorkout {
     return {
       programId: program.id,
       workoutId: workout.id,
       openUnitId,
+      startedOn: session?.startedOn ?? asOf,
       entries: nextEntries,
     };
   }
@@ -157,10 +173,25 @@ export function WorkoutScreen({ data, refresh, program, workout, onOpenSettings 
     await commit(draft(next.id));
   }
 
+  async function onPick(nextWorkout: Workout) {
+    setPicking(false);
+    if (nextWorkout.id === workout.id) return;
+    const openUnitId = workoutUnits(nextWorkout)[0]?.id;
+    if (openUnitId === undefined) return;
+    await store.saveInProgress({
+      programId: program.id,
+      workoutId: nextWorkout.id,
+      openUnitId,
+      startedOn: asOf,
+      entries: freshEntries(nextWorkout, data.exercises, data.programs, data.log, asOf),
+    });
+    await refresh();
+  }
+
   async function onSave() {
     const record = toLogDocument(entries, {
       id: crypto.randomUUID(),
-      date: asOf,
+      date: session?.startedOn ?? asOf,
       programId: program.id,
       workoutId: workout.id,
       lap: data.progress.lap,
@@ -230,20 +261,26 @@ export function WorkoutScreen({ data, refresh, program, workout, onOpenSettings 
   }
 
   const atEnd = units.at(-1)?.id === currentUnit.id;
+  const openedPlace = program.workouts.findIndex((item) => item.id === workout.id) + 1;
   const menuPrescription = editor?.kind === "menu" ? workout.prescriptions.find((item) => item.id === editor.prescriptionId) : undefined;
   const menuEntry = menuPrescription === undefined ? undefined : entries.find((item) => item.prescriptionId === menuPrescription.id);
 
   return (
     <main className="screen workout-screen">
+      {timeForNewProgram ? <p className="home-line">Час для нової Програми.</p> : null}
+      {notice !== null ? <p className="home-line">Нова програма: {notice}</p> : null}
       <header className="workout-header">
         <h1>Тренування {workout.label}</h1>
         <p className="workout-meta">
           <span>{program.name}</span>
           <span>
-            {data.progress.nextWorkoutIndex + 1} з {program.workouts.length}
+            {openedPlace} з {program.workouts.length}
           </span>
         </p>
       </header>
+      <button type="button" className="link-button" onClick={() => setPicking(true)}>
+        Інше тренування
+      </button>
       <ul className="exercise-list">
         {units.flatMap((unit) => {
           if (unit.id === currentUnit.id) {
@@ -308,6 +345,26 @@ export function WorkoutScreen({ data, refresh, program, workout, onOpenSettings 
       <button type="button" className="link-button" onClick={onOpenSettings}>
         Налаштування
       </button>
+      {picking ? (
+        <div className="sheet-backdrop" onClick={() => setPicking(false)}>
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Інше тренування"
+            className="sheet"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <h2>Інше тренування</h2>
+            <div className="choice-list">
+              {program.workouts.map((item, index) => (
+                <button key={item.id} type="button" onClick={() => void onPick(item)}>
+                  {index + 1}. Тренування {item.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      ) : null}
       {summaryOpen ? (
         <Summary
           entries={entries}
