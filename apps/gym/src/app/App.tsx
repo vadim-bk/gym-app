@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import type { PhoneStore } from "../storage/phone-storage.js";
 import { createPhoneSync } from "../sync/phone-sync.js";
 import { AppDepsProvider } from "./AppDeps.js";
+import { CreditsScreen } from "./CreditsScreen.js";
 import { HomeScreen } from "./HomeScreen.js";
 import { SettingsScreen } from "./SettingsScreen.js";
 
@@ -16,7 +17,7 @@ export type GymAppProps = {
   updates?: AppUpdates;
 };
 
-type Screen = "home" | "settings";
+type Screen = "home" | "settings" | "credits";
 
 function defaultNow(): Date {
   return new Date();
@@ -53,7 +54,9 @@ export function App({ store, now = defaultNow, updates }: GymAppProps) {
   return (
     <AppDepsProvider deps={{ store, now, sync }}>
       {screen === "home" ? (
-        <HomeScreen onOpenSettings={() => setScreen("settings")} />
+        <HomeScreen onOpenSettings={() => setScreen("settings")} onOpenCredits={() => setScreen("credits")} />
+      ) : screen === "credits" ? (
+        <CreditsScreen onBack={() => setScreen("home")} />
       ) : (
         <SettingsScreen onBack={() => setScreen("home")} onImported={() => setScreen("home")} />
       )}
