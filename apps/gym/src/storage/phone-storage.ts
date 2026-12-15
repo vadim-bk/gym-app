@@ -1,6 +1,14 @@
 import type { Exercise, LogDocument, ProgramDocument } from "@gym/core";
 import { mergeExercises } from "./merge-exercises.js";
-import type { AppProgress, InProgressWorkout, OutboxRecord, PhoneData, PhoneStorage, RestoreNotice } from "./types.js";
+import type {
+  AppProgress,
+  InProgressWorkout,
+  OutboxRecord,
+  PastWorkoutDraft,
+  PhoneData,
+  PhoneStorage,
+  RestoreNotice,
+} from "./types.js";
 import { emptyPhoneData } from "./types.js";
 
 export type CloudSnapshot = {
@@ -17,6 +25,7 @@ function normalize(data: PhoneData): PhoneData {
     ...data,
     progress: { ...empty.progress, ...data.progress },
     inProgress: data.inProgress ?? null,
+    pastDraft: data.pastDraft ?? null,
     outbox: (data.outbox ?? []).map((item) => ({
       ...item,
       exercises: item.exercises ?? [],
@@ -147,7 +156,8 @@ export function createPhoneStorage(adapter: PhoneStorage) {
     const outbox = known
       ? [...data.outbox.filter((item) => item.id !== record.id), outboxRecord(data.exercises, record)]
       : data.outbox;
-    await adapter.write({ ...data, log, outbox });
+    const pastDraft = data.pastDraft?.recordId === record.id ? null : data.pastDraft;
+    await adapter.write({ ...data, log, outbox, pastDraft });
     if (!known) return;
     for (const listener of [...pastWorkoutEdited]) await listener();
   }
@@ -171,6 +181,11 @@ export function createPhoneStorage(adapter: PhoneStorage) {
   async function saveInProgress(inProgress: InProgressWorkout): Promise<void> {
     const data = await read();
     await adapter.write({ ...data, inProgress });
+  }
+
+  async function savePastDraft(pastDraft: PastWorkoutDraft): Promise<void> {
+    const data = await read();
+    await adapter.write({ ...data, pastDraft });
   }
 
   async function clearLaunchNotices(): Promise<void> {
@@ -284,6 +299,7 @@ export function createPhoneStorage(adapter: PhoneStorage) {
     enqueueOutbox,
     dequeueOutbox,
     saveInProgress,
+    savePastDraft,
     addExercise,
     clearLaunchNotices,
     noteLogAccepted,

@@ -1025,3 +1025,80 @@ it("records the prototype Workout: 8 reps on the third bench set, a pulldown Sub
   ]);
   expect(check(record)).toMatchObject({ ok: true });
 });
+
+it("keeps a past Workout edit on the phone before Finish", async () => {
+  const user = userEvent.setup();
+  const initial = phoneWithSample();
+  initial.log = [loggedWorkoutA()];
+  const first = openApp(initial);
+  await screen.findByRole("heading", { name: "Жим штанги лежачи" });
+  await user.click(screen.getByRole("button", { name: "Минулі Тренування" }));
+  await user.click(await screen.findByRole("button", { name: "01.12.2026 Тренування A" }));
+  await screen.findByRole("heading", { name: "Жим штанги лежачи" });
+  await user.click(within(rowIn("Жим штанги лежачи", "1")).getByRole("button", { name: "8" }));
+  expect(await within(rowIn("Жим штанги лежачи", "1")).findByRole("button", { name: "7" })).toBeInTheDocument();
+
+  const beforeFinish = await first.store.read();
+  const bench = beforeFinish.log[0]?.entries.find((entry) => entry.exerciseId === "bench");
+  expect(bench?.sets[0]).toMatchObject({ actualReps: 8 });
+  expect(beforeFinish.outbox).toEqual([]);
+
+  first.unmount();
+  openApp(phoneWithSample(), first.store);
+  await screen.findByRole("heading", { name: "Жим штанги лежачи" });
+  await user.click(screen.getByRole("button", { name: "Минулі Тренування" }));
+  await user.click(await screen.findByRole("button", { name: "01.12.2026 Тренування A" }));
+  expect(await within(rowIn("Жим штанги лежачи", "1")).findByRole("button", { name: "7" })).toBeInTheDocument();
+});
+
+it("opens another exercise of a past Workout with Далі, its row, and Змінити", async () => {
+  const user = userEvent.setup();
+  const initial = phoneWithSample();
+  initial.log = [loggedWorkoutA()];
+  openApp(initial);
+  await screen.findByRole("heading", { name: "Жим штанги лежачи" });
+  await user.click(screen.getByRole("button", { name: "Минулі Тренування" }));
+  await user.click(await screen.findByRole("button", { name: "01.12.2026 Тренування A" }));
+  expect(await screen.findByRole("heading", { name: "Жим штанги лежачи" })).toBeInTheDocument();
+
+  await user.click(screen.getByRole("button", { name: "Далі" }));
+  expect(await screen.findByRole("heading", { name: "Вертикальна тяга верхнього блока" })).toBeInTheDocument();
+  expect(screen.queryByRole("heading", { name: "Жим штанги лежачи" })).not.toBeInTheDocument();
+
+  await user.click(screen.getByRole("button", { name: /Жим ногами/ }));
+  expect(await screen.findByRole("heading", { name: "Жим ногами" })).toBeInTheDocument();
+
+  await user.click(screen.getByRole("button", { name: "Завершити" }));
+  const dialog = await screen.findByRole("dialog", { name: "Підсумок тренування" });
+  const crunch = within(dialog).getByRole("listitem", { name: /Скручення на прес/ });
+  await user.click(within(crunch).getByRole("button", { name: "Змінити" }));
+  await waitFor(() => {
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+  expect(screen.getByRole("heading", { name: "Скручення на прес" })).toBeInTheDocument();
+});
+
+it("carries a past Workout weight change onto later sets that already differ from the target", async () => {
+  const user = userEvent.setup();
+  const record = loggedWorkoutA();
+  const loggedLateral = record.entries.find((entry) => entry.exerciseId === "lateral");
+  for (const set of loggedLateral?.sets ?? []) set.actualWeight = 7;
+  const initial = phoneWithSample();
+  initial.log = [record];
+  openApp(initial);
+  await screen.findByRole("heading", { name: "Жим штанги лежачи" });
+  await user.click(screen.getByRole("button", { name: "Минулі Тренування" }));
+  await user.click(await screen.findByRole("button", { name: "01.12.2026 Тренування A" }));
+  await screen.findByRole("heading", { name: "Жим штанги лежачи" });
+  const lateralName = "Махи гантелей в сторони стоячи";
+  await user.click(screen.getByRole("button", { name: new RegExp(lateralName) }));
+  expect(await screen.findByRole("heading", { name: lateralName })).toBeInTheDocument();
+  expect(within(screen.getByRole("region", { name: lateralName })).getAllByRole("button", { name: "7 кг" })).toHaveLength(3);
+
+  await user.click(within(rowIn(lateralName, "1")).getByRole("button", { name: "7 кг" }));
+  await user.click(within(await screen.findByRole("dialog", { name: "Вага" })).getByRole("button", { name: "8 кг" }));
+
+  await waitFor(() => {
+    expect(within(screen.getByRole("region", { name: lateralName })).getAllByRole("button", { name: "8 кг" })).toHaveLength(3);
+  });
+});

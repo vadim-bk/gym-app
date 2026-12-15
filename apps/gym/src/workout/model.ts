@@ -261,7 +261,7 @@ function figuresFromLog(set: LoggedFigures): SessionFigures {
     actualWeight: set.actualWeight,
     actualReps: set.actualReps,
     skipped: set.skipped,
-    weightEdited: !set.skipped && set.actualWeight !== set.prefilledWeight,
+    weightEdited: false,
   };
 }
 

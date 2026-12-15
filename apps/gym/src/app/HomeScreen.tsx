@@ -121,6 +121,7 @@ export function HomeScreen({ onOpenSettings }: HomeScreenProps) {
     if (typeof pastPlace !== "string") {
       const opened = pastWorkout(data, pastPlace.recordId);
       if (opened !== null) {
+        const draft = data.pastDraft?.recordId === opened.record.id ? data.pastDraft : null;
         return (
           <WorkoutScreen
             key={opened.record.id}
@@ -135,7 +136,8 @@ export function HomeScreen({ onOpenSettings }: HomeScreenProps) {
               recordId: opened.record.id,
               date: opened.record.date,
               lap: opened.record.lap,
-              entries: entriesFromLog(opened.workout, opened.record),
+              ...(draft === null ? {} : { openUnitId: draft.openUnitId }),
+              entries: draft?.entries ?? entriesFromLog(opened.workout, opened.record),
             }}
             onPastSaved={() => setPastPlace(null)}
             onLeavePast={() => setPastPlace("list")}

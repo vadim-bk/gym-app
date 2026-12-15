@@ -44,6 +44,7 @@ type PastEdit = {
   recordId: string;
   date: string;
   lap: number;
+  openUnitId?: string;
   entries: SessionEntry[];
 };
 
@@ -108,7 +109,6 @@ export function WorkoutScreen({
   onLeavePast,
 }: WorkoutScreenProps) {
   const { store, now, sync } = useAppDeps();
-  const [pastDraft, setPastDraft] = useState<SessionEntry[] | null>(null);
   const [summaryFor, setSummaryFor] = useState<string | null>(startOnSummary ? workout.id : null);
   const [openNoteId, setOpenNoteId] = useState<string | null>(null);
   const [openLastTimeId, setOpenLastTimeId] = useState<string | null>(null);
@@ -118,13 +118,14 @@ export function WorkoutScreen({
   const asOf = formatWorkoutDate(now());
   const session = pastEdit === undefined ? sessionForWorkout(data.inProgress, program.id, workout.id) : null;
   const liveEntries = session?.entries ?? freshEntries(workout, data.exercises, data.programs, data.log, asOf);
-  const entries = pastEdit === undefined ? liveEntries : (pastDraft ?? pastEdit.entries);
+  const entries = pastEdit === undefined ? liveEntries : pastEdit.entries;
   const entriesRef = useRef(entries);
   const updatesInFlight = useRef(0);
   const updateChain = useRef(Promise.resolve());
   if (updatesInFlight.current === 0) entriesRef.current = entries;
   const units = workoutUnits(workout);
-  const currentUnit = units.find((unit) => unit.id === session?.openUnitId) ?? units[0];
+  const openUnitId = pastEdit !== undefined ? pastEdit.openUnitId : session?.openUnitId;
+  const currentUnit = units.find((unit) => unit.id === openUnitId) ?? units[0];
   const summaryOpen = summaryFor === workout.id;
 
   useEffect(() => {
@@ -150,7 +151,12 @@ export function WorkoutScreen({
 
   async function commit(next: InProgressWorkout) {
     if (pastEdit !== undefined) {
-      setPastDraft(next.entries);
+      await store.savePastDraft({
+        recordId: pastEdit.recordId,
+        openUnitId: next.openUnitId,
+        entries: next.entries,
+      });
+      await refresh();
       return;
     }
     await store.saveInProgress(next);
