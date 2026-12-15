@@ -226,7 +226,7 @@ export function WorkoutScreen({
         workoutId: workout.id,
         lap: pastEdit.lap,
       });
-      await store.replaceLog(record);
+      await store.replaceLog(record, asOf);
       setSummaryFor(null);
       onPastSaved?.();
       return;
@@ -238,7 +238,7 @@ export function WorkoutScreen({
       workoutId: workout.id,
       lap: data.progress.lap,
     });
-    await store.finishWorkout(record);
+    await store.finishWorkout(record, asOf);
     await sync.afterLocalChange();
     setSummaryFor(null);
     await refresh();

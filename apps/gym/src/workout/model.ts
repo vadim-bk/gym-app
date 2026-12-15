@@ -1,6 +1,7 @@
 import {
   FORMAT_VERSION,
   nextWeight,
+  warmUpTargets,
   type DropLogSet,
   type Effort,
   type Exercise,
@@ -219,7 +220,7 @@ export function hasMissingWeight(entries: SessionEntry[], exercises: Exercise[])
   });
 }
 
-export function entriesFromLog(workout: Workout, record: LogDocument): SessionEntry[] {
+export function entriesFromLog(workout: Workout, record: LogDocument, exercises: Exercise[]): SessionEntry[] {
   const used = new Set<string>();
   const fromWorkout = workout.prescriptions.map((prescription) => {
     const logged = record.entries.find((entry) => entry.prescriptionId === prescription.id);
@@ -234,18 +235,33 @@ export function entriesFromLog(workout: Workout, record: LogDocument): SessionEn
       };
     }
     used.add(logged.prescriptionId);
-    return sessionFromLogged(logged);
+    const exercise = exercises.find((item) => item.id === logged.exerciseId);
+    return sessionFromLogged(logged, warmUpsFromLogged(prescription, exercise, logged));
   });
-  const extras = record.entries.filter((entry) => !used.has(entry.prescriptionId)).map(sessionFromLogged);
+  const extras = record.entries
+    .filter((entry) => !used.has(entry.prescriptionId))
+    .map((entry) => sessionFromLogged(entry, []));
   return [...fromWorkout, ...extras];
 }
 
-function sessionFromLogged(logged: LogEntry): SessionEntry {
+function warmUpsFromLogged(
+  prescription: Prescription,
+  exercise: Exercise | undefined,
+  logged: LogEntry,
+): SessionTarget[] {
+  if (exercise === undefined) return [];
+  const working = logged.sets
+    .filter((set) => set.role === "working")
+    .map((set) => ({ weight: set.prefilledWeight, reps: set.prefilledReps }));
+  return warmUpTargets(exercise, prescription.setGroups, working);
+}
+
+function sessionFromLogged(logged: LogEntry, warmUps: SessionTarget[]): SessionEntry {
   const entry: SessionEntry = {
     prescriptionId: logged.prescriptionId,
     exerciseId: logged.exerciseId,
     skipped: logged.skipped,
-    warmUps: [],
+    warmUps,
     sets: logged.sets.filter((set) => set.role === "working").map(figuresFromLog),
     drops: logged.sets.filter((set) => set.role === "drop").map(figuresFromLog),
   };
@@ -261,7 +277,7 @@ function figuresFromLog(set: LoggedFigures): SessionFigures {
     actualWeight: set.actualWeight,
     actualReps: set.actualReps,
     skipped: set.skipped,
-    weightEdited: false,
+    weightEdited: set.actualWeight !== set.prefilledWeight,
   };
 }
 

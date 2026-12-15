@@ -36,13 +36,14 @@ function normalize(data: PhoneData): PhoneData {
   };
 }
 
-function outboxRecord(exercises: Exercise[], record: LogDocument): OutboxRecord {
+function outboxRecord(exercises: Exercise[], record: LogDocument, queuedOn: string): OutboxRecord {
   const used = new Set(record.entries.map((entry) => entry.exerciseId));
   return {
     id: record.id,
     kind: "log",
     body: record,
     exercises: exercises.filter((exercise) => exercise.unchecked && used.has(exercise.id)),
+    queuedOn,
   };
 }
 
@@ -149,12 +150,12 @@ export function createPhoneStorage(adapter: PhoneStorage) {
     await adapter.write({ ...data, log: [...data.log, record] });
   }
 
-  async function replaceLog(record: LogDocument): Promise<void> {
+  async function replaceLog(record: LogDocument, queuedOn = record.date): Promise<void> {
     const data = await read();
     const known = data.log.some((item) => item.id === record.id);
     const log = data.log.map((item) => (item.id === record.id ? record : item));
     const outbox = known
-      ? [...data.outbox.filter((item) => item.id !== record.id), outboxRecord(data.exercises, record)]
+      ? [...data.outbox.filter((item) => item.id !== record.id), outboxRecord(data.exercises, record, queuedOn)]
       : data.outbox;
     const pastDraft = data.pastDraft?.recordId === record.id ? null : data.pastDraft;
     await adapter.write({ ...data, log, outbox, pastDraft });
@@ -267,7 +268,7 @@ export function createPhoneStorage(adapter: PhoneStorage) {
     await adapter.write({ ...data, inProgress: null });
   }
 
-  async function finishWorkout(record: LogDocument): Promise<void> {
+  async function finishWorkout(record: LogDocument, queuedOn = record.date): Promise<void> {
     const data = await read();
     const log = [...data.log, record];
     const pending = data.programs.find((item) => item.id === data.progress.pendingProgramId);
@@ -283,7 +284,7 @@ export function createPhoneStorage(adapter: PhoneStorage) {
     await adapter.write({
       ...data,
       log,
-      outbox: [...data.outbox.filter((item) => item.id !== record.id), outboxRecord(data.exercises, record)],
+      outbox: [...data.outbox.filter((item) => item.id !== record.id), outboxRecord(data.exercises, record, queuedOn)],
       inProgress: null,
       progress,
     });

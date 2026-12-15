@@ -5,6 +5,7 @@ export type OutboxRecord = {
   kind: "log";
   body: LogDocument;
   exercises: Exercise[];
+  queuedOn?: string;
 };
 
 export type RestoreNotice = {

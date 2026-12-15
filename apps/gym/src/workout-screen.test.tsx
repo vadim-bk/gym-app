@@ -1078,11 +1078,26 @@ it("opens another exercise of a past Workout with Далі, its row, and Змі�
   expect(screen.getByRole("heading", { name: "Скручення на прес" })).toBeInTheDocument();
 });
 
-it("carries a past Workout weight change onto later sets that already differ from the target", async () => {
+it("shows the warm-up line on a past Workout when that exercise prescribes warm-ups", async () => {
+  const user = userEvent.setup();
+  const initial = phoneWithSample();
+  initial.log = [loggedWorkoutA()];
+  openApp(initial);
+  await screen.findByRole("heading", { name: "Жим штанги лежачи" });
+  await user.click(screen.getByRole("button", { name: "Минулі Тренування" }));
+  await user.click(await screen.findByRole("button", { name: "01.12.2026 Тренування A" }));
+  expect(await screen.findByRole("heading", { name: "Жим штанги лежачи" })).toBeInTheDocument();
+  expect(screen.getByText("щоб останні два повтори було складно")).toBeInTheDocument();
+  expect(screen.getByText("Розминочний підхід · 20 кг × 20 · 37.5 кг × 12")).toBeInTheDocument();
+});
+
+it("carries a past Workout weight change onto later untouched sets and leaves a set whose weight already differs", async () => {
   const user = userEvent.setup();
   const record = loggedWorkoutA();
   const loggedLateral = record.entries.find((entry) => entry.exerciseId === "lateral");
-  for (const set of loggedLateral?.sets ?? []) set.actualWeight = 7;
+  const alreadyDifferent = loggedLateral?.sets[2];
+  if (alreadyDifferent === undefined) throw new Error("missing lateral set");
+  alreadyDifferent.actualWeight = 8;
   const initial = phoneWithSample();
   initial.log = [record];
   openApp(initial);
@@ -1093,12 +1108,16 @@ it("carries a past Workout weight change onto later sets that already differ fro
   const lateralName = "Махи гантелей в сторони стоячи";
   await user.click(screen.getByRole("button", { name: new RegExp(lateralName) }));
   expect(await screen.findByRole("heading", { name: lateralName })).toBeInTheDocument();
-  expect(within(screen.getByRole("region", { name: lateralName })).getAllByRole("button", { name: "7 кг" })).toHaveLength(3);
+  expect(within(rowIn(lateralName, "1")).getByRole("button", { name: "6 кг" })).toBeInTheDocument();
+  expect(within(rowIn(lateralName, "2")).getByRole("button", { name: "6 кг" })).toBeInTheDocument();
+  expect(within(rowIn(lateralName, "3")).getByRole("button", { name: "8 кг" })).toBeInTheDocument();
 
-  await user.click(within(rowIn(lateralName, "1")).getByRole("button", { name: "7 кг" }));
-  await user.click(within(await screen.findByRole("dialog", { name: "Вага" })).getByRole("button", { name: "8 кг" }));
+  await user.click(within(rowIn(lateralName, "1")).getByRole("button", { name: "6 кг" }));
+  await user.click(within(await screen.findByRole("dialog", { name: "Вага" })).getByRole("button", { name: "7 кг" }));
 
   await waitFor(() => {
-    expect(within(screen.getByRole("region", { name: lateralName })).getAllByRole("button", { name: "8 кг" })).toHaveLength(3);
+    expect(within(rowIn(lateralName, "1")).getByRole("button", { name: "7 кг" })).toBeInTheDocument();
   });
+  expect(within(rowIn(lateralName, "2")).getByRole("button", { name: "7 кг" })).toBeInTheDocument();
+  expect(within(rowIn(lateralName, "3")).getByRole("button", { name: "8 кг" })).toBeInTheDocument();
 });

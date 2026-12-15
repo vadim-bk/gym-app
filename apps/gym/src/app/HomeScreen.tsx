@@ -137,7 +137,7 @@ export function HomeScreen({ onOpenSettings }: HomeScreenProps) {
               date: opened.record.date,
               lap: opened.record.lap,
               ...(draft === null ? {} : { openUnitId: draft.openUnitId }),
-              entries: draft?.entries ?? entriesFromLog(opened.workout, opened.record),
+              entries: draft?.entries ?? entriesFromLog(opened.workout, opened.record, data.exercises),
             }}
             onPastSaved={() => setPastPlace(null)}
             onLeavePast={() => setPastPlace("list")}
