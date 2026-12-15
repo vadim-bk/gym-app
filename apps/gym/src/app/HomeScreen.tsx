@@ -4,6 +4,7 @@ import type { PhoneData } from "../storage/types.js";
 import { entriesFromLog, formatWorkoutDate } from "../workout/model.js";
 import { useAppDeps } from "./AppDeps.js";
 import { CloudLines } from "./CloudLines.js";
+import { CreditLine } from "./CreditsScreen.js";
 import { PastWorkoutsScreen } from "./PastWorkoutsScreen.js";
 import { usePhoneData } from "./usePhoneData.js";
 import { WorkoutScreen } from "./WorkoutScreen.js";
@@ -63,9 +64,10 @@ type PastPlace = "list" | { recordId: string };
 
 type HomeScreenProps = {
   onOpenSettings: () => void;
+  onOpenCredits: () => void;
 };
 
-export function HomeScreen({ onOpenSettings }: HomeScreenProps) {
+export function HomeScreen({ onOpenSettings, onOpenCredits }: HomeScreenProps) {
   const { data, refresh } = usePhoneData();
   const { store, now } = useAppDeps();
   const [reviewUnfinished, setReviewUnfinished] = useState(false);
@@ -84,6 +86,7 @@ export function HomeScreen({ onOpenSettings }: HomeScreenProps) {
         <button type="button" className="link-button" onClick={onOpenSettings}>
           Налаштування
         </button>
+        <CreditLine onOpen={onOpenCredits} />
       </main>
     );
   }
@@ -111,6 +114,7 @@ export function HomeScreen({ onOpenSettings }: HomeScreenProps) {
                 Пропущено
               </button>
             </div>
+            <CreditLine onOpen={onOpenCredits} />
           </div>
         </div>
       </main>
@@ -159,6 +163,7 @@ export function HomeScreen({ onOpenSettings }: HomeScreenProps) {
         <button type="button" className="link-button" onClick={() => setPastPlace("list")}>
           Минулі Тренування
         </button>
+        <CreditLine onOpen={onOpenCredits} />
       </main>
     );
   }
@@ -176,6 +181,7 @@ export function HomeScreen({ onOpenSettings }: HomeScreenProps) {
       timeForNewProgram={timeForNewProgram}
       startOnSummary={reviewing}
       onOpenSettings={onOpenSettings}
+      onOpenCredits={onOpenCredits}
       onOpenPast={() => setPastPlace("list")}
     />
   );

@@ -1,0 +1,42 @@
+Everkinetic exercise drawings
+
+Source: Everkinetic (Greg Priday), https://github.com/everkinetic/data
+Site: http://everkinetic.com
+Licence: Creative Commons Attribution-ShareAlike 4.0 International
+https://creativecommons.org/licenses/by-sa/4.0/
+
+everkinetic/
+  Unmodified drawings from the upstream dist/svg set, both frames.
+  relaxation is the start of the movement, tension is the end.
+  About 10.7 MB.
+
+web/
+  Everkinetic numbers with no file in dist/. These are the upstream
+  PNGs from src/images-web. Frame 1 is the start and frame 2 is the end,
+  except 0097, whose frame 2 is the start (arms up) and frame 1 is the end.
+  - 0012 dumbbell-shoulder-press (coverage row 40)
+  - 0047 butterfly-machine (coverage row 7)
+  - 0097 wide-grip-lat-pull-down (coverage rows 13 and 15)
+  - 0200 standing-one-arm-triceps-extension-with-dumbbell (coverage row 65)
+  - 0244 seated-inner-biceps-curl-with-dumbbell (dist/svg has only the tension frame)
+
+wger/
+  0298 bent-over-row-with-barbell has no Everkinetic image (coverage row 19).
+  The drawing is Everkinetic's "Barbell-rear-delt-row", held by wger,
+  author Everkinetic, CC BY-SA 3.0.
+  https://creativecommons.org/licenses/by-sa/3.0/
+  https://wger.de/media/exercise-images/109/Barbell-rear-delt-row-1.png
+  https://wger.de/media/exercise-images/109/Barbell-rear-delt-row-2.png
+  Frame 1 is the start, frame 2 is the end.
+
+0198 standing-triceps-extension-2 is the standing two-hand overhead
+dumbbell extension (coverage row 66). 0192 is a different exercise,
+the seated two-arm extension.
+
+app/
+  Drawings made for this app, resolved by picture id name.
+  A drawing generated from an Everkinetic reference is a changed work
+  and stays CC BY-SA 4.0. Ticket 12 adds the files.
+
+Changed drawings:
+  (none yet)

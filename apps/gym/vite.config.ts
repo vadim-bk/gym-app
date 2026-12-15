@@ -20,7 +20,7 @@ export default defineConfig({
         theme_color: "#1c1c1e",
       },
       workbox: {
-        globPatterns: ["**/*.{js,css,html,ico,png,svg,woff2}"],
+        globPatterns: ["**/*.{js,css,html,ico,png,svg,woff2}", "**/CREDITS"],
         skipWaiting: false,
         clientsClaim: false,
       },

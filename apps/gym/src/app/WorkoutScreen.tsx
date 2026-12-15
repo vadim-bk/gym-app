@@ -3,6 +3,8 @@ import { useEffect, useRef, useState } from "react";
 import type { InProgressWorkout, PhoneData, SessionEntry } from "../storage/types.js";
 import { useAppDeps } from "./AppDeps.js";
 import { CloudLines } from "./CloudLines.js";
+import { CreditLine } from "./CreditsScreen.js";
+import { HintCard } from "./HintCard.js";
 import {
   applyWeight,
   decrementReps,
@@ -57,6 +59,7 @@ type WorkoutScreenProps = {
   timeForNewProgram: boolean;
   startOnSummary?: boolean;
   onOpenSettings: () => void;
+  onOpenCredits?: () => void;
   onOpenPast?: () => void;
   pastEdit?: PastEdit;
   onPastSaved?: () => void;
@@ -103,6 +106,7 @@ export function WorkoutScreen({
   timeForNewProgram,
   startOnSummary = false,
   onOpenSettings,
+  onOpenCredits,
   onOpenPast,
   pastEdit,
   onPastSaved,
@@ -114,6 +118,7 @@ export function WorkoutScreen({
   const [openLastTimeId, setOpenLastTimeId] = useState<string | null>(null);
   const [editor, setEditor] = useState<Editor | null>(null);
   const [picking, setPicking] = useState(false);
+  const [hintExerciseId, setHintExerciseId] = useState<string | null>(null);
 
   const asOf = formatWorkoutDate(now());
   const session = pastEdit === undefined ? sessionForWorkout(data.inProgress, program.id, workout.id) : null;
@@ -129,15 +134,16 @@ export function WorkoutScreen({
   const summaryOpen = summaryFor === workout.id;
 
   useEffect(() => {
-    if (editor === null && !picking) return;
+    if (editor === null && !picking && hintExerciseId === null) return;
     function onKey(event: KeyboardEvent) {
       if (event.key !== "Escape") return;
       setEditor(null);
       setPicking(false);
+      setHintExerciseId(null);
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [editor, picking]);
+  }, [editor, picking, hintExerciseId]);
 
   function draft(openUnitId: string, nextEntries: SessionEntry[] = entries): InProgressWorkout {
     return {
@@ -307,6 +313,7 @@ export function WorkoutScreen({
   const openedPlace = program.workouts.findIndex((item) => item.id === workout.id) + 1;
   const menuPrescription = editor?.kind === "menu" ? workout.prescriptions.find((item) => item.id === editor.prescriptionId) : undefined;
   const menuEntry = menuPrescription === undefined ? undefined : entries.find((item) => item.prescriptionId === menuPrescription.id);
+  const hintExercise = hintExerciseId === null ? undefined : exerciseById(data.exercises, hintExerciseId);
 
   return (
     <main className="screen workout-screen">
@@ -350,6 +357,10 @@ export function WorkoutScreen({
                       openLastTimeId={openLastTimeId}
                       onToggleNote={setOpenNoteId}
                       onToggleLastTime={setOpenLastTimeId}
+                      onOpenHint={() => {
+                        const entry = entries.find((item) => item.prescriptionId === prescription.id);
+                        setHintExerciseId(entry?.exerciseId ?? prescription.exerciseId);
+                      }}
                       onOpenMenu={() => setEditor({ kind: "menu", prescriptionId: prescription.id })}
                       onWeight={onWeight}
                       onRepTap={(ref) => void updateEntry(ref.prescriptionId, (entry) => decrementReps(entry, ref.list, ref.index))}
@@ -400,6 +411,7 @@ export function WorkoutScreen({
       <button type="button" className="link-button" onClick={onOpenSettings}>
         Налаштування
       </button>
+      {onOpenCredits !== undefined ? <CreditLine onOpen={onOpenCredits} /> : null}
       {picking ? (
         <div className="sheet-backdrop" onClick={() => setPicking(false)}>
           <div
@@ -474,6 +486,7 @@ export function WorkoutScreen({
           onClose={() => setEditor(null)}
         />
       ) : null}
+      {hintExercise !== undefined ? <HintCard exercise={hintExercise} onClose={() => setHintExerciseId(null)} /> : null}
       {editor?.kind === "menu" && menuPrescription !== undefined && menuEntry !== undefined ? (
         <ExerciseMenu
           prescription={menuPrescription}
@@ -512,6 +525,7 @@ function OpenExercise({
   openLastTimeId,
   onToggleNote,
   onToggleLastTime,
+  onOpenHint,
   onOpenMenu,
   onWeight,
   onRepTap,
@@ -528,6 +542,7 @@ function OpenExercise({
   openLastTimeId: string | null;
   onToggleNote: (id: string | null) => void;
   onToggleLastTime: (id: string | null) => void;
+  onOpenHint: () => void;
   onOpenMenu: () => void;
   onWeight: (ref: SetRef) => void;
   onRepTap: (ref: SetRef) => void;
@@ -556,9 +571,14 @@ function OpenExercise({
     <section className="open-exercise" aria-labelledby={headingId}>
       <div className="exercise-title">
         <h3 id={headingId}>{name}</h3>
-        <button type="button" className="icon-button" aria-label="Дії для вправи" onClick={onOpenMenu}>
-          ⋯
-        </button>
+        <div className="exercise-actions">
+          <button type="button" className="icon-button" onClick={onOpenHint}>
+            i
+          </button>
+          <button type="button" className="icon-button" aria-label="Дії для вправи" onClick={onOpenMenu}>
+            ⋯
+          </button>
+        </div>
       </div>
       {entry?.skipped ? <p style={{ color: "var(--edit)" }}>Не виконано</p> : null}
       {phrase !== null ? <p className="effort">{phrase}</p> : null}
