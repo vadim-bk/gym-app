@@ -3,6 +3,7 @@ import { useState } from "react";
 import type { PhoneData } from "../storage/types.js";
 import { formatWorkoutDate } from "../workout/model.js";
 import { useAppDeps } from "./AppDeps.js";
+import { CloudLines } from "./CloudLines.js";
 import { usePhoneData } from "./usePhoneData.js";
 import { WorkoutScreen } from "./WorkoutScreen.js";
 
@@ -60,6 +61,7 @@ export function HomeScreen({ onOpenSettings }: HomeScreenProps) {
   if (program === null) {
     return (
       <main className="screen">
+        <CloudLines data={data} now={now()} />
         <p className="empty-state">
           Щоб почати, треба відкрити файл Програми в налаштуваннях («Відкрити файл»).
         </p>

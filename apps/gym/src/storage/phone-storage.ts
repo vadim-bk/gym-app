@@ -1,7 +1,14 @@
 import type { Exercise, LogDocument, ProgramDocument } from "@gym/core";
 import { mergeExercises } from "./merge-exercises.js";
-import type { AppProgress, InProgressWorkout, OutboxRecord, PhoneData, PhoneStorage } from "./types.js";
+import type { AppProgress, InProgressWorkout, OutboxRecord, PhoneData, PhoneStorage, RestoreNotice } from "./types.js";
 import { emptyPhoneData } from "./types.js";
+
+export type CloudSnapshot = {
+  records: LogDocument[];
+  exercises: Exercise[];
+  programs: ProgramDocument[];
+  currentProgram: ProgramDocument;
+};
 
 function normalize(data: PhoneData): PhoneData {
   const empty = emptyPhoneData();
@@ -10,7 +17,34 @@ function normalize(data: PhoneData): PhoneData {
     ...data,
     progress: { ...empty.progress, ...data.progress },
     inProgress: data.inProgress ?? null,
+    outbox: (data.outbox ?? []).map((item) => ({
+      ...item,
+      exercises: item.exercises ?? [],
+    })),
+    cloudSavedAt: data.cloudSavedAt ?? null,
+    keyRejected: data.keyRejected ?? false,
+    restoreNotice: data.restoreNotice ?? null,
   };
+}
+
+function outboxRecord(exercises: Exercise[], record: LogDocument): OutboxRecord {
+  const used = new Set(record.entries.map((entry) => entry.exerciseId));
+  return {
+    id: record.id,
+    kind: "log",
+    body: record,
+    exercises: exercises.filter((exercise) => exercise.unchecked && used.has(exercise.id)),
+  };
+}
+
+function nextUndone(program: ProgramDocument, records: LogDocument[]): { index: number; lap: number } {
+  const mine = records.filter((record) => record.programId === program.id);
+  if (mine.length === 0) return { index: 0, lap: 1 };
+  const lap = mine.reduce((highest, record) => Math.max(highest, record.lap), 1);
+  const done = new Set(mine.filter((record) => record.lap === lap).map((record) => record.workoutId));
+  const index = program.workouts.findIndex((workout) => !done.has(workout.id));
+  if (index < 0) return { index: 0, lap: lap + 1 };
+  return { index, lap };
 }
 
 function activateProgram(program: ProgramDocument): AppProgress {
@@ -87,7 +121,7 @@ export function createPhoneStorage(adapter: PhoneStorage) {
 
   async function setDeviceKey(deviceKey: string | null): Promise<void> {
     const data = await read();
-    await adapter.write({ ...data, deviceKey });
+    await adapter.write({ ...data, deviceKey, keyRejected: false });
   }
 
   async function saveLog(record: LogDocument): Promise<void> {
@@ -122,12 +156,73 @@ export function createPhoneStorage(adapter: PhoneStorage) {
     await adapter.write({ ...data, inProgress });
   }
 
-  async function clearNewProgramNotice(): Promise<void> {
+  async function clearLaunchNotices(): Promise<void> {
     const data = await read();
-    if (data.progress.newProgramNotice === null) return;
+    if (data.progress.newProgramNotice === null && data.restoreNotice === null) return;
     await adapter.write({
       ...data,
+      restoreNotice: null,
       progress: { ...data.progress, newProgramNotice: null },
+    });
+  }
+
+  async function noteLogAccepted(id: string, savedAt: string): Promise<void> {
+    const data = await read();
+    await adapter.write({
+      ...data,
+      outbox: data.outbox.filter((item) => item.id !== id),
+      cloudSavedAt: savedAt,
+      keyRejected: false,
+    });
+  }
+
+  async function noteKeyRejected(): Promise<void> {
+    const data = await read();
+    if (data.keyRejected) return;
+    await adapter.write({ ...data, keyRejected: true });
+  }
+
+  async function noteKeyAccepted(): Promise<void> {
+    const data = await read();
+    if (!data.keyRejected) return;
+    await adapter.write({ ...data, keyRejected: false });
+  }
+
+  async function restoreEmpty(snapshot: CloudSnapshot): Promise<void> {
+    const data = await read();
+    if (data.programs.length > 0 || data.log.length > 0) return;
+    const programsById = new Map<string, ProgramDocument>();
+    for (const program of snapshot.programs) programsById.set(program.id, program);
+    programsById.set(snapshot.currentProgram.id, snapshot.currentProgram);
+    const programs = [...programsById.values()];
+    let exercises = snapshot.exercises;
+    for (const program of programs) exercises = mergeExercises(exercises, program.exercises);
+    const place = nextUndone(snapshot.currentProgram, snapshot.records);
+    const workout = snapshot.currentProgram.workouts[place.index];
+    const restoreNotice: RestoreNotice | null =
+      workout === undefined
+        ? null
+        : {
+            workoutCount: snapshot.records.length,
+            nextWorkoutLabel: workout.label,
+            programName: snapshot.currentProgram.name,
+          };
+    await adapter.write({
+      ...data,
+      programs,
+      exercises,
+      log: snapshot.records,
+      inProgress: null,
+      keyRejected: false,
+      restoreNotice,
+      progress: {
+        currentProgramId: snapshot.currentProgram.id,
+        nextWorkoutIndex: place.index,
+        lap: place.lap,
+        pendingProgramId: null,
+        pendingUntilWorkoutId: null,
+        newProgramNotice: null,
+      },
     });
   }
 
@@ -152,6 +247,7 @@ export function createPhoneStorage(adapter: PhoneStorage) {
     await adapter.write({
       ...data,
       log,
+      outbox: [...data.outbox.filter((item) => item.id !== record.id), outboxRecord(data.exercises, record)],
       inProgress: null,
       progress,
     });
@@ -167,7 +263,11 @@ export function createPhoneStorage(adapter: PhoneStorage) {
     dequeueOutbox,
     saveInProgress,
     addExercise,
-    clearNewProgramNotice,
+    clearLaunchNotices,
+    noteLogAccepted,
+    noteKeyRejected,
+    noteKeyAccepted,
+    restoreEmpty,
     skipUnfinishedWorkout,
     finishWorkout,
   };

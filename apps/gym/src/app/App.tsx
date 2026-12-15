@@ -1,5 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import type { PhoneStore } from "../storage/phone-storage.js";
+import { createPhoneSync } from "../sync/phone-sync.js";
 import { AppDepsProvider } from "./AppDeps.js";
 import { HomeScreen } from "./HomeScreen.js";
 import { SettingsScreen } from "./SettingsScreen.js";
@@ -24,11 +25,14 @@ function defaultNow(): Date {
 export function App({ store, now = defaultNow, updates }: GymAppProps) {
   const [screen, setScreen] = useState<Screen>("home");
   const [ready, setReady] = useState(false);
+  const sync = useMemo(() => createPhoneSync(store, now), [store, now]);
 
   useEffect(() => {
     let active = true;
     void (async () => {
-      await store.clearNewProgramNotice();
+      await store.clearLaunchNotices();
+      if (!active) return;
+      await sync.onLaunch();
       if (!active) return;
       updates?.listen(async (install) => {
         if (!updates.online()) return;
@@ -42,12 +46,12 @@ export function App({ store, now = defaultNow, updates }: GymAppProps) {
     return () => {
       active = false;
     };
-  }, [store, updates]);
+  }, [store, updates, sync]);
 
   if (!ready) return null;
 
   return (
-    <AppDepsProvider deps={{ store, now }}>
+    <AppDepsProvider deps={{ store, now, sync }}>
       {screen === "home" ? (
         <HomeScreen onOpenSettings={() => setScreen("settings")} />
       ) : (
