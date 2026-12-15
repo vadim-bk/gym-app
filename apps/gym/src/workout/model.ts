@@ -8,16 +8,11 @@ import {
   type NextWeightContext,
   type Prescription,
   type ProgramDocument,
-  type SetTarget,
   type Workout,
   type WorkingLogSet,
 } from "@gym/core";
-import type {
-  InProgressWorkout,
-  SessionEntry,
-  SessionFigures,
-  SessionTarget,
-} from "../storage/types.js";
+import type { InProgressWorkout, SessionEntry, SessionFigures, SessionTarget } from "../storage/types.js";
+import { figuresFromTarget } from "./deviations.js";
 
 export type WorkoutUnit = {
   id: string;
@@ -90,20 +85,10 @@ export function freshEntries(
       exerciseId: prescription.exerciseId,
       skipped: false,
       warmUps: targets.warmUps,
-      sets: targets.working.map(toFigures),
-      drops: targets.drops.map(toFigures),
+      sets: targets.working.map(figuresFromTarget),
+      drops: targets.drops.map(figuresFromTarget),
     };
   });
-}
-
-function toFigures(target: SetTarget): SessionFigures {
-  return {
-    prefilledWeight: target.weight,
-    prefilledReps: target.reps,
-    actualWeight: target.weight,
-    actualReps: target.reps,
-    skipped: false,
-  };
 }
 
 function effortPhrase(effort: Effort): string {
@@ -128,9 +113,16 @@ export function formatWarmUpLine(warmUps: SessionTarget[]): string | null {
 }
 
 export function formatClosedSets(entry: SessionEntry, exercise: Exercise | undefined): string {
+  if (entry.skipped) return "Не виконано";
   return [...entry.sets, ...entry.drops]
-    .map((set) => `${formatClosedWeight(exercise, set.actualWeight)} × ${formatReps(set.actualReps)}`)
+    .map((set) =>
+      set.skipped ? "пропущено" : `${formatClosedWeight(exercise, set.actualWeight)} × ${formatReps(set.actualReps)}`,
+    )
     .join(", ");
+}
+
+export function formatKilograms(weight: number): string {
+  return `${formatNumber(weight)} кг`;
 }
 
 export function formatOpenWeight(exercise: Exercise, weight: number | null): string {
@@ -193,6 +185,13 @@ export function isUntouched(entry: SessionEntry): boolean {
   );
 }
 
+export function entryChanged(entry: SessionEntry, prescribedExerciseId: string): boolean {
+  if (entry.reason !== undefined) return true;
+  if (entry.exerciseId !== prescribedExerciseId) return true;
+  if (entry.replacedPrescriptionId !== undefined) return true;
+  return !isUntouched(entry);
+}
+
 export function hasMissingWeight(entries: SessionEntry[], exercises: Exercise[]): boolean {
   return entries.some((entry) => {
     if (entry.skipped) return false;
@@ -219,12 +218,17 @@ export function toLogDocument(
       if (parentSetIndex >= 0) {
         for (const drop of entry.drops) sets.push(toDrop(entry.skipped, drop, parentSetIndex));
       }
-      return {
+      const loggedEntry: LogDocument["entries"][number] = {
         prescriptionId: entry.prescriptionId,
         exerciseId: entry.exerciseId,
         skipped: entry.skipped,
         sets,
       };
+      if (entry.replacedPrescriptionId !== undefined) {
+        loggedEntry.replacedPrescriptionId = entry.replacedPrescriptionId;
+      }
+      if (entry.reason !== undefined) loggedEntry.reason = entry.reason;
+      return loggedEntry;
     }),
   };
 }
