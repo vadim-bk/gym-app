@@ -558,6 +558,83 @@ it("sends an edited past Workout while online and the next target changes", asyn
   expect((await view.store.read()).outbox).toEqual([]);
 });
 
+it("editing a past Workout re-sends its record and changes the next target", async () => {
+  const user = userEvent.setup();
+  const program = oneWorkoutProgram("program-1", "Програма 1", [
+    lateral("lat_raise", "Махи гантелей в сторони", false),
+  ]);
+  const past = logRecord("past", program.id, "w1", "lat_raise");
+  const entry = past.entries[0]!;
+  entry.prescriptionId = "p1";
+  const set = entry.sets[0]!;
+  set.prefilledWeight = 5;
+  set.prefilledReps = 12;
+  set.actualWeight = 5;
+  set.actualReps = 12;
+  const initial: PhoneData = {
+    ...emptyPhoneData(),
+    deviceKey: "phone-secret",
+    programs: [program],
+    exercises: program.exercises,
+    log: [past],
+    progress: {
+      ...emptyPhoneData().progress,
+      currentProgramId: program.id,
+      nextWorkoutIndex: 0,
+      lap: 1,
+    },
+  };
+  const online = captureFetch(async (call) => {
+    if (call.method === "PUT") return new Response(null, { status: 204 });
+    return json({ currentProgram: null, programs: [] });
+  });
+  const view = renderGymApp({ initial, fetch: online.fetch, now: noon(2026, 12, 14) });
+
+  expect(await screen.findByRole("button", { name: "5 кг" })).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "13" })).toBeInTheDocument();
+
+  await user.click(screen.getByRole("button", { name: "Минулі Тренування" }));
+  const listed = await screen.findByRole("button", { name: "01.12.2026 Тренування A" });
+  await user.click(listed);
+
+  expect(await screen.findByRole("button", { name: "12" })).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "5 кг" })).toBeInTheDocument();
+  expect(screen.queryByRole("button", { name: "13" })).not.toBeInTheDocument();
+
+  const reps = screen.getByRole("button", { name: "12" });
+  reps.focus();
+  await user.keyboard("{Shift>}{Enter}{/Shift}");
+  const pad = await screen.findByRole("dialog", { name: "Повтори" });
+  const input = within(pad).getByRole("textbox", { name: "Повтори" });
+  await user.clear(input);
+  await user.type(input, "15");
+  await user.click(within(pad).getByRole("button", { name: "Застосувати" }));
+  expect(await screen.findByRole("button", { name: "15" })).toBeInTheDocument();
+
+  await user.click(screen.getByRole("button", { name: "Завершити" }));
+  await user.click(within(await screen.findByRole("dialog", { name: "Підсумок тренування" })).getByRole("button", { name: "Зберегти" }));
+
+  expect(await screen.findByRole("button", { name: "6 кг" })).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "12" })).toBeInTheDocument();
+  expect(screen.queryByRole("button", { name: "13" })).not.toBeInTheDocument();
+  expect(screen.queryByRole("button", { name: "15" })).not.toBeInTheDocument();
+
+  const edited = structuredClone(past);
+  const editedSet = edited.entries[0]!.sets[0]!;
+  editedSet.actualReps = 15;
+  const puts = online.calls.filter((call) => call.method === "PUT");
+  expect(puts).toHaveLength(1);
+  expect(puts[0]?.pathname).toBe("/api/log/records");
+  expect(puts[0]?.authorization).toBe("Bearer phone-secret");
+  expect(puts[0]?.body).toEqual({ record: edited, exercises: [] });
+
+  const saved = await view.store.read();
+  expect(saved.log).toEqual([edited]);
+  expect(saved.outbox).toEqual([]);
+  expect(saved.progress).toMatchObject({ nextWorkoutIndex: 0, lap: 1 });
+  expect(saved.inProgress).toBeNull();
+});
+
 it("shares the Log, Exercises and Programs as one file", async () => {
   const user = userEvent.setup();
   const initial = phoneWithSample();

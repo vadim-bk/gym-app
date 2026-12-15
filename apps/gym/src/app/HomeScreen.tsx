@@ -1,9 +1,10 @@
-import type { ProgramDocument, Workout } from "@gym/core";
+import type { LogDocument, ProgramDocument, Workout } from "@gym/core";
 import { useState } from "react";
 import type { PhoneData } from "../storage/types.js";
-import { formatWorkoutDate } from "../workout/model.js";
+import { entriesFromLog, formatWorkoutDate } from "../workout/model.js";
 import { useAppDeps } from "./AppDeps.js";
 import { CloudLines } from "./CloudLines.js";
+import { PastWorkoutsScreen } from "./PastWorkoutsScreen.js";
 import { usePhoneData } from "./usePhoneData.js";
 import { WorkoutScreen } from "./WorkoutScreen.js";
 
@@ -46,6 +47,20 @@ function asksAboutUnfinished(data: PhoneData, today: string): boolean {
   return beganOnEarlierDay(inProgress.startedOn, today);
 }
 
+function pastWorkout(
+  data: PhoneData,
+  recordId: string,
+): { program: ProgramDocument; workout: Workout; record: LogDocument } | null {
+  const record = data.log.find((item) => item.id === recordId);
+  if (record === undefined) return null;
+  const program = data.programs.find((item) => item.id === record.programId);
+  const workout = program?.workouts.find((item) => item.id === record.workoutId);
+  if (program === undefined || workout === undefined) return null;
+  return { program, workout, record };
+}
+
+type PastPlace = "list" | { recordId: string };
+
 type HomeScreenProps = {
   onOpenSettings: () => void;
 };
@@ -54,6 +69,7 @@ export function HomeScreen({ onOpenSettings }: HomeScreenProps) {
   const { data, refresh } = usePhoneData();
   const { store, now } = useAppDeps();
   const [reviewUnfinished, setReviewUnfinished] = useState(false);
+  const [pastPlace, setPastPlace] = useState<PastPlace | null>(null);
   if (data === null) return null;
 
   const today = formatWorkoutDate(now());
@@ -101,12 +117,46 @@ export function HomeScreen({ onOpenSettings }: HomeScreenProps) {
     );
   }
 
+  if (pastPlace !== null) {
+    if (typeof pastPlace !== "string") {
+      const opened = pastWorkout(data, pastPlace.recordId);
+      if (opened !== null) {
+        return (
+          <WorkoutScreen
+            key={opened.record.id}
+            data={data}
+            refresh={refresh}
+            program={opened.program}
+            workout={opened.workout}
+            notice={null}
+            timeForNewProgram={false}
+            onOpenSettings={onOpenSettings}
+            pastEdit={{
+              recordId: opened.record.id,
+              date: opened.record.date,
+              lap: opened.record.lap,
+              entries: entriesFromLog(opened.workout, opened.record),
+            }}
+            onPastSaved={() => setPastPlace(null)}
+            onLeavePast={() => setPastPlace("list")}
+          />
+        );
+      }
+    }
+    return (
+      <PastWorkoutsScreen data={data} onBack={() => setPastPlace(null)} onOpen={(recordId) => setPastPlace({ recordId })} />
+    );
+  }
+
   const active = openedWorkout(data, today, reviewing);
   if (active === null) {
     return (
       <main className="screen">
         <CloudLines data={data} now={now()} />
         <p className="empty-state">У цій Програмі немає такого Тренування.</p>
+        <button type="button" className="link-button" onClick={() => setPastPlace("list")}>
+          Минулі Тренування
+        </button>
       </main>
     );
   }
@@ -124,6 +174,7 @@ export function HomeScreen({ onOpenSettings }: HomeScreenProps) {
       timeForNewProgram={timeForNewProgram}
       startOnSummary={reviewing}
       onOpenSettings={onOpenSettings}
+      onOpenPast={() => setPastPlace("list")}
     />
   );
 }

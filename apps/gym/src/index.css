@@ -51,6 +51,40 @@ button:focus-visible {
   gap: 0.75rem;
 }
 
+.past-heading {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.past-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.past-list button {
+  font: inherit;
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--soft);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.past-list button span:first-child {
+  color: var(--quiet);
+}
+
 .workout-header {
   display: flex;
   justify-content: space-between;
