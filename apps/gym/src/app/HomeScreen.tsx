@@ -78,6 +78,7 @@ export function HomeScreen({ onOpenSettings }: HomeScreenProps) {
       <main className="screen">
         <div className="summary-backdrop">
           <div role="dialog" aria-modal="true" aria-label="Незавершене Тренування" className="summary">
+            <CloudLines data={data} now={now()} />
             <h1>Незавершене Тренування</h1>
             <p>Почалось іншого дня.</p>
             <div className="summary-actions">
@@ -104,6 +105,7 @@ export function HomeScreen({ onOpenSettings }: HomeScreenProps) {
   if (active === null) {
     return (
       <main className="screen">
+        <CloudLines data={data} now={now()} />
         <p className="empty-state">У цій Програмі немає такого Тренування.</p>
       </main>
     );

@@ -157,26 +157,18 @@ export function createPhoneSync(store: PhoneStore, now: () => Date) {
       exercises: data.exercises,
       programs: data.programs,
     };
-    const file = new File([JSON.stringify(payload)], "zhurnal.json", { type: "application/json" });
+    // application/json is outside the iOS Share sheet allow-list, so the file is shared as text/plain.
+    const file = new File([JSON.stringify(payload)], "zhurnal.json", { type: "text/plain" });
     const share = navigator.share;
-    if (typeof share === "function") {
-      const shareData: ShareData = { files: [file], title: "Журнал" };
-      const canShare = navigator.canShare;
-      if (typeof canShare !== "function" || canShare(shareData)) {
-        try {
-          await share(shareData);
-          return;
-        } catch (error) {
-          if (error instanceof DOMException && error.name === "AbortError") return;
-        }
-      }
+    if (typeof share !== "function") return;
+    const shareData: ShareData = { files: [file], title: "Журнал" };
+    const canShare = navigator.canShare;
+    if (typeof canShare === "function" && !canShare(shareData)) return;
+    try {
+      await share(shareData);
+    } catch (error) {
+      if (error instanceof DOMException && error.name === "AbortError") return;
     }
-    const url = URL.createObjectURL(file);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = file.name;
-    link.click();
-    URL.revokeObjectURL(url);
   }
 
   return { onLaunch, afterLocalChange, saveDeviceKey, shareFile };

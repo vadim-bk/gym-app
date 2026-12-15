@@ -564,8 +564,11 @@ it("shares the Log, Exercises and Programs as one file", async () => {
   initial.deviceKey = "secret-key-not-in-file";
   initial.log = [logRecord("kept", sampleProgram.id, "a1")];
   const share = vi.fn(async (_data?: ShareData) => undefined);
-  const previous = Object.getOwnPropertyDescriptor(navigator, "share");
+  const canShare = vi.fn((data?: ShareData) => data?.files?.every((file) => file.type === "text/plain") ?? false);
+  const previousShare = Object.getOwnPropertyDescriptor(navigator, "share");
+  const previousCanShare = Object.getOwnPropertyDescriptor(navigator, "canShare");
   Object.defineProperty(navigator, "share", { configurable: true, writable: true, value: share });
+  Object.defineProperty(navigator, "canShare", { configurable: true, writable: true, value: canShare });
   try {
     renderGymApp({ initial, fetch: useFakeFetchStub(), now: noon(2026, 12, 14) });
     await user.click(await screen.findByRole("button", { name: "Налаштування" }));
@@ -574,6 +577,7 @@ it("shares the Log, Exercises and Programs as one file", async () => {
     const files = share.mock.calls[0]?.[0]?.files ?? [];
     expect(files).toHaveLength(1);
     expect(files[0]?.name).toBe("zhurnal.json");
+    expect(files[0]?.type).toBe("text/plain");
     const parsed = JSON.parse(await files[0]!.text()) as {
       log: { id: string }[];
       exercises: { id: string }[];
@@ -583,8 +587,45 @@ it("shares the Log, Exercises and Programs as one file", async () => {
     expect(parsed.exercises.map((exercise) => exercise.id)).toContain("bench");
     expect(parsed.programs.map((program) => program.id)).toEqual([sampleProgram.id]);
     expect(JSON.stringify(parsed)).not.toContain("secret-key-not-in-file");
+    expect(document.querySelector("a[download]")).not.toBeInTheDocument();
   } finally {
-    if (previous === undefined) Reflect.deleteProperty(navigator, "share");
-    else Object.defineProperty(navigator, "share", previous);
+    if (previousShare === undefined) Reflect.deleteProperty(navigator, "share");
+    else Object.defineProperty(navigator, "share", previousShare);
+    if (previousCanShare === undefined) Reflect.deleteProperty(navigator, "canShare");
+    else Object.defineProperty(navigator, "canShare", previousCanShare);
   }
+});
+
+it("shows the cloud line and both warnings while asking about an unfinished Workout", async () => {
+  const initial = phoneWithSample();
+  const now = noon(2026, 12, 14);
+  initial.cloudSavedAt = now().toISOString();
+  initial.keyRejected = true;
+  initial.outbox = [queued("old-workout", "2026-12-10")];
+  initial.inProgress = {
+    programId: sampleProgram.id,
+    workoutId: "a1",
+    openUnitId: "a1-bench",
+    startedOn: "2026-12-10",
+    entries: [],
+  };
+  renderGymApp({ initial, fetch: useFakeFetchStub(), now });
+  const question = await screen.findByRole("dialog", { name: "Незавершене Тренування" });
+  expect(within(question).getByText("Збережено в хмарі: 14.12.2026, 12:00")).toBeInTheDocument();
+  expect(within(question).getByText("Не збережено в хмарі понад 3 дні.")).toBeInTheDocument();
+  expect(within(question).getByText("Ключ відхилено.")).toBeInTheDocument();
+});
+
+it("shows the cloud line and both warnings when the Program has no such Workout", async () => {
+  const initial = phoneWithSample();
+  const now = noon(2026, 12, 14);
+  initial.cloudSavedAt = now().toISOString();
+  initial.keyRejected = true;
+  initial.outbox = [queued("old-workout", "2026-12-10")];
+  initial.progress.nextWorkoutIndex = initial.programs[0]!.workouts.length;
+  renderGymApp({ initial, fetch: useFakeFetchStub(), now });
+  expect(await screen.findByText("У цій Програмі немає такого Тренування.")).toBeInTheDocument();
+  expect(screen.getByText("Збережено в хмарі: 14.12.2026, 12:00")).toBeInTheDocument();
+  expect(screen.getByText("Не збережено в хмарі понад 3 дні.")).toBeInTheDocument();
+  expect(screen.getByText("Ключ відхилено.")).toBeInTheDocument();
 });
