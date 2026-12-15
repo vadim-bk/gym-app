@@ -133,8 +133,8 @@ export function createPhoneSync(store: PhoneStore, now: () => Date) {
       return;
     }
     const result = await sendOutbox(key);
-    if (result === "rejected" || result === "stopped") return;
     await pullProgram(key);
+    if (result === "rejected") await store.noteKeyRejected();
   }
 
   async function afterLocalChange(): Promise<void> {

@@ -131,8 +131,12 @@ export function createPhoneStorage(adapter: PhoneStorage) {
 
   async function replaceLog(record: LogDocument): Promise<void> {
     const data = await read();
+    const known = data.log.some((item) => item.id === record.id);
     const log = data.log.map((item) => (item.id === record.id ? record : item));
-    await adapter.write({ ...data, log });
+    const outbox = known
+      ? [...data.outbox.filter((item) => item.id !== record.id), outboxRecord(data.exercises, record)]
+      : data.outbox;
+    await adapter.write({ ...data, log, outbox });
   }
 
   async function enqueueOutbox(record: OutboxRecord): Promise<void> {

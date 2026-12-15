@@ -393,6 +393,85 @@ it("restores an empty app once the key is entered and continues from the next un
   expect(remote.calls.map((call) => call.pathname).sort()).toEqual(["/api/log", "/api/restore"]);
 });
 
+it("fetches the current Program when the outbox send is rejected", async () => {
+  const initial = phoneWithSample();
+  initial.deviceKey = "phone-secret";
+  initial.outbox = [queued("blocked", "2026-12-14")];
+  const incoming = programNamed("program-2", "Програма 2");
+  const remote = captureFetch(async (call) => {
+    if (call.method === "PUT") return new Response("Forbidden", { status: 403 });
+    return json({ currentProgram: incoming, programs: [incoming] });
+  });
+  renderGymApp({ initial, fetch: remote.fetch, now: noon(2026, 12, 14) });
+  expect(await screen.findByText("Нова програма: Програма 2")).toBeInTheDocument();
+  expect(screen.getByText("Ключ відхилено.")).toBeInTheDocument();
+});
+
+it("fetches the current Program when the outbox send stops on a failed Workout", async () => {
+  const initial = phoneWithSample();
+  initial.deviceKey = "phone-secret";
+  initial.outbox = [queued("blocked", "2026-12-14")];
+  const incoming = programNamed("program-2", "Програма 2");
+  const remote = captureFetch(async (call) => {
+    if (call.method === "PUT") return new Response("unavailable", { status: 500 });
+    return json({ currentProgram: incoming, programs: [incoming] });
+  });
+  renderGymApp({ initial, fetch: remote.fetch, now: noon(2026, 12, 14) });
+  expect(await screen.findByText("Нова програма: Програма 2")).toBeInTheDocument();
+  expect(screen.queryByText("Ключ відхилено.")).not.toBeInTheDocument();
+});
+
+it("sends an edited past Workout on the next launch and the next target changes", async () => {
+  const program = oneWorkoutProgram("program-1", "Програма 1", [
+    lateral("lat_raise", "Махи гантелей в сторони", false),
+  ]);
+  const past = logRecord("past", program.id, "w1", "lat_raise");
+  const entry = past.entries[0]!;
+  entry.prescriptionId = "p1";
+  const set = entry.sets[0]!;
+  set.prefilledWeight = 5;
+  set.prefilledReps = 12;
+  set.actualWeight = 5;
+  set.actualReps = 12;
+  const initial: PhoneData = {
+    ...emptyPhoneData(),
+    deviceKey: "phone-secret",
+    programs: [program],
+    exercises: program.exercises,
+    log: [past],
+    progress: {
+      ...emptyPhoneData().progress,
+      currentProgramId: program.id,
+      nextWorkoutIndex: 0,
+      lap: 1,
+    },
+  };
+  const offline = captureFetch(async () => {
+    throw new TypeError("Failed to fetch");
+  });
+  const first = renderGymApp({ initial, fetch: offline.fetch, now: noon(2026, 12, 14) });
+  expect(await screen.findByRole("button", { name: "5 кг" })).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "13" })).toBeInTheDocument();
+
+  const edited = structuredClone(past);
+  const editedSet = edited.entries[0]!.sets[0]!;
+  editedSet.actualReps = 15;
+  await first.store.replaceLog(edited);
+  first.unmount();
+
+  const online = captureFetch(async (call) => {
+    if (call.method === "PUT") return new Response(null, { status: 204 });
+    return json({ currentProgram: null, programs: [] });
+  });
+  renderGymApp({ store: first.store, fetch: online.fetch, now: noon(2026, 12, 14) });
+  expect(await screen.findByRole("button", { name: "6 кг" })).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "12" })).toBeInTheDocument();
+  const put = online.calls.find((call) => call.method === "PUT");
+  expect(put?.pathname).toBe("/api/log/records");
+  expect(put?.authorization).toBe("Bearer phone-secret");
+  expect(put?.body).toEqual({ record: edited, exercises: [] });
+});
+
 it("shares the Log, Exercises and Programs as one file", async () => {
   const user = userEvent.setup();
   const initial = phoneWithSample();
