@@ -33,10 +33,11 @@ async function importSampleProgram() {
 
 it("imports the sample Program and shows Workout A exercises", async () => {
   await importSampleProgram();
+  expect(screen.getByRole("heading", { name: "Тренування A" })).toBeInTheDocument();
   expect(screen.getByText("Вертикальна тяга верхнього блока")).toBeInTheDocument();
   expect(screen.getByText("Жим ногами")).toBeInTheDocument();
   expect(screen.getByText("Махи гантелей в сторони стоячи")).toBeInTheDocument();
-  expect(screen.getByText(/55 × 8–12/)).toBeInTheDocument();
+  expect(screen.getAllByRole("cell", { name: "55 кг" })).toHaveLength(3);
 });
 
 it("shows a Ukrainian error for a bad Program file and keeps the empty home state", async () => {

@@ -12,6 +12,35 @@ export type AppProgress = {
   lap: number;
 };
 
+export type SessionTarget = {
+  weight: number | null;
+  reps: number | null;
+};
+
+export type SessionFigures = {
+  prefilledWeight: number | null;
+  prefilledReps: number | null;
+  actualWeight: number | null;
+  actualReps: number | null;
+  skipped: boolean;
+};
+
+export type SessionEntry = {
+  prescriptionId: string;
+  exerciseId: string;
+  skipped: boolean;
+  warmUps: SessionTarget[];
+  sets: SessionFigures[];
+  drops: SessionFigures[];
+};
+
+export type InProgressWorkout = {
+  programId: string;
+  workoutId: string;
+  openUnitId: string;
+  entries: SessionEntry[];
+};
+
 export type PhoneData = {
   programs: ProgramDocument[];
   exercises: Exercise[];
@@ -19,6 +48,7 @@ export type PhoneData = {
   outbox: OutboxRecord[];
   deviceKey: string | null;
   progress: AppProgress;
+  inProgress: InProgressWorkout | null;
 };
 
 export const emptyPhoneData = (): PhoneData => ({
@@ -27,12 +57,13 @@ export const emptyPhoneData = (): PhoneData => ({
   log: [],
   outbox: [],
   deviceKey: null,
-  progress: {
-    currentProgramId: null,
-    nextWorkoutIndex: 0,
-    lap: 1,
-  },
-});
+    progress: {
+      currentProgramId: null,
+      nextWorkoutIndex: 0,
+      lap: 1,
+    },
+    inProgress: null,
+  });
 
 export interface PhoneStorage {
   read(): Promise<PhoneData>;
