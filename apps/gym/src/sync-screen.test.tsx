@@ -393,6 +393,42 @@ it("restores an empty app once the key is entered and continues from the next un
   expect(remote.calls.map((call) => call.pathname).sort()).toEqual(["/api/log", "/api/restore"]);
 });
 
+it("counts a mapped unchecked Exercise after restore when an older catalogue arrives later", async () => {
+  const user = userEvent.setup();
+  const known = lateral("lat_raise", "Махи гантелей в сторони", false);
+  const typed = lateral("typed", "Махи як вийшло", true);
+  const mapped = lateral("typed", "Махи як вийшло", true, "lat_raise");
+  const current = oneWorkoutProgram("program-now", "Поточна", [known, mapped]);
+  const older = oneWorkoutProgram("program-old", "Стара", [known, typed]);
+  const record = logRecord("mapped-log", older.id, "w1", "typed");
+  const entry = record.entries[0]!;
+  entry.prescriptionId = "p1";
+  const set = entry.sets[0]!;
+  set.prefilledWeight = 5;
+  set.prefilledReps = 12;
+  set.actualWeight = 5;
+  set.actualReps = 12;
+  const remote = captureFetch(async (call) => {
+    if (call.pathname === "/api/log") return json({ records: [record], exercises: [known, typed] });
+    if (call.pathname === "/api/restore") return json({ currentProgram: current, programs: [current, older] });
+    return new Response("Not Found", { status: 404 });
+  });
+  const view = renderGymApp({ fetch: remote.fetch, now: noon(2026, 12, 14) });
+
+  await user.click(await screen.findByRole("button", { name: "Налаштування" }));
+  await user.type(screen.getByRole("textbox", { name: "Ключ" }), "phone-secret");
+  await user.click(screen.getByRole("button", { name: "Назад" }));
+
+  expect(await screen.findByRole("heading", { name: "Махи гантелей в сторони" })).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "5 кг" })).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "13" })).toBeInTheDocument();
+  await user.click(screen.getByRole("button", { name: "Минулого разу" }));
+  expect(screen.getByText("5 × 12")).toBeInTheDocument();
+
+  const saved = await view.store.read();
+  expect(saved.log[0]?.entries[0]?.exerciseId).toBe("typed");
+});
+
 it("fetches the current Program when the outbox send is rejected", async () => {
   const initial = phoneWithSample();
   initial.deviceKey = "phone-secret";
@@ -470,6 +506,56 @@ it("sends an edited past Workout on the next launch and the next target changes"
   expect(put?.pathname).toBe("/api/log/records");
   expect(put?.authorization).toBe("Bearer phone-secret");
   expect(put?.body).toEqual({ record: edited, exercises: [] });
+});
+
+it("sends an edited past Workout while online and the next target changes", async () => {
+  const program = oneWorkoutProgram("program-1", "Програма 1", [
+    lateral("lat_raise", "Махи гантелей в сторони", false),
+  ]);
+  const past = logRecord("past", program.id, "w1", "lat_raise");
+  const entry = past.entries[0]!;
+  entry.prescriptionId = "p1";
+  const set = entry.sets[0]!;
+  set.prefilledWeight = 5;
+  set.prefilledReps = 12;
+  set.actualWeight = 5;
+  set.actualReps = 12;
+  const initial: PhoneData = {
+    ...emptyPhoneData(),
+    deviceKey: "phone-secret",
+    programs: [program],
+    exercises: program.exercises,
+    log: [past],
+    progress: {
+      ...emptyPhoneData().progress,
+      currentProgramId: program.id,
+      nextWorkoutIndex: 0,
+      lap: 1,
+    },
+  };
+  const online = captureFetch(async (call) => {
+    if (call.method === "PUT") return new Response(null, { status: 204 });
+    return json({ currentProgram: null, programs: [] });
+  });
+  const view = renderGymApp({ initial, fetch: online.fetch, now: noon(2026, 12, 14) });
+  expect(await screen.findByRole("button", { name: "5 кг" })).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "13" })).toBeInTheDocument();
+  expect(screen.queryByText(/Збережено в хмарі/)).not.toBeInTheDocument();
+
+  const edited = structuredClone(past);
+  const editedSet = edited.entries[0]!.sets[0]!;
+  editedSet.actualReps = 15;
+  await view.store.replaceLog(edited);
+
+  expect(await screen.findByText("Збережено в хмарі: 14.12.2026, 12:00")).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "6 кг" })).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "12" })).toBeInTheDocument();
+  const puts = online.calls.filter((call) => call.method === "PUT");
+  expect(puts).toHaveLength(1);
+  expect(puts[0]?.pathname).toBe("/api/log/records");
+  expect(puts[0]?.authorization).toBe("Bearer phone-secret");
+  expect(puts[0]?.body).toEqual({ record: edited, exercises: [] });
+  expect((await view.store.read()).outbox).toEqual([]);
 });
 
 it("shares the Log, Exercises and Programs as one file", async () => {

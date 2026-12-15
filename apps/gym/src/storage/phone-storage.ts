@@ -81,7 +81,18 @@ function advanceAfterFinish(
   return { ...progress, nextWorkoutIndex: index };
 }
 
+type PastWorkoutEdited = () => void | Promise<void>;
+
 export function createPhoneStorage(adapter: PhoneStorage) {
+  const pastWorkoutEdited = new Set<PastWorkoutEdited>();
+
+  function onPastWorkoutEdited(listener: PastWorkoutEdited): () => void {
+    pastWorkoutEdited.add(listener);
+    return () => {
+      pastWorkoutEdited.delete(listener);
+    };
+  }
+
   async function read(): Promise<PhoneData> {
     return normalize(await adapter.read());
   }
@@ -137,6 +148,8 @@ export function createPhoneStorage(adapter: PhoneStorage) {
       ? [...data.outbox.filter((item) => item.id !== record.id), outboxRecord(data.exercises, record)]
       : data.outbox;
     await adapter.write({ ...data, log, outbox });
+    if (!known) return;
+    for (const listener of [...pastWorkoutEdited]) await listener();
   }
 
   async function enqueueOutbox(record: OutboxRecord): Promise<void> {
@@ -200,7 +213,11 @@ export function createPhoneStorage(adapter: PhoneStorage) {
     programsById.set(snapshot.currentProgram.id, snapshot.currentProgram);
     const programs = [...programsById.values()];
     let exercises = snapshot.exercises;
-    for (const program of programs) exercises = mergeExercises(exercises, program.exercises);
+    for (const program of programs) {
+      if (program.id === snapshot.currentProgram.id) continue;
+      exercises = mergeExercises(exercises, program.exercises);
+    }
+    exercises = mergeExercises(exercises, snapshot.currentProgram.exercises);
     const place = nextUndone(snapshot.currentProgram, snapshot.records);
     const workout = snapshot.currentProgram.workouts[place.index];
     const restoreNotice: RestoreNotice | null =
@@ -263,6 +280,7 @@ export function createPhoneStorage(adapter: PhoneStorage) {
     setDeviceKey,
     saveLog,
     replaceLog,
+    onPastWorkoutEdited,
     enqueueOutbox,
     dequeueOutbox,
     saveInProgress,
