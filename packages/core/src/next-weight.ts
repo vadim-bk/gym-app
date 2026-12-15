@@ -486,7 +486,7 @@ function warmUpWeight(exercise: Exercise, workingWeight: number | null, reps: Qu
   return roundWeightDown(exercise, workingWeight * 0.7);
 }
 
-function computeWarmUps(exercise: Exercise, setGroups: SetGroup[], working: SetTarget[]): SetTarget[] {
+export function warmUpTargets(exercise: Exercise, setGroups: SetGroup[], working: SetTarget[]): SetTarget[] {
   const groups = warmUpGroups(setGroups);
   if (groups.length === 0) return [];
   const mainWorkingWeight = working.find((w) => w.weight !== null)?.weight ?? working[0]?.weight ?? null;
@@ -537,7 +537,7 @@ export function nextWeight(context: NextWeightContext, options: NextWeightOption
     Boolean(context.substitution),
   );
   return {
-    warmUps: computeWarmUps(progressionExercise, context.setGroups, working),
+    warmUps: warmUpTargets(progressionExercise, context.setGroups, working),
     working,
     drops: computeDrops(progressionExercise, context.drops, working),
   };

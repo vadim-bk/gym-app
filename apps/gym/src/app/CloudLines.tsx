@@ -24,7 +24,7 @@ function waitedMoreThanThreeDays(isoDay: string, now: Date): boolean {
 
 export function CloudLines({ data, now }: { data: PhoneData; now: Date }) {
   const saved = data.cloudSavedAt === null ? null : formatCloudSaved(data.cloudSavedAt);
-  const waiting = data.outbox.some((item) => waitedMoreThanThreeDays(item.body.date, now));
+  const waiting = data.outbox.some((item) => waitedMoreThanThreeDays(item.queuedOn ?? item.body.date, now));
   const notice = data.restoreNotice;
   if (saved === null && !waiting && !data.keyRejected && notice === null) return null;
 

@@ -5,6 +5,7 @@ export type OutboxRecord = {
   kind: "log";
   body: LogDocument;
   exercises: Exercise[];
+  queuedOn?: string;
 };
 
 export type RestoreNotice = {
@@ -55,6 +56,12 @@ export type InProgressWorkout = {
   entries: SessionEntry[];
 };
 
+export type PastWorkoutDraft = {
+  recordId: string;
+  openUnitId: string;
+  entries: SessionEntry[];
+};
+
 export type PhoneData = {
   programs: ProgramDocument[];
   exercises: Exercise[];
@@ -66,6 +73,7 @@ export type PhoneData = {
   restoreNotice: RestoreNotice | null;
   progress: AppProgress;
   inProgress: InProgressWorkout | null;
+  pastDraft: PastWorkoutDraft | null;
 };
 
 export const emptyPhoneData = (): PhoneData => ({
@@ -86,6 +94,7 @@ export const emptyPhoneData = (): PhoneData => ({
     newProgramNotice: null,
   },
   inProgress: null,
+  pastDraft: null,
 });
 
 export interface PhoneStorage {

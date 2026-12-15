@@ -26,6 +26,7 @@ import {
   entryChanged,
   formatClosedSets,
   formatKilograms,
+  formatLogDate,
   formatOpenWeight,
   formatReps,
   formatWarmUpLine,
@@ -39,6 +40,14 @@ import {
   workoutUnits,
 } from "../workout/model.js";
 
+type PastEdit = {
+  recordId: string;
+  date: string;
+  lap: number;
+  openUnitId?: string;
+  entries: SessionEntry[];
+};
+
 type WorkoutScreenProps = {
   data: PhoneData;
   refresh: () => Promise<void>;
@@ -48,6 +57,10 @@ type WorkoutScreenProps = {
   timeForNewProgram: boolean;
   startOnSummary?: boolean;
   onOpenSettings: () => void;
+  onOpenPast?: () => void;
+  pastEdit?: PastEdit;
+  onPastSaved?: () => void;
+  onLeavePast?: () => void;
 };
 
 type SetRef = { prescriptionId: string; list: SetList; index: number };
@@ -90,6 +103,10 @@ export function WorkoutScreen({
   timeForNewProgram,
   startOnSummary = false,
   onOpenSettings,
+  onOpenPast,
+  pastEdit,
+  onPastSaved,
+  onLeavePast,
 }: WorkoutScreenProps) {
   const { store, now, sync } = useAppDeps();
   const [summaryFor, setSummaryFor] = useState<string | null>(startOnSummary ? workout.id : null);
@@ -99,14 +116,16 @@ export function WorkoutScreen({
   const [picking, setPicking] = useState(false);
 
   const asOf = formatWorkoutDate(now());
-  const session = sessionForWorkout(data.inProgress, program.id, workout.id);
-  const entries = session?.entries ?? freshEntries(workout, data.exercises, data.programs, data.log, asOf);
+  const session = pastEdit === undefined ? sessionForWorkout(data.inProgress, program.id, workout.id) : null;
+  const liveEntries = session?.entries ?? freshEntries(workout, data.exercises, data.programs, data.log, asOf);
+  const entries = pastEdit === undefined ? liveEntries : pastEdit.entries;
   const entriesRef = useRef(entries);
   const updatesInFlight = useRef(0);
   const updateChain = useRef(Promise.resolve());
   if (updatesInFlight.current === 0) entriesRef.current = entries;
   const units = workoutUnits(workout);
-  const currentUnit = units.find((unit) => unit.id === session?.openUnitId) ?? units[0];
+  const openUnitId = pastEdit !== undefined ? pastEdit.openUnitId : session?.openUnitId;
+  const currentUnit = units.find((unit) => unit.id === openUnitId) ?? units[0];
   const summaryOpen = summaryFor === workout.id;
 
   useEffect(() => {
@@ -131,6 +150,15 @@ export function WorkoutScreen({
   }
 
   async function commit(next: InProgressWorkout) {
+    if (pastEdit !== undefined) {
+      await store.savePastDraft({
+        recordId: pastEdit.recordId,
+        openUnitId: next.openUnitId,
+        entries: next.entries,
+      });
+      await refresh();
+      return;
+    }
     await store.saveInProgress(next);
     await refresh();
   }
@@ -190,6 +218,19 @@ export function WorkoutScreen({
   }
 
   async function onSave() {
+    if (pastEdit !== undefined) {
+      const record = toLogDocument(entries, {
+        id: pastEdit.recordId,
+        date: pastEdit.date,
+        programId: program.id,
+        workoutId: workout.id,
+        lap: pastEdit.lap,
+      });
+      await store.replaceLog(record, asOf);
+      setSummaryFor(null);
+      onPastSaved?.();
+      return;
+    }
     const record = toLogDocument(entries, {
       id: crypto.randomUUID(),
       date: session?.startedOn ?? asOf,
@@ -197,7 +238,7 @@ export function WorkoutScreen({
       workoutId: workout.id,
       lap: data.progress.lap,
     });
-    await store.finishWorkout(record);
+    await store.finishWorkout(record, asOf);
     await sync.afterLocalChange();
     setSummaryFor(null);
     await refresh();
@@ -277,13 +318,19 @@ export function WorkoutScreen({
         <p className="workout-meta">
           <span>{program.name}</span>
           <span>
-            {openedPlace} з {program.workouts.length}
+            {pastEdit === undefined ? `${openedPlace} з ${program.workouts.length}` : formatLogDate(pastEdit.date)}
           </span>
         </p>
       </header>
-      <button type="button" className="link-button" onClick={() => setPicking(true)}>
-        Інше тренування
-      </button>
+      {pastEdit === undefined ? (
+        <button type="button" className="link-button" onClick={() => setPicking(true)}>
+          Інше тренування
+        </button>
+      ) : (
+        <button type="button" className="link-button" onClick={() => onLeavePast?.()}>
+          Назад
+        </button>
+      )}
       <ul className="exercise-list">
         {units.flatMap((unit) => {
           if (unit.id === currentUnit.id) {
@@ -345,6 +392,11 @@ export function WorkoutScreen({
       <button type="button" className="finish-button" onClick={() => void onFinish()}>
         Завершити
       </button>
+      {onOpenPast !== undefined ? (
+        <button type="button" className="link-button" onClick={onOpenPast}>
+          Минулі Тренування
+        </button>
+      ) : null}
       <button type="button" className="link-button" onClick={onOpenSettings}>
         Налаштування
       </button>

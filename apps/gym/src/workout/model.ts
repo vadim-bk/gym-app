@@ -1,10 +1,13 @@
 import {
   FORMAT_VERSION,
   nextWeight,
+  warmUpTargets,
   type DropLogSet,
   type Effort,
   type Exercise,
   type LogDocument,
+  type LogEntry,
+  type LoggedFigures,
   type NextWeightContext,
   type Prescription,
   type ProgramDocument,
@@ -24,6 +27,12 @@ export function formatWorkoutDate(now: Date): string {
   const month = String(now.getMonth() + 1).padStart(2, "0");
   const day = String(now.getDate()).padStart(2, "0");
   return `${year}-${month}-${day}`;
+}
+
+export function formatLogDate(isoDay: string): string {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDay);
+  if (match === null) return isoDay;
+  return `${match[3]}.${match[2]}.${match[1]}`;
 }
 
 export function workoutUnits(workout: Workout): WorkoutUnit[] {
@@ -209,6 +218,67 @@ export function hasMissingWeight(entries: SessionEntry[], exercises: Exercise[])
     if (exercise?.equipment === "bodyweight") return false;
     return entry.sets.some((set) => !set.skipped && set.actualWeight === null);
   });
+}
+
+export function entriesFromLog(workout: Workout, record: LogDocument, exercises: Exercise[]): SessionEntry[] {
+  const used = new Set<string>();
+  const fromWorkout = workout.prescriptions.map((prescription) => {
+    const logged = record.entries.find((entry) => entry.prescriptionId === prescription.id);
+    if (logged === undefined) {
+      return {
+        prescriptionId: prescription.id,
+        exerciseId: prescription.exerciseId,
+        skipped: false,
+        warmUps: [],
+        sets: [],
+        drops: [],
+      };
+    }
+    used.add(logged.prescriptionId);
+    const exercise = exercises.find((item) => item.id === logged.exerciseId);
+    return sessionFromLogged(logged, warmUpsFromLogged(prescription, exercise, logged));
+  });
+  const extras = record.entries
+    .filter((entry) => !used.has(entry.prescriptionId))
+    .map((entry) => sessionFromLogged(entry, []));
+  return [...fromWorkout, ...extras];
+}
+
+function warmUpsFromLogged(
+  prescription: Prescription,
+  exercise: Exercise | undefined,
+  logged: LogEntry,
+): SessionTarget[] {
+  if (exercise === undefined) return [];
+  const working = logged.sets
+    .filter((set) => set.role === "working")
+    .map((set) => ({ weight: set.prefilledWeight, reps: set.prefilledReps }));
+  return warmUpTargets(exercise, prescription.setGroups, working);
+}
+
+function sessionFromLogged(logged: LogEntry, warmUps: SessionTarget[]): SessionEntry {
+  const entry: SessionEntry = {
+    prescriptionId: logged.prescriptionId,
+    exerciseId: logged.exerciseId,
+    skipped: logged.skipped,
+    warmUps,
+    sets: logged.sets.filter((set) => set.role === "working").map(figuresFromLog),
+    drops: logged.sets.filter((set) => set.role === "drop").map(figuresFromLog),
+  };
+  if (logged.replacedPrescriptionId !== undefined) entry.replacedPrescriptionId = logged.replacedPrescriptionId;
+  if (logged.reason !== undefined) entry.reason = logged.reason;
+  return entry;
+}
+
+function figuresFromLog(set: LoggedFigures): SessionFigures {
+  return {
+    prefilledWeight: set.prefilledWeight,
+    prefilledReps: set.prefilledReps,
+    actualWeight: set.actualWeight,
+    actualReps: set.actualReps,
+    skipped: set.skipped,
+    weightEdited: set.actualWeight !== set.prefilledWeight,
+  };
 }
 
 export function toLogDocument(

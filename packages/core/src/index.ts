@@ -36,6 +36,7 @@ export {
   isBetterResult,
   nextWeight,
   roundWeightDown,
+  warmUpTargets,
 } from "./next-weight.js";
 export type { NextWeightContext, NextWeightOptions, NextWeightTargets, SetTarget, WorkoutResult, WorkingSetSnapshot } from "./next-weight.js";
 export { sampleLog } from "./sample-log.js";

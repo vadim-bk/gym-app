@@ -1,6 +1,14 @@
 import type { Exercise, LogDocument, ProgramDocument } from "@gym/core";
 import { mergeExercises } from "./merge-exercises.js";
-import type { AppProgress, InProgressWorkout, OutboxRecord, PhoneData, PhoneStorage, RestoreNotice } from "./types.js";
+import type {
+  AppProgress,
+  InProgressWorkout,
+  OutboxRecord,
+  PastWorkoutDraft,
+  PhoneData,
+  PhoneStorage,
+  RestoreNotice,
+} from "./types.js";
 import { emptyPhoneData } from "./types.js";
 
 export type CloudSnapshot = {
@@ -17,6 +25,7 @@ function normalize(data: PhoneData): PhoneData {
     ...data,
     progress: { ...empty.progress, ...data.progress },
     inProgress: data.inProgress ?? null,
+    pastDraft: data.pastDraft ?? null,
     outbox: (data.outbox ?? []).map((item) => ({
       ...item,
       exercises: item.exercises ?? [],
@@ -27,13 +36,14 @@ function normalize(data: PhoneData): PhoneData {
   };
 }
 
-function outboxRecord(exercises: Exercise[], record: LogDocument): OutboxRecord {
+function outboxRecord(exercises: Exercise[], record: LogDocument, queuedOn: string): OutboxRecord {
   const used = new Set(record.entries.map((entry) => entry.exerciseId));
   return {
     id: record.id,
     kind: "log",
     body: record,
     exercises: exercises.filter((exercise) => exercise.unchecked && used.has(exercise.id)),
+    queuedOn,
   };
 }
 
@@ -140,14 +150,15 @@ export function createPhoneStorage(adapter: PhoneStorage) {
     await adapter.write({ ...data, log: [...data.log, record] });
   }
 
-  async function replaceLog(record: LogDocument): Promise<void> {
+  async function replaceLog(record: LogDocument, queuedOn = record.date): Promise<void> {
     const data = await read();
     const known = data.log.some((item) => item.id === record.id);
     const log = data.log.map((item) => (item.id === record.id ? record : item));
     const outbox = known
-      ? [...data.outbox.filter((item) => item.id !== record.id), outboxRecord(data.exercises, record)]
+      ? [...data.outbox.filter((item) => item.id !== record.id), outboxRecord(data.exercises, record, queuedOn)]
       : data.outbox;
-    await adapter.write({ ...data, log, outbox });
+    const pastDraft = data.pastDraft?.recordId === record.id ? null : data.pastDraft;
+    await adapter.write({ ...data, log, outbox, pastDraft });
     if (!known) return;
     for (const listener of [...pastWorkoutEdited]) await listener();
   }
@@ -171,6 +182,11 @@ export function createPhoneStorage(adapter: PhoneStorage) {
   async function saveInProgress(inProgress: InProgressWorkout): Promise<void> {
     const data = await read();
     await adapter.write({ ...data, inProgress });
+  }
+
+  async function savePastDraft(pastDraft: PastWorkoutDraft): Promise<void> {
+    const data = await read();
+    await adapter.write({ ...data, pastDraft });
   }
 
   async function clearLaunchNotices(): Promise<void> {
@@ -252,7 +268,7 @@ export function createPhoneStorage(adapter: PhoneStorage) {
     await adapter.write({ ...data, inProgress: null });
   }
 
-  async function finishWorkout(record: LogDocument): Promise<void> {
+  async function finishWorkout(record: LogDocument, queuedOn = record.date): Promise<void> {
     const data = await read();
     const log = [...data.log, record];
     const pending = data.programs.find((item) => item.id === data.progress.pendingProgramId);
@@ -268,7 +284,7 @@ export function createPhoneStorage(adapter: PhoneStorage) {
     await adapter.write({
       ...data,
       log,
-      outbox: [...data.outbox.filter((item) => item.id !== record.id), outboxRecord(data.exercises, record)],
+      outbox: [...data.outbox.filter((item) => item.id !== record.id), outboxRecord(data.exercises, record, queuedOn)],
       inProgress: null,
       progress,
     });
@@ -284,6 +300,7 @@ export function createPhoneStorage(adapter: PhoneStorage) {
     enqueueOutbox,
     dequeueOutbox,
     saveInProgress,
+    savePastDraft,
     addExercise,
     clearLaunchNotices,
     noteLogAccepted,
