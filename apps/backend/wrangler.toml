@@ -6,7 +6,10 @@ compatibility_flags = ["nodejs_compat"]
 [[d1_databases]]
 binding = "DB"
 database_name = "gym"
-database_id = "00000000-0000-0000-0000-000000000001"
+# This id is not a secret. Wrangler reads it from this file on deploy and
+# attaches the Worker to this D1 database. Opening the Log takes a Cloudflare
+# login or a device key kept outside git.
+database_id = "963a66e1-098e-4e15-a1dd-b087d074ef54"
 
 [assets]
 directory = "../gym/dist"
