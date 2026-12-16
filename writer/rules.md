@@ -199,7 +199,7 @@ Basis: ACSM 2009; Barsuhn et al. 2025.
 
 ## P2
 
-Every load change uses the Exercise's Weight step in `@gym/core` (`DEFAULT_WEIGHT_STEPS` or `exercise.weightStep`). Never use a percentage jump.
+Every load change uses the Exercise's Weight step in `@gym/core` (`DEFAULT_WEIGHT_STEPS` or `exercise.weightStep`), never a percentage of the current weight.
 
 Basis: ACSM 2009.
 
