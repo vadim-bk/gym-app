@@ -115,7 +115,7 @@ Basis: Halperin et al. 2022; Gym app v1 scope.
 
 ## L8
 
-Ladders (multiple 1-set working groups with descending or ascending rep targets inside the Exercise's rep range) are used freely. Mark each ladder in the Program review so the lifter can ask for equal sets instead. There is no mandatory heavy or light day.
+Ladders (multiple 1-set working groups with descending or ascending rep targets inside the Exercise's rep range) are used freely. Mark each ladder in the Program review so the lifter can ask for equal sets instead. There is no mandatory heavy or light Workout.
 
 Basis: Moesgaard et al. 2022; trainer style.
 
@@ -193,7 +193,7 @@ Basis: Nunes et al. 2021.
 
 ## P1
 
-Working set counts stay fixed across normal Workouts inside a Program. Load and reps progress via `nextWeight` in `@gym/core`. Push-ups (`repsOnly: true`) that reached 20 reps across all working sets are replaced by a weighted chest Exercise.
+Working set counts stay fixed across normal Workouts inside a Program. Load and reps progress via `nextWeight` in `@gym/core`. When push-ups (`repsOnly: true`) reach 20 reps across all working sets, the next Program prescribes a weighted chest Exercise.
 
 Basis: ACSM 2009; Barsuhn et al. 2025.
 
@@ -217,13 +217,13 @@ Basis: Program Writer Deload rule.
 
 ## P5
 
-Exactly one compound per movement pattern (`horizontal-push`, `horizontal-pull`, `vertical-push`, `vertical-pull`, `leg-press`, `hip-hinge`) is marked `mainExercise: true` across A and B. Keep it for about 2 Programs. Replace it earlier on a Stall, or on a logged knee-pain reason. An Exercise that caused knee pain is replaced in any case.
+Exactly one compound per movement pattern (`horizontal-push`, `horizontal-pull`, `vertical-push`, `vertical-pull`, `leg-press`, `hip-hinge`) is marked `mainExercise: true` across A and B. Keep it for about 2 Programs. On a Stall, or on a logged knee-pain reason, the next Program uses a different Exercise sooner. An Exercise that caused knee pain gets a different Exercise in the next Program in any case.
 
 Basis: Kassiano et al. 2022.
 
 ## P6
 
-1–2 accessory Exercises per muscle rotate between Programs. Prefer catalogue Exercises not used in the most recent Program. Make zero swaps inside a Program.
+1–2 accessory Exercises per muscle rotate between Programs. Prefer catalogue Exercises not used in the most recent Program. An Exercise stays the same across the Workouts of one Program.
 
 Basis: Kassiano et al. 2022; Baz-Valle et al. 2019.
 

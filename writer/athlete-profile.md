@@ -30,7 +30,7 @@ Held steady, not priority: `legs` at 4–6 working sets a week, `abs` at 2–4 w
 
 ## Starting volume
 
-The first Program starts near half the trainer's 3-day week: `chest` about 7–8 fractional sets, `back` about 8, `side-delts`, `rear-delts`, `biceps`, and `triceps` about 2 direct sets each. Later Programs add sets by the volume step until priority muscles reach 12–16.
+The first Program starts near half the trainer's week of 3 Workouts: `chest` about 7–8 fractional sets, `back` about 8, `side-delts`, `rear-delts`, `biceps`, and `triceps` about 2 direct sets each. Later Programs add sets by the volume step until priority muscles reach 12–16.
 
 ## Workout length
 
@@ -56,11 +56,11 @@ Left-knee meniscus injury. Never prescribe leg extension, barbell back squat, Sm
 
 Allowed leg work: leg press, seated leg curl, lying leg curl, Barbell/Smith/single-leg Romanian deadlift, back extension (hyperextension), hip adduction machine, and hip abduction machine.
 
-Any Exercise logged with knee pain (`reason: {"kind": "pain", "place": "knee"}`) is replaced in the next Program.
+The next Program uses a different Exercise for any Exercise logged with knee pain (`reason: {"kind": "pain", "place": "knee"}`).
 
 ## Variety
 
-The main compound of each movement pattern stays for about 2 Programs, unless it stalls or causes knee pain. 1–2 accessories per muscle rotate each Program. No Exercise swaps inside a Program. No mandatory pet Exercises.
+The main compound of each movement pattern stays for about 2 Programs, unless it stalls or causes knee pain. 1–2 accessories per muscle rotate each Program. An Exercise stays the same across the Workouts of one Program. No mandatory pet Exercises.
 
 ## Changes
 
