@@ -452,6 +452,10 @@ button:focus-visible {
   background: #fff;
 }
 
+.schematic-frames img:only-child {
+  width: 100%;
+}
+
 .schematic-caption {
   margin-top: 0.5rem;
   color: var(--quiet);

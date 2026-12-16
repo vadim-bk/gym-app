@@ -18,8 +18,8 @@ export function HintCard({ exercise, onClose }: { exercise: Exercise; onClose: (
         {exercise.hint !== undefined ? <p>{exercise.hint}</p> : null}
         {frames !== null ? (
           <div className="schematic-frames">
-            <img src={frames.start} alt="Початок" />
-            <img src={frames.end} alt="Кінець" />
+            <img src={frames.start} alt={frames.end === null ? "Початок і кінець" : "Початок"} />
+            {frames.end !== null ? <img src={frames.end} alt="Кінець" /> : null}
           </div>
         ) : null}
         {frames !== null && exercise.schematic?.caption !== undefined ? (

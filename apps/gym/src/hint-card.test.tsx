@@ -118,22 +118,38 @@ it("uses the Everkinetic drawing wger holds for the barbell row", async () => {
   );
 });
 
-it("resolves a drawing made for the app by its name", async () => {
-  const user = userEvent.setup();
-  openApp(phoneWithProgram(programWithBenchPicture("reverse-pec-deck")));
+const drawingsMadeForTheApp = [
+  ["one-arm-dumbbell-row", "/schematics/app/one-arm-dumbbell-row.png", "Тяга однієї гантелі під нахилом"],
+  ["chest-supported-row", "/schematics/app/chest-supported-row.png", "Тяга гантелей на похилій лаві"],
+  ["single-leg-rdl", "/schematics/app/single-leg-rdl.png", "Румунська тяга на одній нозі"],
+  [
+    "one-arm-cable-lateral",
+    "/schematics/app/one-arm-cable-lateral.png",
+    "Відведення однією рукою в кросовері на середню дельту",
+  ],
+  ["side-lying-lateral", "/schematics/app/side-lying-lateral.png", "Відведення однією рукою лежачи"],
+  ["reverse-pec-deck", "/schematics/app/reverse-pec-deck.png", "Зворотній метелик"],
+  [
+    "overhead-cable-rope",
+    "/schematics/app/overhead-cable-rope.png",
+    "Розгинання рук з канатом з-за голови",
+  ],
+] as const;
 
-  await user.click(await screen.findByRole("button", { name: /^i$/ }));
+it.each(drawingsMadeForTheApp)(
+  "shows the drawing made for %s on the hint card, start and end in one picture",
+  async (pictureId, src) => {
+    const user = userEvent.setup();
+    openApp(phoneWithProgram(programWithBenchPicture(pictureId)));
 
-  const card = await screen.findByRole("dialog", { name: "Жим штанги лежачи" });
-  expect(within(card).getByRole("img", { name: "Початок" })).toHaveAttribute(
-    "src",
-    "/schematics/app/reverse-pec-deck-relaxation.svg",
-  );
-  expect(within(card).getByRole("img", { name: "Кінець" })).toHaveAttribute(
-    "src",
-    "/schematics/app/reverse-pec-deck-tension.svg",
-  );
-});
+    await user.click(await screen.findByRole("button", { name: /^i$/ }));
+
+    const card = await screen.findByRole("dialog", { name: "Жим штанги лежачи" });
+    expect(within(card).getByRole("img", { name: "Початок і кінець" })).toHaveAttribute("src", src);
+    expect(within(card).queryByRole("img", { name: "Початок" })).not.toBeInTheDocument();
+    expect(within(card).queryByRole("img", { name: "Кінець" })).not.toBeInTheDocument();
+  },
+);
 
 it("shows the pec deck from the Everkinetic web drawing", async () => {
   const user = userEvent.setup();
@@ -244,7 +260,11 @@ it("opens the credits page from the home screen", async () => {
     "href",
     "https://creativecommons.org/licenses/by-sa/3.0/",
   );
-  expect(within(screen.getByRole("list", { name: "Змінені малюнки" })).queryAllByRole("listitem")).toHaveLength(0);
+  expect(
+    within(screen.getByRole("list", { name: "Змінені малюнки" }))
+      .getAllByRole("listitem")
+      .map((item) => item.textContent),
+  ).toEqual(drawingsMadeForTheApp.map(([, , name]) => name));
 
   await user.click(screen.getByRole("button", { name: "Назад" }));
   expect(screen.getByRole("heading", { name: "Тренування A" })).toBeInTheDocument();
