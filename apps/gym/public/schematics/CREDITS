@@ -34,9 +34,17 @@ dumbbell extension (coverage row 66). 0192 is a different exercise,
 the seated two-arm extension.
 
 app/
-  Drawings made for this app, resolved by picture id name.
-  A drawing generated from an Everkinetic reference is a changed work
-  and stays CC BY-SA 4.0. Ticket 12 adds the files.
+  Drawings made for this app. Each file is one picture with the start
+  and the end of the movement side by side, resolved by picture id name.
+  Generated from an Everkinetic reference, so each is a changed work
+  and stays CC BY-SA 4.0. Rows 20 and 21 also used a wger picture as a
+  pose reference. The wger files themselves are not in the app.
 
 Changed drawings:
-  (none yet)
+  - one-arm-dumbbell-row.png (coverage row 20, Тяга однієї гантелі під нахилом)
+  - chest-supported-row.png (coverage row 21, Тяга гантелей на похилій лаві)
+  - single-leg-rdl.png (coverage row 39, Румунська тяга на одній нозі)
+  - one-arm-cable-lateral.png (coverage row 43, Відведення однією рукою в кросовері на середню дельту)
+  - side-lying-lateral.png (coverage row 44, Відведення однією рукою лежачи)
+  - reverse-pec-deck.png (coverage row 49, Зворотній метелик)
+  - overhead-cable-rope.png (coverage row 62, Розгинання рук з канатом з-за голови)
