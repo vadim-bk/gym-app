@@ -60,7 +60,7 @@ it("shows a Ukrainian error for a bad Program file and keeps the empty home stat
   );
 
   await user.click(screen.getByRole("button", { name: "Назад" }));
-  expect(screen.getByText(emptyHomeText)).toBeInTheDocument();
+  expect(await screen.findByText(emptyHomeText)).toBeInTheDocument();
 });
 
 it("rejects another format version and keeps the empty home state", async () => {
@@ -86,7 +86,7 @@ it("rejects another format version and keeps the empty home state", async () => 
   );
 
   await user.click(screen.getByRole("button", { name: "Назад" }));
-  expect(screen.getByText(emptyHomeText)).toBeInTheDocument();
+  expect(await screen.findByText(emptyHomeText)).toBeInTheDocument();
 });
 
 it("shows a Ukrainian error when the Program file fails the format check and keeps the empty home state", async () => {
@@ -109,5 +109,5 @@ it("shows a Ukrainian error when the Program file fails the format check and kee
   expect((await screen.findByRole("alert")).textContent).toBe("Некоректний файл Програми.");
 
   await user.click(screen.getByRole("button", { name: "Назад" }));
-  expect(screen.getByText(emptyHomeText)).toBeInTheDocument();
+  expect(await screen.findByText(emptyHomeText)).toBeInTheDocument();
 });
