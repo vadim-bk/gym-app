@@ -1,0 +1,1477 @@
+[
+  {
+    "id": "barbell-bench-press",
+    "name": "Жим штанги лежачи на горизонтальній лавці",
+    "otherNames": [
+      "Barbell bench press",
+      "Жим штанги лежачі на горизонтальній лавці",
+      "Жим штанги лежачи"
+    ],
+    "equipment": "barbell",
+    "kind": "compound",
+    "primaryMuscle": "chest",
+    "helperMuscles": [
+      "triceps",
+      "front-delts"
+    ],
+    "muscleGroup": "chest",
+    "movementPattern": "horizontal-push",
+    "perSide": false,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "Лопатки зведені, стопи на підлозі. Гриф опускається до нижньої частини грудей і вижимається вгору до майже прямих ліктів.",
+    "schematic": {
+      "pictureId": "0042"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "smith-bench-press",
+    "name": "Жим на горизонтальній лавці у сміті",
+    "otherNames": [
+      "Smith bench press",
+      "Жим лежачи в Сміті"
+    ],
+    "equipment": "smith",
+    "kind": "compound",
+    "primaryMuscle": "chest",
+    "helperMuscles": [
+      "triceps",
+      "front-delts"
+    ],
+    "muscleGroup": "chest",
+    "movementPattern": "horizontal-push",
+    "perSide": false,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "Лава стоїть так, щоб гриф сміта йшов до нижньої частини грудей, лопатки зведені. Гриф опускається до грудей і повертається вгору до майже прямих ліктів.",
+    "schematic": {
+      "pictureId": "0078"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "incline-barbell-bench-press",
+    "name": "Жим штангою на похилій лаві",
+    "otherNames": [
+      "Incline barbell bench press",
+      "Жим лежачі штанги під нахилом"
+    ],
+    "equipment": "barbell",
+    "kind": "compound",
+    "primaryMuscle": "chest",
+    "helperMuscles": [
+      "triceps",
+      "front-delts"
+    ],
+    "muscleGroup": "chest",
+    "movementPattern": "horizontal-push",
+    "perSide": false,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "Похила лава, лопатки зведені, стопи на підлозі. Гриф опускається до верхньої частини грудей і вижимається вгору до майже прямих ліктів.",
+    "schematic": {
+      "pictureId": "0043"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "smith-incline-bench-press",
+    "name": "Жим штангою на похилій лаві в сміті",
+    "otherNames": [
+      "Smith incline bench press"
+    ],
+    "equipment": "smith",
+    "kind": "compound",
+    "primaryMuscle": "chest",
+    "helperMuscles": [
+      "triceps",
+      "front-delts"
+    ],
+    "muscleGroup": "chest",
+    "movementPattern": "horizontal-push",
+    "perSide": false,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "Похила лава під грифом сміта, лопатки зведені. Гриф опускається до верхньої частини грудей і повертається вгору до майже прямих ліктів.",
+    "schematic": {
+      "pictureId": "0081"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "incline-dumbbell-press",
+    "name": "Жим гантелей на похилій лавці",
+    "otherNames": [
+      "Incline dumbbell press",
+      "Жим лежачі під нахилом з гантелями"
+    ],
+    "equipment": "dumbbell",
+    "kind": "compound",
+    "primaryMuscle": "chest",
+    "helperMuscles": [
+      "triceps",
+      "front-delts"
+    ],
+    "muscleGroup": "chest",
+    "movementPattern": "horizontal-push",
+    "perSide": false,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "На похилій лаві лопатки притиснуті, гантелі над плечима. Гантелі опускаються до верхньої частини грудей і вижимаються вгору без стикання між собою.",
+    "schematic": {
+      "pictureId": "0061"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "hammer-strength-chest-press",
+    "name": "Жим на груди в хамері",
+    "otherNames": [
+      "Hammer Strength chest press"
+    ],
+    "equipment": "plate-loaded",
+    "kind": "compound",
+    "primaryMuscle": "chest",
+    "helperMuscles": [
+      "triceps",
+      "front-delts"
+    ],
+    "muscleGroup": "chest",
+    "movementPattern": "horizontal-push",
+    "perSide": false,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "Спина притиснута до спинки, рукоятки на рівні грудей. Рукоятки вижимаються вперед до майже прямих ліктів і повертаються до грудей.",
+    "schematic": {
+      "pictureId": "0066",
+      "caption": "На малюнку: звичайний тренажер для жиму, не важіль Hammer"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "pec-deck",
+    "name": "Батерфляй",
+    "otherNames": [
+      "Pec deck",
+      "Бабочка"
+    ],
+    "equipment": "pin-stack",
+    "kind": "isolation",
+    "primaryMuscle": "chest",
+    "helperMuscles": [],
+    "muscleGroup": "chest",
+    "perSide": false,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "Спина притиснута, долоні на рукоятках перед грудьми, лікті трохи зігнуті. Рукоятки зводяться перед грудьми і розкриваються назад до розтягу грудних.",
+    "schematic": {
+      "pictureId": "0047",
+      "caption": "На малюнку: упори під лікті, у залі тренажер із рукоятками"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "flat-dumbbell-fly",
+    "name": "Розводки гантелей на горизонтальній лавці",
+    "otherNames": [
+      "Flat dumbbell fly"
+    ],
+    "equipment": "dumbbell",
+    "kind": "isolation",
+    "primaryMuscle": "chest",
+    "helperMuscles": [],
+    "muscleGroup": "chest",
+    "perSide": false,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "На горизонтальній лаві лопатки зведені, лікті трохи зігнуті. Руки розкриваються в сторони до рівня грудей і зводяться назад над грудьми.",
+    "schematic": {
+      "pictureId": "0056"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "standing-cable-crossover",
+    "name": "Зведення у кросовері",
+    "otherNames": [
+      "Standing cable crossover",
+      "Кросовер"
+    ],
+    "equipment": "cable",
+    "kind": "isolation",
+    "primaryMuscle": "chest",
+    "helperMuscles": [],
+    "muscleGroup": "chest",
+    "perSide": false,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "Стоячи посередині кросовера, легкий нахил уперед, лікті трохи зігнуті. Рукоятки зводяться перед грудьми і розходяться в сторони до розтягу.",
+    "schematic": {
+      "pictureId": "0048"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "incline-bench-cable-fly",
+    "name": "Зведення рук у кросовері на похилій лаві",
+    "otherNames": [
+      "Incline-bench cable fly"
+    ],
+    "equipment": "cable",
+    "kind": "isolation",
+    "primaryMuscle": "chest",
+    "helperMuscles": [],
+    "muscleGroup": "chest",
+    "perSide": false,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "На похилій лаві між блоками лопатки притиснуті, лікті трохи зігнуті. Рукоятки розходяться до рівня грудей і зводяться над верхньою частиною грудей.",
+    "schematic": {
+      "pictureId": "0060"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "push-up",
+    "name": "Віджимання",
+    "otherNames": [
+      "Push-up"
+    ],
+    "equipment": "bodyweight",
+    "kind": "compound",
+    "primaryMuscle": "chest",
+    "helperMuscles": [
+      "triceps",
+      "front-delts"
+    ],
+    "muscleGroup": "chest",
+    "movementPattern": "horizontal-push",
+    "perSide": false,
+    "kneeBanned": false,
+    "repsOnly": true,
+    "hint": "Долоні під плечима, тіло рівне від голови до п'ят. Груди опускаються майже до підлоги і вижимаються вгору до майже прямих ліктів.",
+    "schematic": {
+      "pictureId": "0077"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "dips",
+    "name": "Бруси",
+    "otherNames": [
+      "Dips"
+    ],
+    "equipment": "bodyweight",
+    "kind": "compound",
+    "primaryMuscle": "chest",
+    "helperMuscles": [
+      "triceps",
+      "front-delts"
+    ],
+    "muscleGroup": "chest",
+    "movementPattern": "horizontal-push",
+    "perSide": false,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "На брусах корпус трохи нахилений уперед, плечі опущені. Тіло опускається до розтягу грудних і вижимається вгору до майже прямих ліктів.",
+    "schematic": {
+      "pictureId": "0054"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "lat-pulldown",
+    "name": "Вертикальна тяга верхнього блока",
+    "otherNames": [
+      "Lat pulldown",
+      "Вертикальна тяга блока",
+      "Вертикальна тяга",
+      "Верхня тяга"
+    ],
+    "equipment": "pin-stack",
+    "kind": "compound",
+    "primaryMuscle": "back",
+    "helperMuscles": [
+      "biceps",
+      "rear-delts"
+    ],
+    "muscleGroup": "back",
+    "movementPattern": "vertical-pull",
+    "perSide": false,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "Стегна під валиком, широкий хват зверху, груди підняті. Рукоять тягнеться до верхньої частини грудей і повертається вгору до прямих рук.",
+    "schematic": {
+      "pictureId": "0097"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "close-grip-lat-pulldown",
+    "name": "Верхня тяга вузьким",
+    "otherNames": [
+      "Close-grip lat pulldown"
+    ],
+    "equipment": "pin-stack",
+    "kind": "compound",
+    "primaryMuscle": "back",
+    "helperMuscles": [
+      "biceps",
+      "rear-delts"
+    ],
+    "muscleGroup": "back",
+    "movementPattern": "vertical-pull",
+    "perSide": false,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "Стегна під валиком, вузька рукоятка, груди підняті. Рукоятка тягнеться до верхньої частини грудей, лікті йдуть уздовж корпусу, і повертається вгору до прямих рук.",
+    "schematic": {
+      "pictureId": "0096"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "hammer-strength-lever-pulldown",
+    "name": "Ричажна тяга вертикальна",
+    "otherNames": [
+      "Hammer Strength lever pulldown"
+    ],
+    "equipment": "plate-loaded",
+    "kind": "compound",
+    "primaryMuscle": "back",
+    "helperMuscles": [
+      "biceps",
+      "rear-delts"
+    ],
+    "muscleGroup": "back",
+    "movementPattern": "vertical-pull",
+    "perSide": false,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "Груди біля упору, спина рівна. Рукоятки важеля тягнуться вниз до грудей і повертаються вгору до прямих рук.",
+    "schematic": {
+      "pictureId": "0097",
+      "caption": "На малюнку: блок, не важіль Hammer"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "assisted-pull-up",
+    "name": "Підтягування в гравітроні",
+    "otherNames": [
+      "Assisted pull-up (gravitron)",
+      "підтягування в гравітрроні",
+      "Підтягування (можна у гравітроні або з резинками)"
+    ],
+    "equipment": "assisted",
+    "kind": "compound",
+    "primaryMuscle": "back",
+    "helperMuscles": [
+      "biceps",
+      "rear-delts"
+    ],
+    "muscleGroup": "back",
+    "movementPattern": "vertical-pull",
+    "perSide": false,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "Коліна або стопи на платформі, хват трохи ширший за плечі. Підборіддя йде до перекладини, потім руки випрямляються вгорі. Більша противага полегшує підйом.",
+    "schematic": {
+      "pictureId": "0087",
+      "caption": "На малюнку: звичайний турнік, без платформи гравітрона"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "seated-cable-row",
+    "name": "Горизонтальна тяга нижнього блока",
+    "otherNames": [
+      "Seated cable row",
+      "Нижня тяга"
+    ],
+    "equipment": "pin-stack",
+    "kind": "compound",
+    "primaryMuscle": "back",
+    "helperMuscles": [
+      "biceps",
+      "rear-delts"
+    ],
+    "muscleGroup": "back",
+    "movementPattern": "horizontal-pull",
+    "perSide": false,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "Сидячи, груди підняті, коліна трохи зігнуті. Рукоятка тягнеться до живота зі зведенням лопаток і повертається вперед до прямих рук.",
+    "schematic": {
+      "pictureId": "0025"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "wide-grip-seated-cable-row",
+    "name": "Нижня тяга широким хватом",
+    "otherNames": [
+      "Wide-grip seated cable row"
+    ],
+    "equipment": "pin-stack",
+    "kind": "compound",
+    "primaryMuscle": "back",
+    "helperMuscles": [
+      "biceps",
+      "rear-delts"
+    ],
+    "muscleGroup": "back",
+    "movementPattern": "horizontal-pull",
+    "perSide": false,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "Сидячи, широкий хват, груди підняті. Рукоять тягнеться до нижньої частини грудей, лікті йдуть у сторони, і повертається вперед до прямих рук.",
+    "schematic": {
+      "pictureId": "0025",
+      "caption": "На малюнку: вузька V-рукоятка, не широкий хват"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "barbell-bent-over-row",
+    "name": "Тяга штанги в нахилі",
+    "otherNames": [
+      "Barbell bent-over row",
+      "Тяга в нахилі зі штангою",
+      "Тяга штанги у нахилі акцент на трапецію",
+      "Тяга штанги у нахилі акцент на найширші"
+    ],
+    "equipment": "barbell",
+    "kind": "compound",
+    "primaryMuscle": "back",
+    "helperMuscles": [
+      "biceps",
+      "rear-delts"
+    ],
+    "muscleGroup": "back",
+    "movementPattern": "horizontal-pull",
+    "perSide": false,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "Нахил близько 45°, спина рівна, коліна трохи зігнуті. Гриф тягнеться до нижньої частини живота й опускається вниз на прямих руках.",
+    "schematic": {
+      "pictureId": "0298"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "one-arm-dumbbell-row",
+    "name": "Тяга однієї гантелі під нахилом",
+    "otherNames": [
+      "One-arm dumbbell row"
+    ],
+    "equipment": "dumbbell",
+    "kind": "compound",
+    "primaryMuscle": "back",
+    "helperMuscles": [
+      "biceps",
+      "rear-delts"
+    ],
+    "muscleGroup": "back",
+    "movementPattern": "horizontal-pull",
+    "perSide": true,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "Одна долоня і коліно на лаві, спина майже паралельна підлозі. Гантеля тягнеться до пояса і опускається вниз до прямої руки.",
+    "schematic": {
+      "pictureId": "one-arm-dumbbell-row"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "chest-supported-incline-dumbbell-row",
+    "name": "Тяга гантелей на похилій лаві",
+    "otherNames": [
+      "Chest-supported incline dumbbell row"
+    ],
+    "equipment": "dumbbell",
+    "kind": "compound",
+    "primaryMuscle": "back",
+    "helperMuscles": [
+      "biceps",
+      "rear-delts"
+    ],
+    "muscleGroup": "back",
+    "movementPattern": "horizontal-pull",
+    "perSide": false,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "Груди на похилій лаві, стопи на підлозі. Гантелі тягнуться до пояса зі зведенням лопаток і опускаються до майже прямих рук.",
+    "schematic": {
+      "pictureId": "chest-supported-row"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "t-bar-row",
+    "name": "Т-тяга",
+    "otherNames": [
+      "T-bar row"
+    ],
+    "equipment": "plate-loaded",
+    "kind": "compound",
+    "primaryMuscle": "back",
+    "helperMuscles": [
+      "biceps",
+      "rear-delts"
+    ],
+    "muscleGroup": "back",
+    "movementPattern": "horizontal-pull",
+    "perSide": false,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "Груди біля упору, стопи на платформі, спина рівна. Рукоятки тягнуться до живота і повертаються вперед до прямих рук.",
+    "schematic": {
+      "pictureId": "0029"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "hammer-strength-row",
+    "name": "Тяга в хаммері",
+    "otherNames": [
+      "Hammer Strength row"
+    ],
+    "equipment": "plate-loaded",
+    "kind": "compound",
+    "primaryMuscle": "back",
+    "helperMuscles": [
+      "biceps",
+      "rear-delts"
+    ],
+    "muscleGroup": "back",
+    "movementPattern": "horizontal-pull",
+    "perSide": false,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "Груди притиснуті до спинки, стопи на підлозі. Рукоятки тягнуться до живота зі зведенням лопаток і повертаються вперед до майже прямих рук.",
+    "schematic": {
+      "pictureId": "0025",
+      "caption": "На малюнку: нижній блок, не важіль Hammer"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "cable-straight-arm-pullover",
+    "name": "Пуловер у кросовері",
+    "otherNames": [
+      "Cable straight-arm pullover"
+    ],
+    "equipment": "cable",
+    "kind": "isolation",
+    "primaryMuscle": "back",
+    "helperMuscles": [],
+    "muscleGroup": "back",
+    "perSide": false,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "Стоячи обличчям до блока, руки майже прямі. Рукоять іде дугою від рівня очей до стегон і повертається вгору тими самими руками.",
+    "schematic": {
+      "pictureId": "0092"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "back-extension",
+    "name": "Гіперекстензія",
+    "otherNames": [
+      "Back extension"
+    ],
+    "equipment": "bodyweight",
+    "kind": "isolation",
+    "primaryMuscle": "legs",
+    "helperMuscles": [],
+    "muscleGroup": "legs",
+    "movementPattern": "hip-hinge",
+    "perSide": false,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "Стегна на подушці, п'яти зафіксовані. Корпус опускається вниз у тазостегнових і піднімається до прямої лінії з ногами, поперек далі не закидається.",
+    "schematic": {
+      "pictureId": "0103"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "leg-extension",
+    "name": "Розгинання ніг у тренажері",
+    "otherNames": [
+      "Leg extension",
+      "Розгинання в тренажері на ноги"
+    ],
+    "equipment": "pin-stack",
+    "kind": "isolation",
+    "primaryMuscle": "legs",
+    "helperMuscles": [],
+    "muscleGroup": "legs",
+    "perSide": false,
+    "kneeBanned": true,
+    "repsOnly": false,
+    "hint": "Спина притиснута, валик на підйомі стопи. Гомілки розгинаються до майже прямих колін і повільно згинаються назад.",
+    "schematic": {
+      "pictureId": "0142"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "seated-leg-curl",
+    "name": "Згинання ніг сидячи у тренажері",
+    "otherNames": [
+      "Seated leg curl"
+    ],
+    "equipment": "pin-stack",
+    "kind": "isolation",
+    "primaryMuscle": "legs",
+    "helperMuscles": [],
+    "muscleGroup": "legs",
+    "perSide": false,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "Сидячи, валик над п'ятами, стегна зафіксовані. Гомілки згинаються під сидіння і розгинаються майже до прямих колін.",
+    "schematic": {
+      "pictureId": "0119"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "lying-leg-curl",
+    "name": "Згинання ніг в тренажері лежачи",
+    "otherNames": [
+      "Lying leg curl",
+      "Згинання в тренажері на ноги",
+      "Згинання в тренажері"
+    ],
+    "equipment": "pin-stack",
+    "kind": "isolation",
+    "primaryMuscle": "legs",
+    "helperMuscles": [],
+    "muscleGroup": "legs",
+    "perSide": false,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "Лежачи обличчям униз, валик над п'ятами, таз на лаві. Гомілки згинаються до сідниць і розгинаються майже до прямих колін.",
+    "schematic": {
+      "pictureId": "0117"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "hip-adduction-machine",
+    "name": "Зведення ніг у тренажері",
+    "otherNames": [
+      "Hip adduction machine",
+      "Зведення в тренажері на ноги",
+      "Зведення ніг в тренажері"
+    ],
+    "equipment": "pin-stack",
+    "kind": "isolation",
+    "primaryMuscle": "legs",
+    "helperMuscles": [],
+    "muscleGroup": "legs",
+    "perSide": false,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "Спина притиснута, подушки на внутрішньому боці стегон. Ноги зводяться разом і розкриваються в сторони, поперек лишається на спинці.",
+    "schematic": {
+      "pictureId": "0157"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "hip-abduction-machine",
+    "name": "Розведення ніг у тренажері",
+    "otherNames": [
+      "Hip abduction machine"
+    ],
+    "equipment": "pin-stack",
+    "kind": "isolation",
+    "primaryMuscle": "legs",
+    "helperMuscles": [],
+    "muscleGroup": "legs",
+    "perSide": false,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "Спина притиснута, подушки на зовнішньому боці стегон. Ноги розкриваються в сторони і зводяться назад, спина лишається на спинці.",
+    "schematic": {
+      "pictureId": "0156"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "leg-press",
+    "name": "Жим ногами",
+    "otherNames": [
+      "Leg press"
+    ],
+    "equipment": "plate-loaded",
+    "kind": "compound",
+    "primaryMuscle": "legs",
+    "helperMuscles": [],
+    "muscleGroup": "legs",
+    "movementPattern": "leg-press",
+    "perSide": false,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "Спина і таз притиснуті до спинки, стопи на ширині плечей. Платформа опускається до згину колін без відриву таза і вижимається майже до прямих ніг.",
+    "schematic": {
+      "pictureId": "0127"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "smith-squat",
+    "name": "Присідання в сміті",
+    "otherNames": [
+      "Smith squat",
+      "Присід у сміті",
+      "Присід у гакку або сміті"
+    ],
+    "equipment": "smith",
+    "kind": "compound",
+    "primaryMuscle": "legs",
+    "helperMuscles": [],
+    "muscleGroup": "legs",
+    "perSide": false,
+    "kneeBanned": true,
+    "repsOnly": false,
+    "hint": "Гриф сміта на верхній частині спини, стопи трохи попереду. Таз опускається приблизно до паралелі стегон і піднімається вгору, коліна йдуть у напрямку стоп.",
+    "schematic": {
+      "pictureId": "0124"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "hack-squat",
+    "name": "Присід у гакку",
+    "otherNames": [
+      "Hack squat"
+    ],
+    "equipment": "plate-loaded",
+    "kind": "compound",
+    "primaryMuscle": "legs",
+    "helperMuscles": [],
+    "muscleGroup": "legs",
+    "perSide": false,
+    "kneeBanned": true,
+    "repsOnly": false,
+    "hint": "Спина притиснута до спинки, стопи на ширині плечей. Таз опускається вниз і вижимається вгору майже до прямих ніг.",
+    "schematic": {
+      "pictureId": "0123"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "barbell-back-squat",
+    "name": "Присідання зі штангою",
+    "otherNames": [
+      "Barbell back squat"
+    ],
+    "equipment": "barbell",
+    "kind": "compound",
+    "primaryMuscle": "legs",
+    "helperMuscles": [],
+    "muscleGroup": "legs",
+    "perSide": false,
+    "kneeBanned": true,
+    "repsOnly": false,
+    "hint": "Гриф на верхній частині спини, стопи на ширині плечей, груди підняті. Таз опускається приблизно до паралелі стегон і піднімається вгору, коліна лишаються над стопами.",
+    "schematic": {
+      "pictureId": "0122"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "smith-lunge",
+    "name": "Випади у сміті",
+    "otherNames": [
+      "Smith lunge"
+    ],
+    "equipment": "smith",
+    "kind": "compound",
+    "primaryMuscle": "legs",
+    "helperMuscles": [],
+    "muscleGroup": "legs",
+    "perSide": true,
+    "kneeBanned": true,
+    "repsOnly": false,
+    "hint": "Гриф сміта на спині, одна стопа попереду, друга позаду на носку. Заднє коліно опускається вниз і піднімається вгору, переднє коліно лишається над стопою.",
+    "schematic": {
+      "pictureId": "0114",
+      "caption": "На малюнку: випади зі штангою, не в сміті"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "bulgarian-split-squat",
+    "name": "Болгарські випади",
+    "otherNames": [
+      "Bulgarian split squat"
+    ],
+    "equipment": "dumbbell",
+    "kind": "compound",
+    "primaryMuscle": "legs",
+    "helperMuscles": [],
+    "muscleGroup": "legs",
+    "perSide": true,
+    "kneeBanned": true,
+    "repsOnly": false,
+    "hint": "Задня стопа на лаві, гантелі вздовж корпусу. Таз опускається вниз до згину переднього коліна і піднімається вгору, корпус не завалюється вперед.",
+    "schematic": {
+      "pictureId": "0147",
+      "caption": "На малюнку: присідання на одній нозі зі штангою"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "smith-romanian-deadlift",
+    "name": "Румунська тяга у сміті",
+    "otherNames": [
+      "Smith Romanian deadlift"
+    ],
+    "equipment": "smith",
+    "kind": "compound",
+    "primaryMuscle": "legs",
+    "helperMuscles": [
+      "back"
+    ],
+    "muscleGroup": "legs",
+    "movementPattern": "hip-hinge",
+    "perSide": false,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "Гриф сміта перед стегнами, коліна трохи зігнуті, спина рівна. Таз відводиться назад, гриф ковзає вздовж ніг до середини гомілки й повертається вгору.",
+    "schematic": {
+      "pictureId": "0100",
+      "caption": "На малюнку: станова тяга в сміті, не румунська"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "barbell-romanian-deadlift",
+    "name": "Румунська тяга",
+    "otherNames": [
+      "Barbell Romanian deadlift"
+    ],
+    "equipment": "barbell",
+    "kind": "compound",
+    "primaryMuscle": "legs",
+    "helperMuscles": [
+      "back"
+    ],
+    "muscleGroup": "legs",
+    "movementPattern": "hip-hinge",
+    "perSide": false,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "Штанга перед стегнами, коліна трохи зігнуті, спина рівна. Таз відводиться назад, гриф іде вздовж ніг до середини гомілки й піднімається до прямого положення.",
+    "schematic": {
+      "pictureId": "0118"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "single-leg-romanian-deadlift",
+    "name": "Румунська тяга на одній нозі",
+    "otherNames": [
+      "Single-leg Romanian deadlift"
+    ],
+    "equipment": "dumbbell",
+    "kind": "compound",
+    "primaryMuscle": "legs",
+    "helperMuscles": [],
+    "muscleGroup": "legs",
+    "movementPattern": "hip-hinge",
+    "perSide": true,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "Опора на одній нозі, гантеля в протилежній руці, коліно опорної ноги трохи зігнуте. Корпус нахиляється вперед, вільна нога відводиться назад, потім корпус повертається у вертикаль.",
+    "schematic": {
+      "pictureId": "single-leg-rdl"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "seated-dumbbell-shoulder-press",
+    "name": "Жим гантелей сидячи",
+    "otherNames": [
+      "Seated dumbbell shoulder press",
+      "Жим сидячи гантелей на плечі"
+    ],
+    "equipment": "dumbbell",
+    "kind": "compound",
+    "primaryMuscle": "front-delts",
+    "helperMuscles": [
+      "side-delts",
+      "triceps"
+    ],
+    "muscleGroup": "delts",
+    "movementPattern": "vertical-push",
+    "perSide": false,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "Сидячи зі спиною на спинці, гантелі на рівні плечей. Гантелі вижимаються вгору до майже прямих рук і опускаються до рівня вух.",
+    "schematic": {
+      "pictureId": "0012"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "standing-dumbbell-lateral-raise",
+    "name": "Махи гантелей в сторони стоячи",
+    "otherNames": [
+      "Standing dumbbell lateral raise",
+      "Махи стоячи"
+    ],
+    "equipment": "dumbbell",
+    "kind": "isolation",
+    "primaryMuscle": "side-delts",
+    "helperMuscles": [],
+    "muscleGroup": "delts",
+    "perSide": false,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "Стоячи, гантелі біля стегон, лікті трохи зігнуті. Руки піднімаються в сторони до рівня плечей і опускаються вниз без розгойдування корпусу.",
+    "schematic": {
+      "pictureId": "0018"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "seated-dumbbell-lateral-raise",
+    "name": "Махи гантелями в сторони сидячи",
+    "otherNames": [
+      "Seated dumbbell lateral raise"
+    ],
+    "equipment": "dumbbell",
+    "kind": "isolation",
+    "primaryMuscle": "side-delts",
+    "helperMuscles": [],
+    "muscleGroup": "delts",
+    "perSide": false,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "Сидячи, спина рівна, лікті трохи зігнуті. Руки піднімаються в сторони до рівня плечей і опускаються вниз, корпус лишається нерухомим.",
+    "schematic": {
+      "pictureId": "0018",
+      "caption": "На малюнку: махи стоячи, не сидячи"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "one-arm-cable-lateral-raise",
+    "name": "Відведення однією рукою в кросовері на середню дельту",
+    "otherNames": [
+      "One-arm cable lateral raise"
+    ],
+    "equipment": "cable",
+    "kind": "isolation",
+    "primaryMuscle": "side-delts",
+    "helperMuscles": [],
+    "muscleGroup": "delts",
+    "perSide": true,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "Боком до нижнього блока, рукоять у дальній руці, лікоть трохи зігнутий. Рука піднімається в сторону до рівня плеча і опускається вниз.",
+    "schematic": {
+      "pictureId": "one-arm-cable-lateral"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "side-lying-one-arm-lateral-raise",
+    "name": "Відведення однією рукою лежачи",
+    "otherNames": [
+      "Side-lying one-arm lateral raise"
+    ],
+    "equipment": "dumbbell",
+    "kind": "isolation",
+    "primaryMuscle": "side-delts",
+    "helperMuscles": [],
+    "muscleGroup": "delts",
+    "perSide": true,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "Лежачи на боці, гантеля у верхній руці перед стегном, лікоть трохи зігнутий. Рука піднімається в сторону майже до вертикалі й опускається вниз.",
+    "schematic": {
+      "pictureId": "side-lying-lateral"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "dumbbell-front-raise",
+    "name": "Махи перед собою з гантелями",
+    "otherNames": [
+      "Dumbbell front raise"
+    ],
+    "equipment": "dumbbell",
+    "kind": "isolation",
+    "primaryMuscle": "front-delts",
+    "helperMuscles": [],
+    "muscleGroup": "delts",
+    "perSide": false,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "Стоячи, гантелі перед стегнами, лікті трохи зігнуті. Руки піднімаються перед собою до рівня плечей і опускаються вниз без прогину в попереку.",
+    "schematic": {
+      "pictureId": "0033"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "dumbbell-raises-three-ways",
+    "name": "Махи гантелей у три варіації",
+    "otherNames": [
+      "Dumbbell raises, three ways"
+    ],
+    "equipment": "dumbbell",
+    "kind": "isolation",
+    "primaryMuscle": "side-delts",
+    "helperMuscles": [
+      "front-delts",
+      "rear-delts"
+    ],
+    "muscleGroup": "delts",
+    "perSide": false,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "Три рухи поспіль до рівня плечей: у сторони, перед собою і в нахилі на задні дельти. Лікті трохи зігнуті, корпус не розгойдується.",
+    "schematic": {
+      "pictureId": "0018",
+      "caption": "На малюнку: лише махи в сторони, без підйомів перед собою та в нахилі"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "prone-rear-delt-raise-on-bench",
+    "name": "Махи гантелей на задню дельту лежачи на лавці",
+    "otherNames": [
+      "Prone rear-delt raise on a bench"
+    ],
+    "equipment": "dumbbell",
+    "kind": "isolation",
+    "primaryMuscle": "rear-delts",
+    "helperMuscles": [],
+    "muscleGroup": "delts",
+    "perSide": false,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "Лежачи обличчям униз на лаві, лікті трохи зігнуті. Руки піднімаються в сторони до рівня спини і опускаються вниз.",
+    "schematic": {
+      "pictureId": "0023"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "bent-over-dumbbell-rear-delt-raise",
+    "name": "Махи гантелей у нахилі",
+    "otherNames": [
+      "Bent-over dumbbell rear-delt raise"
+    ],
+    "equipment": "dumbbell",
+    "kind": "isolation",
+    "primaryMuscle": "rear-delts",
+    "helperMuscles": [],
+    "muscleGroup": "delts",
+    "perSide": false,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "Нахил уперед, спина майже паралельна підлозі, коліна трохи зігнуті. Руки розкриваються в сторони до рівня плечей і опускаються вниз.",
+    "schematic": {
+      "pictureId": "0032",
+      "caption": "На малюнку: голова спирається на лавку"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "reverse-pec-deck",
+    "name": "Зворотній метелик",
+    "otherNames": [
+      "Reverse pec deck"
+    ],
+    "equipment": "pin-stack",
+    "kind": "isolation",
+    "primaryMuscle": "rear-delts",
+    "helperMuscles": [],
+    "muscleGroup": "delts",
+    "perSide": false,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "Обличчям до спинки, груди притиснуті, лікті трохи зігнуті. Руки розкриваються назад до зведення лопаток і повертаються вперед.",
+    "schematic": {
+      "pictureId": "reverse-pec-deck"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "standing-barbell-curl",
+    "name": "Згинання рук зі штангою на біцепс",
+    "otherNames": [
+      "Standing barbell curl",
+      "Стоячи підйом на біцепс грифом"
+    ],
+    "equipment": "barbell",
+    "kind": "isolation",
+    "primaryMuscle": "biceps",
+    "helperMuscles": [],
+    "muscleGroup": "biceps",
+    "perSide": false,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "Стоячи, гриф перед стегнами, лікті біля корпусу. Передпліччя згинаються до плечей і розгинаються вниз без розгойдування корпусу.",
+    "schematic": {
+      "pictureId": "0211"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "standing-dumbbell-curl",
+    "name": "Згинання рук з гантелями стоячи",
+    "otherNames": [
+      "Standing dumbbell curl"
+    ],
+    "equipment": "dumbbell",
+    "kind": "isolation",
+    "primaryMuscle": "biceps",
+    "helperMuscles": [],
+    "muscleGroup": "biceps",
+    "perSide": false,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "Стоячи, гантелі біля стегон, лікті біля корпусу. Передпліччя згинаються до плечей і розгинаються до прямих рук.",
+    "schematic": {
+      "pictureId": "0224"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "incline-dumbbell-curl",
+    "name": "Згинання рук з гантелями сидячи на похилій лавці",
+    "otherNames": [
+      "Incline dumbbell curl"
+    ],
+    "equipment": "dumbbell",
+    "kind": "isolation",
+    "primaryMuscle": "biceps",
+    "helperMuscles": [],
+    "muscleGroup": "biceps",
+    "perSide": false,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "Спина на похилій лаві, руки висять вертикально. Передпліччя згинаються до плечей і розгинаються до розтягу, плечі лишаються нерухомими.",
+    "schematic": {
+      "pictureId": "0231"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "hammer-curl",
+    "name": "Молотки",
+    "otherNames": [
+      "Hammer curl"
+    ],
+    "equipment": "dumbbell",
+    "kind": "isolation",
+    "primaryMuscle": "biceps",
+    "helperMuscles": [],
+    "muscleGroup": "biceps",
+    "perSide": false,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "Стоячи, нейтральний хват, лікті біля корпусу. Передпліччя згинаються до плечей і розгинаються вниз без розвороту кистей.",
+    "schematic": {
+      "pictureId": "0227"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "incline-hammer-curl",
+    "name": "Молотки сидячи на похилій лавці",
+    "otherNames": [
+      "Incline hammer curl"
+    ],
+    "equipment": "dumbbell",
+    "kind": "isolation",
+    "primaryMuscle": "biceps",
+    "helperMuscles": [],
+    "muscleGroup": "biceps",
+    "perSide": false,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "Спина на похилій лаві, гантелі нейтральним хватом висять униз. Передпліччя згинаються до плечей і розгинаються до розтягу, лікті лишаються під плечима.",
+    "schematic": {
+      "pictureId": "0227",
+      "caption": "На малюнку: молотки стоячи, не сидячи на похилій лавці"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "dumbbell-spider-curl",
+    "name": "Spider curls з гантелями",
+    "otherNames": [
+      "Dumbbell spider curl"
+    ],
+    "equipment": "dumbbell",
+    "kind": "isolation",
+    "primaryMuscle": "biceps",
+    "helperMuscles": [],
+    "muscleGroup": "biceps",
+    "perSide": false,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "Груди на похилій лаві, руки з гантелями висять униз. Передпліччя згинаються до плечей і розгинаються до прямих рук.",
+    "schematic": {
+      "pictureId": "0225"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "scott-curl",
+    "name": "Згинання рук у тренажері скотта",
+    "otherNames": [
+      "Scott curl"
+    ],
+    "equipment": "pin-stack",
+    "kind": "isolation",
+    "primaryMuscle": "biceps",
+    "helperMuscles": [],
+    "muscleGroup": "biceps",
+    "perSide": false,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "Плечі на подушці тренажера, пахви біля верхнього краю подушки. Передпліччя згинаються вгору і розгинаються майже до прямих рук.",
+    "schematic": {
+      "pictureId": "0236"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "cable-curl-straight-bar",
+    "name": "Згинання рук в кросовері з прямою рукояткою",
+    "otherNames": [
+      "Cable curl, straight bar"
+    ],
+    "equipment": "cable",
+    "kind": "isolation",
+    "primaryMuscle": "biceps",
+    "helperMuscles": [],
+    "muscleGroup": "biceps",
+    "perSide": false,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "Стоячи обличчям до нижнього блока, пряма рукоятка, лікті біля корпусу. Передпліччя згинаються до плечей і розгинаються до прямих рук.",
+    "schematic": {
+      "pictureId": "0212"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "cable-rope-curl",
+    "name": "Згинання двома руками з канатом у кросовері",
+    "otherNames": [
+      "Cable rope curl"
+    ],
+    "equipment": "cable",
+    "kind": "isolation",
+    "primaryMuscle": "biceps",
+    "helperMuscles": [],
+    "muscleGroup": "biceps",
+    "perSide": false,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "Стоячи обличчям до нижнього блока, канат у нейтральному хваті, лікті біля корпусу. Передпліччя згинаються вгору з розведенням кінців каната і розгинаються вниз.",
+    "schematic": {
+      "pictureId": "0216"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "one-arm-cable-curl",
+    "name": "Згинання рук в кросовері однією рукою",
+    "otherNames": [
+      "One-arm cable curl"
+    ],
+    "equipment": "cable",
+    "kind": "isolation",
+    "primaryMuscle": "biceps",
+    "helperMuscles": [],
+    "muscleGroup": "biceps",
+    "perSide": true,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "Рукоять в одній руці, лікоть біля корпусу. Передпліччя згинається до плеча і розгинається до прямої руки.",
+    "schematic": {
+      "pictureId": "0247"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "rope-pushdown",
+    "name": "Розгинання рук у кросовері з канатом",
+    "otherNames": [
+      "Rope pushdown",
+      "Розгинання в блоці з канатом на тріцепс"
+    ],
+    "equipment": "cable",
+    "kind": "isolation",
+    "primaryMuscle": "triceps",
+    "helperMuscles": [],
+    "muscleGroup": "triceps",
+    "perSide": false,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "Лікті притиснуті до боків, канат біля грудей. Передпліччя розгинаються вниз з розведенням кінців каната і згинаються назад угору.",
+    "schematic": {
+      "pictureId": "0206"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "overhead-cable-rope-extension",
+    "name": "Розгинання рук з канатом з-за голови",
+    "otherNames": [
+      "Overhead cable rope extension",
+      "Розгинання в блоці з канатом стоячи із голови на тріцепс",
+      "Розгинання в блоці з канатом стоячи із голови"
+    ],
+    "equipment": "cable",
+    "kind": "isolation",
+    "primaryMuscle": "triceps",
+    "helperMuscles": [],
+    "muscleGroup": "triceps",
+    "perSide": false,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "Спиною до блока, канат за головою, лікті біля вух. Передпліччя розгинаються вгору і згинаються назад за голову, лікті лишаються на місці.",
+    "schematic": {
+      "pictureId": "overhead-cable-rope"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "straight-bar-pushdown",
+    "name": "Розгинання на трицепс у кросовері з прямою рукояткою",
+    "otherNames": [
+      "Straight-bar pushdown"
+    ],
+    "equipment": "cable",
+    "kind": "isolation",
+    "primaryMuscle": "triceps",
+    "helperMuscles": [],
+    "muscleGroup": "triceps",
+    "perSide": false,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "Пряма рукоятка хватом зверху, лікті притиснуті до боків. Передпліччя розгинаються вниз до прямих рук і згинаються назад угору.",
+    "schematic": {
+      "pictureId": "0205"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "one-arm-cable-pushdown",
+    "name": "Розгинання на трицепс у кросовері однією рукою",
+    "otherNames": [
+      "One-arm cable pushdown"
+    ],
+    "equipment": "cable",
+    "kind": "isolation",
+    "primaryMuscle": "triceps",
+    "helperMuscles": [],
+    "muscleGroup": "triceps",
+    "perSide": true,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "Одна рука на рукоятці, лікоть притиснутий до боку. Передпліччя розгинається вниз до прямої руки і згинається назад угору.",
+    "schematic": {
+      "pictureId": "0166"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "standing-one-arm-overhead-dumbbell-extension",
+    "name": "Стоячи розгинання однією рукою із голови на тріцепс",
+    "otherNames": [
+      "Standing one-arm overhead dumbbell extension"
+    ],
+    "equipment": "dumbbell",
+    "kind": "isolation",
+    "primaryMuscle": "triceps",
+    "helperMuscles": [],
+    "muscleGroup": "triceps",
+    "perSide": true,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "Гантеля за головою, лікоть біля вуха. Передпліччя розгинається вгору і згинається за голову, лікоть лишається на місці.",
+    "schematic": {
+      "pictureId": "0200"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "two-hand-overhead-dumbbell-extension",
+    "name": "Розгинання з-за голови двома руками з гантелею",
+    "otherNames": [
+      "Two-hand overhead dumbbell extension"
+    ],
+    "equipment": "dumbbell",
+    "kind": "isolation",
+    "primaryMuscle": "triceps",
+    "helperMuscles": [],
+    "muscleGroup": "triceps",
+    "perSide": false,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "Одна гантеля за головою в обох руках, лікті біля вух. Передпліччя розгинаються вгору і згинаються за голову, лікті не розходяться в сторони.",
+    "schematic": {
+      "pictureId": "0198"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "lying-dumbbell-triceps-extension",
+    "name": "Французький жим гантелей",
+    "otherNames": [
+      "Lying dumbbell triceps extension"
+    ],
+    "equipment": "dumbbell",
+    "kind": "isolation",
+    "primaryMuscle": "triceps",
+    "helperMuscles": [],
+    "muscleGroup": "triceps",
+    "perSide": false,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "Лежачи на лаві, гантелі над плечима, лікті спрямовані вгору. Гантелі опускаються до рівня вух і розгинаються назад угору, плечі майже нерухомі.",
+    "schematic": {
+      "pictureId": "0181"
+    },
+    "unchecked": false
+  },
+  {
+    "id": "crunch",
+    "name": "Прес, скручення",
+    "otherNames": [
+      "Crunch",
+      "Прес"
+    ],
+    "equipment": "bodyweight",
+    "kind": "isolation",
+    "primaryMuscle": "abs",
+    "helperMuscles": [],
+    "muscleGroup": "abs",
+    "perSide": false,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "Лежачи на спині, коліна зігнуті, поперек притиснутий до підлоги. Лопатки відриваються від підлоги і опускаються назад, потилиця не тягнеться руками.",
+    "schematic": {
+      "pictureId": "0291"
+    },
+    "unchecked": false
+  }
+]
