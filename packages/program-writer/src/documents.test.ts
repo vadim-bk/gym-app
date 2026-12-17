@@ -71,10 +71,9 @@ it("reads the settled Athlete profile from disk", () => {
 
 it("reads every settled rule from disk", () => {
   const rules = readWriterFile("rules.md");
-  expect(RULE_IDS).toHaveLength(35);
-  for (const id of RULE_IDS) {
-    expect(rules, id).toMatch(new RegExp(`^## ${id}$`, "m"));
-  }
+  const headings = [...rules.matchAll(/^## ([A-Z]\d+)$/gm)].map((match) => match[1]);
+  expect(headings).toEqual([...RULE_IDS]);
+  expect(headings).toHaveLength(35);
   for (const muscleId of MUSCLE_IDS) {
     expect(rules, muscleId).toContain(`\`${muscleId}\``);
   }
