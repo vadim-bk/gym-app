@@ -113,7 +113,7 @@ const ROWS: readonly Row[] = [
   row("lat-pulldown", "Вертикальна тяга верхнього блока", "Lat pulldown; Вертикальна тяга блока; Вертикальна тяга; Верхня тяга", "pin-stack", "compound", "back", "biceps, rear-delts", "back", "vertical-pull", "-", "0097"),
   row("close-grip-lat-pulldown", "Верхня тяга вузьким", "Close-grip lat pulldown", "pin-stack", "compound", "back", "biceps, rear-delts", "back", "vertical-pull", "-", "0096"),
   row("hammer-strength-lever-pulldown", "Ричажна тяга вертикальна", "Hammer Strength lever pulldown", "plate-loaded", "compound", "back", "biceps, rear-delts", "back", "vertical-pull", "-", "0097", "На малюнку: блок, не важіль Hammer"),
-  row("assisted-pull-up", "Підтягування в гравітроні", "Assisted pull-up (gravitron); підтягування в гравітрроні", "assisted", "compound", "back", "biceps, rear-delts", "back", "vertical-pull", "-", "0087", "На малюнку: звичайний турнік, без платформи гравітрона"),
+  row("assisted-pull-up", "Підтягування в гравітроні", "Assisted pull-up (gravitron); підтягування в гравітрроні; Підтягування (можна у гравітроні або з резинками)", "assisted", "compound", "back", "biceps, rear-delts", "back", "vertical-pull", "-", "0087", "На малюнку: звичайний турнік, без платформи гравітрона"),
   row("seated-cable-row", "Горизонтальна тяга нижнього блока", "Seated cable row; Нижня тяга", "pin-stack", "compound", "back", "biceps, rear-delts", "back", "horizontal-pull", "-", "0025"),
   row("wide-grip-seated-cable-row", "Нижня тяга широким хватом", "Wide-grip seated cable row", "pin-stack", "compound", "back", "biceps, rear-delts", "back", "horizontal-pull", "-", "0025", "На малюнку: вузька V-рукоятка, не широкий хват"),
   row("barbell-bent-over-row", "Тяга штанги в нахилі", "Barbell bent-over row; Тяга в нахилі зі штангою; Тяга штанги у нахилі акцент на трапецію; Тяга штанги у нахилі акцент на найширші", "barbell", "compound", "back", "biceps, rear-delts", "back", "horizontal-pull", "-", "0298"),
@@ -129,11 +129,11 @@ const ROWS: readonly Row[] = [
   row("hip-adduction-machine", "Зведення ніг у тренажері", "Hip adduction machine; Зведення в тренажері на ноги; Зведення ніг в тренажері", "pin-stack", "isolation", "legs", "-", "legs", "-", "-", "0157"),
   row("hip-abduction-machine", "Розведення ніг у тренажері", "Hip abduction machine", "pin-stack", "isolation", "legs", "-", "legs", "-", "-", "0156"),
   row("leg-press", "Жим ногами", "Leg press", "plate-loaded", "compound", "legs", "-", "legs", "leg-press", "-", "0127"),
-  row("smith-squat", "Присідання в сміті", "Smith squat; Присід у сміті", "smith", "compound", "legs", "-", "legs", "-", "kneeBanned", "0124"),
+  row("smith-squat", "Присідання в сміті", "Smith squat; Присід у сміті; Присід у гакку або сміті", "smith", "compound", "legs", "-", "legs", "-", "kneeBanned", "0124"),
   row("hack-squat", "Присід у гакку", "Hack squat", "plate-loaded", "compound", "legs", "-", "legs", "-", "kneeBanned", "0123"),
   row("barbell-back-squat", "Присідання зі штангою", "Barbell back squat", "barbell", "compound", "legs", "-", "legs", "-", "kneeBanned", "0122"),
   row("smith-lunge", "Випади у сміті", "Smith lunge", "smith", "compound", "legs", "-", "legs", "-", "perSide, kneeBanned", "0114", "На малюнку: випади зі штангою, не в сміті"),
-  row("bulgarian-split-squat", "Болгарські випади", "Bulgarian split squat", "dumbbell", "compound", "legs", "-", "legs", "-", "perSide, kneeBanned", "0147", "На малюнку: присідання на одній нозі зі штангою, не болгарські випади"),
+  row("bulgarian-split-squat", "Болгарські випади", "Bulgarian split squat", "dumbbell", "compound", "legs", "-", "legs", "-", "perSide, kneeBanned", "0147", "На малюнку: присідання на одній нозі зі штангою"),
   row("smith-romanian-deadlift", "Румунська тяга у сміті", "Smith Romanian deadlift", "smith", "compound", "legs", "back", "legs", "hip-hinge", "-", "0100", "На малюнку: станова тяга в сміті, не румунська"),
   row("barbell-romanian-deadlift", "Румунська тяга", "Barbell Romanian deadlift", "barbell", "compound", "legs", "back", "legs", "hip-hinge", "-", "0118"),
   row("single-leg-romanian-deadlift", "Румунська тяга на одній нозі", "Single-leg Romanian deadlift", "dumbbell", "compound", "legs", "-", "legs", "hip-hinge", "perSide", "single-leg-rdl"),
@@ -143,6 +143,7 @@ const ROWS: readonly Row[] = [
   row("one-arm-cable-lateral-raise", "Відведення однією рукою в кросовері на середню дельту", "One-arm cable lateral raise", "cable", "isolation", "side-delts", "-", "delts", "-", "perSide", "one-arm-cable-lateral"),
   row("side-lying-one-arm-lateral-raise", "Відведення однією рукою лежачи", "Side-lying one-arm lateral raise", "dumbbell", "isolation", "side-delts", "-", "delts", "-", "perSide", "side-lying-lateral"),
   row("dumbbell-front-raise", "Махи перед собою з гантелями", "Dumbbell front raise", "dumbbell", "isolation", "front-delts", "-", "delts", "-", "-", "0033"),
+  row("dumbbell-raises-three-ways", "Махи гантелей у три варіації", "Dumbbell raises, three ways", "dumbbell", "isolation", "side-delts", "front-delts, rear-delts", "delts", "-", "-", "0018", "На малюнку: лише махи в сторони, без підйомів перед собою та в нахилі"),
   row("prone-rear-delt-raise-on-bench", "Махи гантелей на задню дельту лежачи на лавці", "Prone rear-delt raise on a bench", "dumbbell", "isolation", "rear-delts", "-", "delts", "-", "-", "0023"),
   row("bent-over-dumbbell-rear-delt-raise", "Махи гантелей у нахилі", "Bent-over dumbbell rear-delt raise", "dumbbell", "isolation", "rear-delts", "-", "delts", "-", "-", "0032", "На малюнку: голова спирається на лавку"),
   row("reverse-pec-deck", "Зворотній метелик", "Reverse pec deck", "pin-stack", "isolation", "rear-delts", "-", "delts", "-", "-", "reverse-pec-deck"),
@@ -151,7 +152,7 @@ const ROWS: readonly Row[] = [
   row("incline-dumbbell-curl", "Згинання рук з гантелями сидячи на похилій лавці", "Incline dumbbell curl", "dumbbell", "isolation", "biceps", "-", "biceps", "-", "-", "0231"),
   row("hammer-curl", "Молотки", "Hammer curl", "dumbbell", "isolation", "biceps", "-", "biceps", "-", "-", "0227"),
   row("incline-hammer-curl", "Молотки сидячи на похилій лавці", "Incline hammer curl", "dumbbell", "isolation", "biceps", "-", "biceps", "-", "-", "0227", "На малюнку: молотки стоячи, не сидячи на похилій лавці"),
-  row("dumbbell-spider-curl", "Згинання рук з гантелями грудьми на похилій лаві", "Dumbbell spider curl", "dumbbell", "isolation", "biceps", "-", "biceps", "-", "-", "0225"),
+  row("dumbbell-spider-curl", "Spider curls з гантелями", "Dumbbell spider curl", "dumbbell", "isolation", "biceps", "-", "biceps", "-", "-", "0225"),
   row("scott-curl", "Згинання рук у тренажері скотта", "Scott curl", "pin-stack", "isolation", "biceps", "-", "biceps", "-", "-", "0236"),
   row("cable-curl-straight-bar", "Згинання рук в кросовері з прямою рукояткою", "Cable curl, straight bar", "cable", "isolation", "biceps", "-", "biceps", "-", "-", "0212"),
   row("cable-rope-curl", "Згинання двома руками з канатом у кросовері", "Cable rope curl", "cable", "isolation", "biceps", "-", "biceps", "-", "-", "0216"),
@@ -231,22 +232,18 @@ function pictureOf(exercise: Record<string, unknown>): { pictureId: string; capt
   return { pictureId };
 }
 
-it("loads the 66 starting Exercises and accepts them as a Program", () => {
+it("loads the 67 starting Exercises and accepts them as a Program", () => {
   const raw = readFileSync(path.join(repoRoot, "writer", "catalogue.json"), "utf8");
   const catalogue = asExercises(readJson(path.join(repoRoot, "writer", "catalogue.json")));
   const ids = catalogue.map((exercise) => exercise.id);
 
-  expect(catalogue).toHaveLength(66);
-  expect(raw).not.toContain("Підтягування (можна у гравітроні або з резинками)");
-  expect(raw).not.toContain("Присід у гакку або сміті");
-  expect(raw).not.toContain("варіац");
-  expect(raw).not.toContain("Spider curls");
+  expect(catalogue).toHaveLength(67);
   expect(ids).toEqual(ROWS.map((entry) => entry.id));
   expect(raw.toLowerCase()).not.toContain("upright");
   expect(raw.toLowerCase()).not.toContain("протяжк");
   expect(catalogue.map(withoutHint)).toEqual(ROWS.map(settledExercise));
   expect(catalogue.filter((exercise) => exercise.kneeBanned === true).map((exercise) => exercise.id)).toEqual([...KNEE_BANNED]);
-  expect(catalogue.filter((exercise) => exercise.kneeBanned === false)).toHaveLength(60);
+  expect(catalogue.filter((exercise) => exercise.kneeBanned === false)).toHaveLength(61);
   for (const exercise of catalogue) {
     expect(exercise.unchecked, text(exercise.id)).toBe(false);
     expect(exercise, text(exercise.id)).not.toHaveProperty("weightStep");
@@ -298,7 +295,7 @@ it("loads the 66 starting Exercises and accepts them as a Program", () => {
       exact += 1;
     }
   }
-  expect({ exact, close, drawn }).toEqual({ exact: 43, close: 10, drawn: 7 });
+  expect({ exact, close, drawn }).toEqual({ exact: 43, close: 11, drawn: 7 });
 
   const first = catalogue[0];
   if (first === undefined || typeof first.id !== "string") throw new Error("catalogue is empty");

@@ -361,7 +361,8 @@
     "name": "Підтягування в гравітроні",
     "otherNames": [
       "Assisted pull-up (gravitron)",
-      "підтягування в гравітрроні"
+      "підтягування в гравітрроні",
+      "Підтягування (можна у гравітроні або з резинками)"
     ],
     "equipment": "assisted",
     "kind": "compound",
@@ -728,7 +729,8 @@
     "name": "Присідання в сміті",
     "otherNames": [
       "Smith squat",
-      "Присід у сміті"
+      "Присід у сміті",
+      "Присід у гакку або сміті"
     ],
     "equipment": "smith",
     "kind": "compound",
@@ -822,7 +824,7 @@
     "hint": "Задня стопа на лаві, гантелі вздовж корпусу. Таз опускається вниз до згину переднього коліна і піднімається вгору, корпус не завалюється вперед.",
     "schematic": {
       "pictureId": "0147",
-      "caption": "На малюнку: присідання на одній нозі зі штангою, не болгарські випади"
+      "caption": "На малюнку: присідання на одній нозі зі штангою"
     },
     "unchecked": false
   },
@@ -1022,6 +1024,30 @@
     "unchecked": false
   },
   {
+    "id": "dumbbell-raises-three-ways",
+    "name": "Махи гантелей у три варіації",
+    "otherNames": [
+      "Dumbbell raises, three ways"
+    ],
+    "equipment": "dumbbell",
+    "kind": "isolation",
+    "primaryMuscle": "side-delts",
+    "helperMuscles": [
+      "front-delts",
+      "rear-delts"
+    ],
+    "muscleGroup": "delts",
+    "perSide": false,
+    "kneeBanned": false,
+    "repsOnly": false,
+    "hint": "Стоячи, гантелі біля стегон, лікті трохи зігнуті. Руки по черзі піднімаються перед собою, в сторони і в нахилі до рівня плечей, потім опускаються вниз без розгойдування корпусу.",
+    "schematic": {
+      "pictureId": "0018",
+      "caption": "На малюнку: лише махи в сторони, без підйомів перед собою та в нахилі"
+    },
+    "unchecked": false
+  },
+  {
     "id": "prone-rear-delt-raise-on-bench",
     "name": "Махи гантелей на задню дельту лежачи на лавці",
     "otherNames": [
@@ -1186,7 +1212,7 @@
   },
   {
     "id": "dumbbell-spider-curl",
-    "name": "Згинання рук з гантелями грудьми на похилій лаві",
+    "name": "Spider curls з гантелями",
     "otherNames": [
       "Dumbbell spider curl"
     ],
