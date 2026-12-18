@@ -1,0 +1,2245 @@
+{
+  "pictures": [
+    {
+      "pictureId": "0001",
+      "title": "Static Neck Flexion and Extension",
+      "files": [
+        "/schematics/everkinetic/0001-relaxation.svg",
+        "/schematics/everkinetic/0001-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0002",
+      "title": "Static Neck Side Flexion",
+      "files": [
+        "/schematics/everkinetic/0002-relaxation.svg",
+        "/schematics/everkinetic/0002-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0004",
+      "title": "Seated Military Press",
+      "files": [
+        "/schematics/everkinetic/0004-relaxation.svg",
+        "/schematics/everkinetic/0004-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0005",
+      "title": "Shoulder Shrugs",
+      "files": [
+        "/schematics/everkinetic/0005-relaxation.svg",
+        "/schematics/everkinetic/0005-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0008",
+      "title": "Front Cable Raises",
+      "files": [
+        "/schematics/everkinetic/0008-relaxation.svg",
+        "/schematics/everkinetic/0008-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0009",
+      "title": "Cable Shoulder Shrugs",
+      "files": [
+        "/schematics/everkinetic/0009-relaxation.svg",
+        "/schematics/everkinetic/0009-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0012",
+      "title": "Seated dumbbell shoulder press",
+      "files": [
+        "/schematics/web/dumbbell-shoulder-press-1.png",
+        "/schematics/web/dumbbell-shoulder-press-2.png"
+      ]
+    },
+    {
+      "pictureId": "0013",
+      "title": "Smith Machine Upright Row",
+      "files": [
+        "/schematics/everkinetic/0013-relaxation.svg",
+        "/schematics/everkinetic/0013-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0014",
+      "title": "Upright Barbell Rows",
+      "files": [
+        "/schematics/everkinetic/0014-relaxation.svg",
+        "/schematics/everkinetic/0014-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0015",
+      "title": "Upright Cable Row",
+      "files": [
+        "/schematics/everkinetic/0015-relaxation.svg",
+        "/schematics/everkinetic/0015-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0016",
+      "title": "Dumbbell Upright Rows",
+      "files": [
+        "/schematics/everkinetic/0016-relaxation.svg",
+        "/schematics/everkinetic/0016-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0017",
+      "title": "Bent-over Lateral Cable Raises",
+      "files": [
+        "/schematics/everkinetic/0017-relaxation.svg",
+        "/schematics/everkinetic/0017-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0018",
+      "title": "Standing dumbbell lateral raise",
+      "files": [
+        "/schematics/everkinetic/0018-relaxation.svg",
+        "/schematics/everkinetic/0018-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0019",
+      "title": "Ball Wall Circles",
+      "files": [
+        "/schematics/everkinetic/0019-relaxation.svg",
+        "/schematics/everkinetic/0019-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0020",
+      "title": "Back Fly's with Exercise Band",
+      "files": [
+        "/schematics/everkinetic/0020-relaxation.svg",
+        "/schematics/everkinetic/0020-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0021",
+      "title": "Flat Bench Leg Raises",
+      "files": [
+        "/schematics/everkinetic/0021-relaxation.svg",
+        "/schematics/everkinetic/0021-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0022",
+      "title": "Smith Machine Rear Deltoid Row",
+      "files": [
+        "/schematics/everkinetic/0022-relaxation.svg",
+        "/schematics/everkinetic/0022-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0023",
+      "title": "Prone rear-delt raise on a bench",
+      "files": [
+        "/schematics/everkinetic/0023-relaxation.svg",
+        "/schematics/everkinetic/0023-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0024",
+      "title": "Rear Deltoid Row Dumbbell",
+      "files": [
+        "/schematics/everkinetic/0024-relaxation.svg",
+        "/schematics/everkinetic/0024-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0025",
+      "title": "Seated cable row",
+      "files": [
+        "/schematics/everkinetic/0025-relaxation.svg",
+        "/schematics/everkinetic/0025-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0026",
+      "title": "Reverse Grips Bent Over Barbell Rows",
+      "files": [
+        "/schematics/everkinetic/0026-relaxation.svg",
+        "/schematics/everkinetic/0026-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0027",
+      "title": "Stationary Abdominal Draw In",
+      "files": [
+        "/schematics/everkinetic/0027-relaxation.svg",
+        "/schematics/everkinetic/0027-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0028",
+      "title": "Rear Deltoid Row Barbell",
+      "files": [
+        "/schematics/everkinetic/0028-relaxation.svg",
+        "/schematics/everkinetic/0028-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0029",
+      "title": "T-bar row",
+      "files": [
+        "/schematics/everkinetic/0029-relaxation.svg",
+        "/schematics/everkinetic/0029-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0030",
+      "title": "Barbell Shrugs",
+      "files": [
+        "/schematics/everkinetic/0030-relaxation.svg",
+        "/schematics/everkinetic/0030-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0031",
+      "title": "Incline Shoulder Press Dumbbell",
+      "files": [
+        "/schematics/everkinetic/0031-relaxation.svg",
+        "/schematics/everkinetic/0031-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0032",
+      "title": "Bent-over dumbbell rear-delt raise",
+      "files": [
+        "/schematics/everkinetic/0032-relaxation.svg",
+        "/schematics/everkinetic/0032-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0033",
+      "title": "Dumbbell front raise",
+      "files": [
+        "/schematics/everkinetic/0033-relaxation.svg",
+        "/schematics/everkinetic/0033-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0034",
+      "title": "Internal Cable Rotation",
+      "files": [
+        "/schematics/everkinetic/0034-relaxation.svg",
+        "/schematics/everkinetic/0034-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0035",
+      "title": "Seated Rear Lateral Cable Raise",
+      "files": [
+        "/schematics/everkinetic/0035-relaxation.svg",
+        "/schematics/everkinetic/0035-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0037",
+      "title": "Side-lying one-arm lateral raise",
+      "files": [
+        "/schematics/everkinetic/0037-relaxation.svg",
+        "/schematics/everkinetic/0037-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0038",
+      "title": "One Arm Dumbbell Shoulder Press",
+      "files": [
+        "/schematics/everkinetic/0038-relaxation.svg",
+        "/schematics/everkinetic/0038-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0039",
+      "title": "One Arm Upright Row",
+      "files": [
+        "/schematics/everkinetic/0039-relaxation.svg",
+        "/schematics/everkinetic/0039-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0041",
+      "title": "Smith Machine Shoulder Shrugs",
+      "files": [
+        "/schematics/everkinetic/0041-relaxation.svg",
+        "/schematics/everkinetic/0041-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0042",
+      "title": "Barbell bench press",
+      "files": [
+        "/schematics/everkinetic/0042-relaxation.svg",
+        "/schematics/everkinetic/0042-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0043",
+      "title": "Incline barbell bench press",
+      "files": [
+        "/schematics/everkinetic/0043-relaxation.svg",
+        "/schematics/everkinetic/0043-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0044",
+      "title": "Incline Bench Press with Bands",
+      "files": [
+        "/schematics/everkinetic/0044-relaxation.svg",
+        "/schematics/everkinetic/0044-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0045",
+      "title": "Bent Arm Pullover",
+      "files": [
+        "/schematics/everkinetic/0045-relaxation.svg",
+        "/schematics/everkinetic/0045-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0046",
+      "title": "Dumbbell Bent Arm Pullover",
+      "files": [
+        "/schematics/everkinetic/0046-relaxation.svg",
+        "/schematics/everkinetic/0046-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0047",
+      "title": "Pec deck",
+      "files": [
+        "/schematics/web/butterfly-machine-1.png",
+        "/schematics/web/butterfly-machine-2.png"
+      ]
+    },
+    {
+      "pictureId": "0048",
+      "title": "Standing cable crossover",
+      "files": [
+        "/schematics/everkinetic/0048-relaxation.svg",
+        "/schematics/everkinetic/0048-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0049",
+      "title": "Close Grip Barbell Bench Press",
+      "files": [
+        "/schematics/everkinetic/0049-relaxation.svg",
+        "/schematics/everkinetic/0049-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0050",
+      "title": "Crossover with Bands",
+      "files": [
+        "/schematics/everkinetic/0050-relaxation.svg",
+        "/schematics/everkinetic/0050-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0051",
+      "title": "Decline Barbell Bench Press",
+      "files": [
+        "/schematics/everkinetic/0051-relaxation.svg",
+        "/schematics/everkinetic/0051-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0052",
+      "title": "Decline Dumbbell Bench Press",
+      "files": [
+        "/schematics/everkinetic/0052-relaxation.svg",
+        "/schematics/everkinetic/0052-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0053",
+      "title": "Decline Dumbbell Fly's",
+      "files": [
+        "/schematics/everkinetic/0053-relaxation.svg",
+        "/schematics/everkinetic/0053-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0054",
+      "title": "Dips",
+      "files": [
+        "/schematics/everkinetic/0054-relaxation.svg",
+        "/schematics/everkinetic/0054-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0055",
+      "title": "Bench Press Dumbbell",
+      "files": [
+        "/schematics/everkinetic/0055-relaxation.svg",
+        "/schematics/everkinetic/0055-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0056",
+      "title": "Flat dumbbell fly",
+      "files": [
+        "/schematics/everkinetic/0056-relaxation.svg",
+        "/schematics/everkinetic/0056-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0057",
+      "title": "Flat Bench Cable Flys",
+      "files": [
+        "/schematics/everkinetic/0057-relaxation.svg",
+        "/schematics/everkinetic/0057-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0058",
+      "title": "Barbell Front Raise and Pullover",
+      "files": [
+        "/schematics/everkinetic/0058-relaxation.svg",
+        "/schematics/everkinetic/0058-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0059",
+      "title": "Hammer Grip Incline Bench Press",
+      "files": [
+        "/schematics/everkinetic/0059-relaxation.svg",
+        "/schematics/everkinetic/0059-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0060",
+      "title": "Incline-bench cable fly",
+      "files": [
+        "/schematics/everkinetic/0060-relaxation.svg",
+        "/schematics/everkinetic/0060-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0061",
+      "title": "Incline dumbbell press",
+      "files": [
+        "/schematics/everkinetic/0061-relaxation.svg",
+        "/schematics/everkinetic/0061-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0062",
+      "title": "Incline Dumbbell Fly's",
+      "files": [
+        "/schematics/everkinetic/0062-relaxation.svg",
+        "/schematics/everkinetic/0062-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0063",
+      "title": "Incline Fly's with a Twist",
+      "files": [
+        "/schematics/everkinetic/0063-relaxation.svg",
+        "/schematics/everkinetic/0063-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0064",
+      "title": "Wide Grip Decline Barbell Pullover",
+      "files": [
+        "/schematics/everkinetic/0064-relaxation.svg",
+        "/schematics/everkinetic/0064-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0066",
+      "title": "Hammer Strength chest press",
+      "files": [
+        "/schematics/everkinetic/0066-relaxation.svg",
+        "/schematics/everkinetic/0066-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0067",
+      "title": "Barbell Neck Press",
+      "files": [
+        "/schematics/everkinetic/0067-relaxation.svg",
+        "/schematics/everkinetic/0067-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0068",
+      "title": "One Arm Bench Press",
+      "files": [
+        "/schematics/everkinetic/0068-relaxation.svg",
+        "/schematics/everkinetic/0068-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0069",
+      "title": "Bosu Ball Push Up",
+      "files": [
+        "/schematics/everkinetic/0069-relaxation.svg",
+        "/schematics/everkinetic/0069-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0070",
+      "title": "One Arm Barbell Floor Press",
+      "files": [
+        "/schematics/everkinetic/0070-relaxation.svg",
+        "/schematics/everkinetic/0070-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0071",
+      "title": "One Arm Flat Bench Fly’s",
+      "files": [
+        "/schematics/everkinetic/0071-relaxation.svg",
+        "/schematics/everkinetic/0071-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0072",
+      "title": "One Armed Biased Push Up",
+      "files": [
+        "/schematics/everkinetic/0072-relaxation.svg",
+        "/schematics/everkinetic/0072-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0075",
+      "title": "Push Up with Feet Elevated",
+      "files": [
+        "/schematics/everkinetic/0075-relaxation.svg",
+        "/schematics/everkinetic/0075-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0076",
+      "title": "Push Ups with feet on exercise ball",
+      "files": [
+        "/schematics/everkinetic/0076-relaxation.svg",
+        "/schematics/everkinetic/0076-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0077",
+      "title": "Push-up",
+      "files": [
+        "/schematics/everkinetic/0077-relaxation.svg",
+        "/schematics/everkinetic/0077-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0078",
+      "title": "Smith bench press",
+      "files": [
+        "/schematics/everkinetic/0078-relaxation.svg",
+        "/schematics/everkinetic/0078-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0079",
+      "title": "Straight Arm Dumbbell Pullover",
+      "files": [
+        "/schematics/everkinetic/0079-relaxation.svg",
+        "/schematics/everkinetic/0079-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0080",
+      "title": "Incline Dumbbell Press",
+      "files": [
+        "/schematics/everkinetic/0080-relaxation.svg",
+        "/schematics/everkinetic/0080-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0081",
+      "title": "Smith incline bench press",
+      "files": [
+        "/schematics/everkinetic/0081-relaxation.svg",
+        "/schematics/everkinetic/0081-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0082",
+      "title": "Wide Grip Bench Press",
+      "files": [
+        "/schematics/everkinetic/0082-relaxation.svg",
+        "/schematics/everkinetic/0082-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0083",
+      "title": "Wide Grip Decline Bench Press",
+      "files": [
+        "/schematics/everkinetic/0083-relaxation.svg",
+        "/schematics/everkinetic/0083-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0085",
+      "title": "Decline Chest Press",
+      "files": [
+        "/schematics/everkinetic/0085-relaxation.svg",
+        "/schematics/everkinetic/0085-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0086",
+      "title": "Body Row",
+      "files": [
+        "/schematics/everkinetic/0086-relaxation.svg",
+        "/schematics/everkinetic/0086-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0087",
+      "title": "Assisted pull-up (gravitron)",
+      "files": [
+        "/schematics/everkinetic/0087-relaxation.svg",
+        "/schematics/everkinetic/0087-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0090",
+      "title": "Narrow Parallel Grip Chin-ups",
+      "files": [
+        "/schematics/everkinetic/0090-relaxation.svg",
+        "/schematics/everkinetic/0090-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0091",
+      "title": "Wide Grip Chin Up",
+      "files": [
+        "/schematics/everkinetic/0091-relaxation.svg",
+        "/schematics/everkinetic/0091-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0092",
+      "title": "Cable straight-arm pullover",
+      "files": [
+        "/schematics/everkinetic/0092-relaxation.svg",
+        "/schematics/everkinetic/0092-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0093",
+      "title": "Underhand Pull downs",
+      "files": [
+        "/schematics/everkinetic/0093-relaxation.svg",
+        "/schematics/everkinetic/0093-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0094",
+      "title": "Upright Band Rows",
+      "files": [
+        "/schematics/everkinetic/0094-relaxation.svg",
+        "/schematics/everkinetic/0094-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0095",
+      "title": "Underhand Pull down",
+      "files": [
+        "/schematics/everkinetic/0095-relaxation.svg",
+        "/schematics/everkinetic/0095-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0096",
+      "title": "Close-grip lat pulldown",
+      "files": [
+        "/schematics/everkinetic/0096-relaxation.svg",
+        "/schematics/everkinetic/0096-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0097",
+      "title": "Lat pulldown",
+      "files": [
+        "/schematics/web/wide-grip-lat-pull-down-2.png",
+        "/schematics/web/wide-grip-lat-pull-down-1.png"
+      ]
+    },
+    {
+      "pictureId": "0098",
+      "title": "Pullover On Stability Ball With Weight",
+      "files": [
+        "/schematics/everkinetic/0098-relaxation.svg",
+        "/schematics/everkinetic/0098-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0099",
+      "title": "Barbell Dead Lifts",
+      "files": [
+        "/schematics/everkinetic/0099-relaxation.svg",
+        "/schematics/everkinetic/0099-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0100",
+      "title": "Smith Romanian deadlift",
+      "files": [
+        "/schematics/everkinetic/0100-relaxation.svg",
+        "/schematics/everkinetic/0100-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0101",
+      "title": "Barbell Good Mornings",
+      "files": [
+        "/schematics/everkinetic/0101-relaxation.svg",
+        "/schematics/everkinetic/0101-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0102",
+      "title": "Smith Machine Good Mornings",
+      "files": [
+        "/schematics/everkinetic/0102-relaxation.svg",
+        "/schematics/everkinetic/0102-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0103",
+      "title": "Back extension",
+      "files": [
+        "/schematics/everkinetic/0103-relaxation.svg",
+        "/schematics/everkinetic/0103-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0104",
+      "title": "Back Extension on Stability Ball",
+      "files": [
+        "/schematics/everkinetic/0104-relaxation.svg",
+        "/schematics/everkinetic/0104-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0105",
+      "title": "Supermans",
+      "files": [
+        "/schematics/everkinetic/0105-relaxation.svg",
+        "/schematics/everkinetic/0105-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0107",
+      "title": "Dumbbell Dead Lifts",
+      "files": [
+        "/schematics/everkinetic/0107-relaxation.svg",
+        "/schematics/everkinetic/0107-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0109",
+      "title": "Bridging",
+      "files": [
+        "/schematics/everkinetic/0109-relaxation.svg",
+        "/schematics/everkinetic/0109-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0111",
+      "title": "Body Leg Lifts",
+      "files": [
+        "/schematics/everkinetic/0111-relaxation.svg",
+        "/schematics/everkinetic/0111-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0112",
+      "title": "One Legged Cable Kickback",
+      "files": [
+        "/schematics/everkinetic/0112-relaxation.svg",
+        "/schematics/everkinetic/0112-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0113",
+      "title": "Side Plank",
+      "files": [
+        "/schematics/everkinetic/0113-relaxation.svg",
+        "/schematics/everkinetic/0113-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0114",
+      "title": "Smith lunge",
+      "files": [
+        "/schematics/everkinetic/0114-relaxation.svg",
+        "/schematics/everkinetic/0114-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0115",
+      "title": "Dumbbell Lunges",
+      "files": [
+        "/schematics/everkinetic/0115-relaxation.svg",
+        "/schematics/everkinetic/0115-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0116",
+      "title": "Flutter Kicks",
+      "files": [
+        "/schematics/everkinetic/0116-relaxation.svg",
+        "/schematics/everkinetic/0116-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0117",
+      "title": "Lying leg curl",
+      "files": [
+        "/schematics/everkinetic/0117-relaxation.svg",
+        "/schematics/everkinetic/0117-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0118",
+      "title": "Barbell Romanian deadlift",
+      "files": [
+        "/schematics/everkinetic/0118-relaxation.svg",
+        "/schematics/everkinetic/0118-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0119",
+      "title": "Seated leg curl",
+      "files": [
+        "/schematics/everkinetic/0119-relaxation.svg",
+        "/schematics/everkinetic/0119-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0120",
+      "title": "Standing Leg Curls",
+      "files": [
+        "/schematics/everkinetic/0120-relaxation.svg",
+        "/schematics/everkinetic/0120-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0121",
+      "title": "Walking Lunges",
+      "files": [
+        "/schematics/everkinetic/0121-relaxation.svg",
+        "/schematics/everkinetic/0121-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0122",
+      "title": "Barbell back squat",
+      "files": [
+        "/schematics/everkinetic/0122-relaxation.svg",
+        "/schematics/everkinetic/0122-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0123",
+      "title": "Hack squat",
+      "files": [
+        "/schematics/everkinetic/0123-relaxation.svg",
+        "/schematics/everkinetic/0123-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0124",
+      "title": "Smith squat",
+      "files": [
+        "/schematics/everkinetic/0124-relaxation.svg",
+        "/schematics/everkinetic/0124-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0125",
+      "title": "Hack Squat with barbell",
+      "files": [
+        "/schematics/everkinetic/0125-relaxation.svg",
+        "/schematics/everkinetic/0125-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0126",
+      "title": "Smith Machine Hack Squat",
+      "files": [
+        "/schematics/everkinetic/0126-relaxation.svg",
+        "/schematics/everkinetic/0126-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0127",
+      "title": "Leg press",
+      "files": [
+        "/schematics/everkinetic/0127-relaxation.svg",
+        "/schematics/everkinetic/0127-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0128",
+      "title": "Rear Lunges with Barbell",
+      "files": [
+        "/schematics/everkinetic/0128-relaxation.svg",
+        "/schematics/everkinetic/0128-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0129",
+      "title": "Rear Lunges with Dumbbell",
+      "files": [
+        "/schematics/everkinetic/0129-relaxation.svg",
+        "/schematics/everkinetic/0129-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0130",
+      "title": "Squats using Dumbbells",
+      "files": [
+        "/schematics/everkinetic/0130-relaxation.svg",
+        "/schematics/everkinetic/0130-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0131",
+      "title": "Side Squats with Barbell",
+      "files": [
+        "/schematics/everkinetic/0131-relaxation.svg",
+        "/schematics/everkinetic/0131-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0132",
+      "title": "Single Leg Squat with Barbell",
+      "files": [
+        "/schematics/everkinetic/0132-relaxation.svg",
+        "/schematics/everkinetic/0132-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0133",
+      "title": "Squat to Bench with Barbell",
+      "files": [
+        "/schematics/everkinetic/0133-relaxation.svg",
+        "/schematics/everkinetic/0133-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0134",
+      "title": "Step Ups with Barbell",
+      "files": [
+        "/schematics/everkinetic/0134-relaxation.svg",
+        "/schematics/everkinetic/0134-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0135",
+      "title": "Hip Adduction",
+      "files": [
+        "/schematics/everkinetic/0135-relaxation.svg",
+        "/schematics/everkinetic/0135-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0136",
+      "title": "Squat to Bench with Dumbbells",
+      "files": [
+        "/schematics/everkinetic/0136-relaxation.svg",
+        "/schematics/everkinetic/0136-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0137",
+      "title": "Step Ups with Dumbbells",
+      "files": [
+        "/schematics/everkinetic/0137-relaxation.svg",
+        "/schematics/everkinetic/0137-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0138",
+      "title": "Front Squat with Barbell",
+      "files": [
+        "/schematics/everkinetic/0138-relaxation.svg",
+        "/schematics/everkinetic/0138-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0139",
+      "title": "Front Squat to Bench with Barbells",
+      "files": [
+        "/schematics/everkinetic/0139-relaxation.svg",
+        "/schematics/everkinetic/0139-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0140",
+      "title": "Iron Cross with Dumbbells",
+      "files": [
+        "/schematics/everkinetic/0140-relaxation.svg",
+        "/schematics/everkinetic/0140-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0141",
+      "title": "Jefferson Squats with Barbell",
+      "files": [
+        "/schematics/everkinetic/0141-relaxation.svg",
+        "/schematics/everkinetic/0141-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0142",
+      "title": "Leg extension",
+      "files": [
+        "/schematics/everkinetic/0142-relaxation.svg",
+        "/schematics/everkinetic/0142-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0143",
+      "title": "Narrow Stance Leg Press",
+      "files": [
+        "/schematics/everkinetic/0143-relaxation.svg",
+        "/schematics/everkinetic/0143-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0144",
+      "title": "Lying Squat",
+      "files": [
+        "/schematics/everkinetic/0144-relaxation.svg",
+        "/schematics/everkinetic/0144-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0145",
+      "title": "Narrow Stance Hack Squats",
+      "files": [
+        "/schematics/everkinetic/0145-relaxation.svg",
+        "/schematics/everkinetic/0145-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0146",
+      "title": "Narrow Stance Squat with Barbell",
+      "files": [
+        "/schematics/everkinetic/0146-relaxation.svg",
+        "/schematics/everkinetic/0146-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0147",
+      "title": "Bulgarian split squat",
+      "files": [
+        "/schematics/everkinetic/0147-relaxation.svg",
+        "/schematics/everkinetic/0147-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0148",
+      "title": "One Arm Snatch with Barbell",
+      "files": [
+        "/schematics/everkinetic/0148-relaxation.svg",
+        "/schematics/everkinetic/0148-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0150",
+      "title": "One Arm Side Deadlift with Barbell",
+      "files": [
+        "/schematics/everkinetic/0150-relaxation.svg",
+        "/schematics/everkinetic/0150-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0151",
+      "title": "Overhead Squat with Barbell",
+      "files": [
+        "/schematics/everkinetic/0151-relaxation.svg",
+        "/schematics/everkinetic/0151-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0152",
+      "title": "Pile Squat with Dumbbell",
+      "files": [
+        "/schematics/everkinetic/0152-relaxation.svg",
+        "/schematics/everkinetic/0152-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0154",
+      "title": "Speed Squats with Barbell",
+      "files": [
+        "/schematics/everkinetic/0154-relaxation.svg",
+        "/schematics/everkinetic/0154-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0155",
+      "title": "Squats with Exercise Bands",
+      "files": [
+        "/schematics/everkinetic/0155-relaxation.svg",
+        "/schematics/everkinetic/0155-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0156",
+      "title": "Hip abduction machine",
+      "files": [
+        "/schematics/everkinetic/0156-relaxation.svg",
+        "/schematics/everkinetic/0156-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0157",
+      "title": "Hip adduction machine",
+      "files": [
+        "/schematics/everkinetic/0157-relaxation.svg",
+        "/schematics/everkinetic/0157-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0158",
+      "title": "Weighted Sissy Squat with Weight Plate",
+      "files": [
+        "/schematics/everkinetic/0158-relaxation.svg",
+        "/schematics/everkinetic/0158-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0160",
+      "title": "Wide Stance Squat with Barbell",
+      "files": [
+        "/schematics/everkinetic/0160-relaxation.svg",
+        "/schematics/everkinetic/0160-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0161",
+      "title": "Zecher Squats",
+      "files": [
+        "/schematics/everkinetic/0161-relaxation.svg",
+        "/schematics/everkinetic/0161-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0162",
+      "title": "Bench Dips",
+      "files": [
+        "/schematics/everkinetic/0162-relaxation.svg",
+        "/schematics/everkinetic/0162-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0163",
+      "title": "Incline Pushdown with Cable",
+      "files": [
+        "/schematics/everkinetic/0163-relaxation.svg",
+        "/schematics/everkinetic/0163-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0164",
+      "title": "Overhead cable rope extension",
+      "files": [
+        "/schematics/everkinetic/0164-relaxation.svg",
+        "/schematics/everkinetic/0164-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0165",
+      "title": "Lying Tricep Extension with Cable",
+      "files": [
+        "/schematics/everkinetic/0165-relaxation.svg",
+        "/schematics/everkinetic/0165-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0166",
+      "title": "One-arm cable pushdown",
+      "files": [
+        "/schematics/everkinetic/0166-relaxation.svg",
+        "/schematics/everkinetic/0166-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0168",
+      "title": "Decline Close Grip Bench to Skull Crusher",
+      "files": [
+        "/schematics/everkinetic/0168-relaxation.svg",
+        "/schematics/everkinetic/0168-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0169",
+      "title": "Decline Triceps Extension with Dumbbell",
+      "files": [
+        "/schematics/everkinetic/0169-relaxation.svg",
+        "/schematics/everkinetic/0169-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0170",
+      "title": "Decline EZ Bar Triceps Extension with Barbell",
+      "files": [
+        "/schematics/everkinetic/0170-relaxation.svg",
+        "/schematics/everkinetic/0170-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0171",
+      "title": "Tricep Dips using Machine",
+      "files": [
+        "/schematics/everkinetic/0171-relaxation.svg",
+        "/schematics/everkinetic/0171-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0172",
+      "title": "Tricep Dips using Body Weight",
+      "files": [
+        "/schematics/everkinetic/0172-relaxation.svg",
+        "/schematics/everkinetic/0172-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0173",
+      "title": "One Arm Triceps Extension with Dumbbell",
+      "files": [
+        "/schematics/everkinetic/0173-relaxation.svg",
+        "/schematics/everkinetic/0173-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0174",
+      "title": "Incline Triceps Extension with Barbell",
+      "files": [
+        "/schematics/everkinetic/0174-relaxation.svg",
+        "/schematics/everkinetic/0174-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0175",
+      "title": "JM Press",
+      "files": [
+        "/schematics/everkinetic/0175-relaxation.svg",
+        "/schematics/everkinetic/0175-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0176",
+      "title": "Kneeling Triceps Concentration Extension with Cable",
+      "files": [
+        "/schematics/everkinetic/0176-relaxation.svg",
+        "/schematics/everkinetic/0176-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0177",
+      "title": "Kneeling Triceps Extension with Cable",
+      "files": [
+        "/schematics/everkinetic/0177-relaxation.svg",
+        "/schematics/everkinetic/0177-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0178",
+      "title": "Low Triceps Extension with Cable",
+      "files": [
+        "/schematics/everkinetic/0178-relaxation.svg",
+        "/schematics/everkinetic/0178-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0179",
+      "title": "Lying Close-Grip Triceps Extension Behind the Head with Barbell",
+      "files": [
+        "/schematics/everkinetic/0179-relaxation.svg",
+        "/schematics/everkinetic/0179-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0180",
+      "title": "Lying Close Grip Triceps Press to Chin with Barbell",
+      "files": [
+        "/schematics/everkinetic/0180-relaxation.svg",
+        "/schematics/everkinetic/0180-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0181",
+      "title": "Lying dumbbell triceps extension",
+      "files": [
+        "/schematics/everkinetic/0181-relaxation.svg",
+        "/schematics/everkinetic/0181-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0182",
+      "title": "Lying Triceps Extension Across Face with Dumbbell",
+      "files": [
+        "/schematics/everkinetic/0182-relaxation.svg",
+        "/schematics/everkinetic/0182-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0183",
+      "title": "Lying Triceps Press with Barbell",
+      "files": [
+        "/schematics/everkinetic/0183-relaxation.svg",
+        "/schematics/everkinetic/0183-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0184",
+      "title": "Lying Two Arm Triceps Extension with Dumbbell",
+      "files": [
+        "/schematics/everkinetic/0184-relaxation.svg",
+        "/schematics/everkinetic/0184-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0185",
+      "title": "Old School Reverse Extensions",
+      "files": [
+        "/schematics/everkinetic/0185-relaxation.svg",
+        "/schematics/everkinetic/0185-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0186",
+      "title": "Single Arm Pronated Triceps Extension with Dumbbell",
+      "files": [
+        "/schematics/everkinetic/0186-relaxation.svg",
+        "/schematics/everkinetic/0186-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0187",
+      "title": "Single Arm Supinated Triceps Extension with Dumbbell",
+      "files": [
+        "/schematics/everkinetic/0187-relaxation.svg",
+        "/schematics/everkinetic/0187-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0188",
+      "title": "Close Triceps Pushup",
+      "files": [
+        "/schematics/everkinetic/0188-relaxation.svg",
+        "/schematics/everkinetic/0188-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0189",
+      "title": "Reverse Grip Triceps Pushdown",
+      "files": [
+        "/schematics/everkinetic/0189-relaxation.svg",
+        "/schematics/everkinetic/0189-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0190",
+      "title": "Reverse Triceps Bench Press with Barbell",
+      "files": [
+        "/schematics/everkinetic/0190-relaxation.svg",
+        "/schematics/everkinetic/0190-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0191",
+      "title": "Seated One Arm Triceps Extension with Dumbbell",
+      "files": [
+        "/schematics/everkinetic/0191-relaxation.svg",
+        "/schematics/everkinetic/0191-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0192",
+      "title": "Seated Two-Arm Triceps Extension with Dumbbell",
+      "files": [
+        "/schematics/everkinetic/0192-relaxation.svg",
+        "/schematics/everkinetic/0192-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0193",
+      "title": "Seated Overhead Triceps Extension with Barbell",
+      "files": [
+        "/schematics/everkinetic/0193-relaxation.svg",
+        "/schematics/everkinetic/0193-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0194",
+      "title": "Seated Triceps Press with Dumbbell",
+      "files": [
+        "/schematics/everkinetic/0194-relaxation.svg",
+        "/schematics/everkinetic/0194-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0195",
+      "title": "Smith Machine Close Grip Bench Press",
+      "files": [
+        "/schematics/everkinetic/0195-relaxation.svg",
+        "/schematics/everkinetic/0195-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0196",
+      "title": "Bent-Over One Arm Triceps Extension with Dumbbell",
+      "files": [
+        "/schematics/everkinetic/0196-relaxation.svg",
+        "/schematics/everkinetic/0196-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0197",
+      "title": "Bent-Over Two Arm Triceps Extension with Dumbbell",
+      "files": [
+        "/schematics/everkinetic/0197-relaxation.svg",
+        "/schematics/everkinetic/0197-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0198",
+      "title": "Two-hand overhead dumbbell extension",
+      "files": [
+        "/schematics/everkinetic/0198-relaxation.svg",
+        "/schematics/everkinetic/0198-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0199",
+      "title": "One Arm Low-Pulley Triceps Extension with Cable",
+      "files": [
+        "/schematics/everkinetic/0199-relaxation.svg",
+        "/schematics/everkinetic/0199-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0200",
+      "title": "Standing one-arm overhead dumbbell extension",
+      "files": [
+        "/schematics/web/standing-one-arm-triceps-extension-with-dumbbell-1.png",
+        "/schematics/web/standing-one-arm-triceps-extension-with-dumbbell-2.png"
+      ]
+    },
+    {
+      "pictureId": "0201",
+      "title": "Standing Overhead Triceps Extension with Barbell",
+      "files": [
+        "/schematics/everkinetic/0201-relaxation.svg",
+        "/schematics/everkinetic/0201-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0202",
+      "title": "Standing Triceps Extension with Towel",
+      "files": [
+        "/schematics/everkinetic/0202-relaxation.svg",
+        "/schematics/everkinetic/0202-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0203",
+      "title": "Tate Press with Dumbbell",
+      "files": [
+        "/schematics/everkinetic/0203-relaxation.svg",
+        "/schematics/everkinetic/0203-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0204",
+      "title": "Triceps Kickback with Dumbbell",
+      "files": [
+        "/schematics/everkinetic/0204-relaxation.svg",
+        "/schematics/everkinetic/0204-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0205",
+      "title": "Straight-bar pushdown",
+      "files": [
+        "/schematics/everkinetic/0205-relaxation.svg",
+        "/schematics/everkinetic/0205-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0206",
+      "title": "Rope pushdown",
+      "files": [
+        "/schematics/everkinetic/0206-relaxation.svg",
+        "/schematics/everkinetic/0206-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0207",
+      "title": "Triceps Pushdown with V Bar and Cable",
+      "files": [
+        "/schematics/everkinetic/0207-relaxation.svg",
+        "/schematics/everkinetic/0207-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0208",
+      "title": "Weighted Ball Side Bend",
+      "files": [
+        "/schematics/everkinetic/0208-relaxation.svg",
+        "/schematics/everkinetic/0208-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0209",
+      "title": "Incline Triceps Extensions with Dumbbell",
+      "files": [
+        "/schematics/everkinetic/0209-relaxation.svg",
+        "/schematics/everkinetic/0209-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0210",
+      "title": "Triceps Extensions using Machine",
+      "files": [
+        "/schematics/everkinetic/0210-relaxation.svg",
+        "/schematics/everkinetic/0210-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0211",
+      "title": "Standing barbell curl",
+      "files": [
+        "/schematics/everkinetic/0211-relaxation.svg",
+        "/schematics/everkinetic/0211-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0212",
+      "title": "Cable curl, straight bar",
+      "files": [
+        "/schematics/everkinetic/0212-relaxation.svg",
+        "/schematics/everkinetic/0212-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0213",
+      "title": "Alternating Hammer Curl with Dumbbell",
+      "files": [
+        "/schematics/everkinetic/0213-relaxation.svg",
+        "/schematics/everkinetic/0213-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0214",
+      "title": "Alternating Incline Curl with Dumbbell",
+      "files": [
+        "/schematics/everkinetic/0214-relaxation.svg",
+        "/schematics/everkinetic/0214-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0215",
+      "title": "Lying Incline Curl with Barbell",
+      "files": [
+        "/schematics/everkinetic/0215-relaxation.svg",
+        "/schematics/everkinetic/0215-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0216",
+      "title": "Cable rope curl",
+      "files": [
+        "/schematics/everkinetic/0216-relaxation.svg",
+        "/schematics/everkinetic/0216-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0217",
+      "title": "Preacher Curl with Cable",
+      "files": [
+        "/schematics/everkinetic/0217-relaxation.svg",
+        "/schematics/everkinetic/0217-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0218",
+      "title": "Close Grip EZ Bar Curl with Barbell",
+      "files": [
+        "/schematics/everkinetic/0218-relaxation.svg",
+        "/schematics/everkinetic/0218-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0219",
+      "title": "Close Grip Standing Biceps Curls with Barbell",
+      "files": [
+        "/schematics/everkinetic/0219-relaxation.svg",
+        "/schematics/everkinetic/0219-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0220",
+      "title": "Concentration Curls with Dumbbell",
+      "files": [
+        "/schematics/everkinetic/0220-relaxation.svg",
+        "/schematics/everkinetic/0220-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0221",
+      "title": "Cross Body Hammer Curl with Dumbbell",
+      "files": [
+        "/schematics/everkinetic/0221-relaxation.svg",
+        "/schematics/everkinetic/0221-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0222",
+      "title": "Drag Curl with Barbell",
+      "files": [
+        "/schematics/everkinetic/0222-relaxation.svg",
+        "/schematics/everkinetic/0222-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0223",
+      "title": "Alternating Bicep Curl with Dumbbell",
+      "files": [
+        "/schematics/everkinetic/0223-relaxation.svg",
+        "/schematics/everkinetic/0223-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0224",
+      "title": "Standing dumbbell curl",
+      "files": [
+        "/schematics/everkinetic/0224-relaxation.svg",
+        "/schematics/everkinetic/0224-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0225",
+      "title": "Dumbbell spider curl",
+      "files": [
+        "/schematics/everkinetic/0225-relaxation.svg",
+        "/schematics/everkinetic/0225-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0226",
+      "title": "EZ Bar Curl with Barbell",
+      "files": [
+        "/schematics/everkinetic/0226-relaxation.svg",
+        "/schematics/everkinetic/0226-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0227",
+      "title": "Hammer curl",
+      "files": [
+        "/schematics/everkinetic/0227-relaxation.svg",
+        "/schematics/everkinetic/0227-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0228",
+      "title": "Flexor Incline Curls with Dumbbell",
+      "files": [
+        "/schematics/everkinetic/0228-relaxation.svg",
+        "/schematics/everkinetic/0228-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0229",
+      "title": "High Cable Curls",
+      "files": [
+        "/schematics/everkinetic/0229-relaxation.svg",
+        "/schematics/everkinetic/0229-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0231",
+      "title": "Incline dumbbell curl",
+      "files": [
+        "/schematics/everkinetic/0231-relaxation.svg",
+        "/schematics/everkinetic/0231-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0232",
+      "title": "Lying Bicep Cable Curl",
+      "files": [
+        "/schematics/everkinetic/0232-relaxation.svg",
+        "/schematics/everkinetic/0232-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0233",
+      "title": "Lying Close Grip Biceps Curls with Cable",
+      "files": [
+        "/schematics/everkinetic/0233-relaxation.svg",
+        "/schematics/everkinetic/0233-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0234",
+      "title": "Lying High Bench Biceps Curl with Barbell",
+      "files": [
+        "/schematics/everkinetic/0234-relaxation.svg",
+        "/schematics/everkinetic/0234-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0235",
+      "title": "Lying Supine Biceps Curl with Dumbbell",
+      "files": [
+        "/schematics/everkinetic/0235-relaxation.svg",
+        "/schematics/everkinetic/0235-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0236",
+      "title": "Scott curl",
+      "files": [
+        "/schematics/everkinetic/0236-relaxation.svg",
+        "/schematics/everkinetic/0236-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0237",
+      "title": "One Arm Preacher Curl with Dumbbell",
+      "files": [
+        "/schematics/everkinetic/0237-relaxation.svg",
+        "/schematics/everkinetic/0237-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0238",
+      "title": "Overhead Curl with Cable",
+      "files": [
+        "/schematics/everkinetic/0238-relaxation.svg",
+        "/schematics/everkinetic/0238-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0239",
+      "title": "Preacher Curl with Barbell",
+      "files": [
+        "/schematics/everkinetic/0239-relaxation.svg",
+        "/schematics/everkinetic/0239-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0240",
+      "title": "Preacher Hammer Curl with Dumbbell",
+      "files": [
+        "/schematics/everkinetic/0240-relaxation.svg",
+        "/schematics/everkinetic/0240-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0241",
+      "title": "Reverse Plate Curls with Weight",
+      "files": [
+        "/schematics/everkinetic/0241-relaxation.svg",
+        "/schematics/everkinetic/0241-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0242",
+      "title": "Seated Close Grip Concentration Curls with Barbell",
+      "files": [
+        "/schematics/everkinetic/0242-relaxation.svg",
+        "/schematics/everkinetic/0242-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0243",
+      "title": "Seated Bicep Curl with Dumbbell",
+      "files": [
+        "/schematics/everkinetic/0243-relaxation.svg",
+        "/schematics/everkinetic/0243-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0244",
+      "title": "Seated Inner Biceps Curl with Dumbbell",
+      "files": [
+        "/schematics/web/seated-inner-biceps-curl-with-dumbbell-1.png",
+        "/schematics/web/seated-inner-biceps-curl-with-dumbbell-2.png"
+      ]
+    },
+    {
+      "pictureId": "0245",
+      "title": "Spider Curl with Barbell",
+      "files": [
+        "/schematics/everkinetic/0245-relaxation.svg",
+        "/schematics/everkinetic/0245-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0246",
+      "title": "Standing Inner Biceps Curl with Dumbbell",
+      "files": [
+        "/schematics/everkinetic/0246-relaxation.svg",
+        "/schematics/everkinetic/0246-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0247",
+      "title": "One-arm cable curl",
+      "files": [
+        "/schematics/everkinetic/0247-relaxation.svg",
+        "/schematics/everkinetic/0247-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0248",
+      "title": "Standing One Arm Curl Over Incline Bench with Dumbbell",
+      "files": [
+        "/schematics/everkinetic/0248-relaxation.svg",
+        "/schematics/everkinetic/0248-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0249",
+      "title": "Two-Arm Preacher Curl with Dumbbell",
+      "files": [
+        "/schematics/everkinetic/0249-relaxation.svg",
+        "/schematics/everkinetic/0249-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0250",
+      "title": "Wide Grip Standing Biceps Curl with Barbell",
+      "files": [
+        "/schematics/everkinetic/0250-relaxation.svg",
+        "/schematics/everkinetic/0250-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0251",
+      "title": "Zottman Curl with Dumbbells",
+      "files": [
+        "/schematics/everkinetic/0251-relaxation.svg",
+        "/schematics/everkinetic/0251-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0252",
+      "title": "Zottman Preacher Curl with Dumbbells",
+      "files": [
+        "/schematics/everkinetic/0252-relaxation.svg",
+        "/schematics/everkinetic/0252-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0253",
+      "title": "Bicep Curl with Machine",
+      "files": [
+        "/schematics/everkinetic/0253-relaxation.svg",
+        "/schematics/everkinetic/0253-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0254",
+      "title": "One Arm Bicep Curl with Olympic Bar or Barbell",
+      "files": [
+        "/schematics/everkinetic/0254-relaxation.svg",
+        "/schematics/everkinetic/0254-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0255",
+      "title": "Biceps Curl Seated on Stability Ball with Dumbbell",
+      "files": [
+        "/schematics/everkinetic/0255-relaxation.svg",
+        "/schematics/everkinetic/0255-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0256",
+      "title": "Biceps Curl Squat with Dumbbell",
+      "files": [
+        "/schematics/everkinetic/0256-relaxation.svg",
+        "/schematics/everkinetic/0256-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0257",
+      "title": "Biceps Curl Reverse with Dumbbells",
+      "files": [
+        "/schematics/everkinetic/0257-relaxation.svg",
+        "/schematics/everkinetic/0257-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0258",
+      "title": "One Arm Bicep Concentration on Stability Ball with Dumbbell",
+      "files": [
+        "/schematics/everkinetic/0258-relaxation.svg",
+        "/schematics/everkinetic/0258-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0259",
+      "title": "Bicep Curl with Deadlift with Barbell",
+      "files": [
+        "/schematics/everkinetic/0259-relaxation.svg",
+        "/schematics/everkinetic/0259-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0260",
+      "title": "Biceps Curl with Overhead Extension using Dumbbells on Stability Ball",
+      "files": [
+        "/schematics/everkinetic/0260-relaxation.svg",
+        "/schematics/everkinetic/0260-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0261",
+      "title": "Quick Alternating Biceps Curls with Band",
+      "files": [
+        "/schematics/everkinetic/0261-relaxation.svg",
+        "/schematics/everkinetic/0261-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0262",
+      "title": "Bicep Curl Lunge with Bowling Motion",
+      "files": [
+        "/schematics/everkinetic/0262-relaxation.svg",
+        "/schematics/everkinetic/0262-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0263",
+      "title": "Bicep Curl on Stability Ball with Leg Raised",
+      "files": [
+        "/schematics/everkinetic/0263-relaxation.svg",
+        "/schematics/everkinetic/0263-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0264",
+      "title": "Lateral Lunge with Bicep Curl with Dumbbell",
+      "files": [
+        "/schematics/everkinetic/0264-relaxation.svg",
+        "/schematics/everkinetic/0264-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0265",
+      "title": "Forward Lunge with Bicep Curl using Dumbbell",
+      "files": [
+        "/schematics/everkinetic/0265-relaxation.svg",
+        "/schematics/everkinetic/0265-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0266",
+      "title": "Step Up Single Leg Balance with Bicep Curl using Dumbbells",
+      "files": [
+        "/schematics/everkinetic/0266-relaxation.svg",
+        "/schematics/everkinetic/0266-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0267",
+      "title": "Medicine Ball Biceps Curl on Stability Ball",
+      "files": [
+        "/schematics/everkinetic/0267-relaxation.svg",
+        "/schematics/everkinetic/0267-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0268",
+      "title": "Stork Stance Bicep Curl with Dumbbells",
+      "files": [
+        "/schematics/everkinetic/0268-relaxation.svg",
+        "/schematics/everkinetic/0268-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0269",
+      "title": "Biceps Curl V Sit on Dome with Dumbbells",
+      "files": [
+        "/schematics/everkinetic/0269-relaxation.svg",
+        "/schematics/everkinetic/0269-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0270",
+      "title": "Ankle Circles",
+      "files": [
+        "/schematics/everkinetic/0270-relaxation.svg",
+        "/schematics/everkinetic/0270-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0272",
+      "title": "Seated Calf Raise with Barbell",
+      "files": [
+        "/schematics/everkinetic/0272-relaxation.svg",
+        "/schematics/everkinetic/0272-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0273",
+      "title": "Calves Press on Leg Machine",
+      "files": [
+        "/schematics/everkinetic/0273-relaxation.svg",
+        "/schematics/everkinetic/0273-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0274",
+      "title": "Calf Raises with Band",
+      "files": [
+        "/schematics/everkinetic/0274-relaxation.svg",
+        "/schematics/everkinetic/0274-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0275",
+      "title": "Donkey Calf Raises",
+      "files": [
+        "/schematics/everkinetic/0275-relaxation.svg",
+        "/schematics/everkinetic/0275-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0276",
+      "title": "Seated One Leg Calf Raise with Dumbbell",
+      "files": [
+        "/schematics/everkinetic/0276-relaxation.svg",
+        "/schematics/everkinetic/0276-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0277",
+      "title": "Knee Circles",
+      "files": [
+        "/schematics/everkinetic/0277-relaxation.svg",
+        "/schematics/everkinetic/0277-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0278",
+      "title": "Rocking Standing Calf Raise with Barbell",
+      "files": [
+        "/schematics/everkinetic/0278-relaxation.svg",
+        "/schematics/everkinetic/0278-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0279",
+      "title": "Seated Calf Raise using Machine",
+      "files": [
+        "/schematics/everkinetic/0279-relaxation.svg",
+        "/schematics/everkinetic/0279-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0280",
+      "title": "Smith Machine Reverse Calf Raises",
+      "files": [
+        "/schematics/everkinetic/0280-relaxation.svg",
+        "/schematics/everkinetic/0280-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0281",
+      "title": "Standing Barbell Calf Raise",
+      "files": [
+        "/schematics/everkinetic/0281-relaxation.svg",
+        "/schematics/everkinetic/0281-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0282",
+      "title": "Standing Calf Raises using Machine",
+      "files": [
+        "/schematics/everkinetic/0282-relaxation.svg",
+        "/schematics/everkinetic/0282-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0284",
+      "title": "Air Bike",
+      "files": [
+        "/schematics/everkinetic/0284-relaxation.svg",
+        "/schematics/everkinetic/0284-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0285",
+      "title": "Ab Rollout with Barbell",
+      "files": [
+        "/schematics/everkinetic/0285-relaxation.svg",
+        "/schematics/everkinetic/0285-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0286",
+      "title": "Ab Rollout on Knees with Barbell",
+      "files": [
+        "/schematics/everkinetic/0286-relaxation.svg",
+        "/schematics/everkinetic/0286-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0287",
+      "title": "Bent Knee Hip Raise",
+      "files": [
+        "/schematics/everkinetic/0287-relaxation.svg",
+        "/schematics/everkinetic/0287-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0288",
+      "title": "Seated Ab Crunch with Cable",
+      "files": [
+        "/schematics/everkinetic/0288-relaxation.svg",
+        "/schematics/everkinetic/0288-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0289",
+      "title": "Cross Body Crunch",
+      "files": [
+        "/schematics/everkinetic/0289-relaxation.svg",
+        "/schematics/everkinetic/0289-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0290",
+      "title": "Crunches with Legs on Stability Ball",
+      "files": [
+        "/schematics/everkinetic/0290-relaxation.svg",
+        "/schematics/everkinetic/0290-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0291",
+      "title": "Crunch",
+      "files": [
+        "/schematics/everkinetic/0291-relaxation.svg",
+        "/schematics/everkinetic/0291-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0292",
+      "title": "Decline Crunch",
+      "files": [
+        "/schematics/everkinetic/0292-relaxation.svg",
+        "/schematics/everkinetic/0292-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0293",
+      "title": "Decline Oblique Crunch",
+      "files": [
+        "/schematics/everkinetic/0293-relaxation.svg",
+        "/schematics/everkinetic/0293-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0294",
+      "title": "Side Bend with Dumbbell",
+      "files": [
+        "/schematics/everkinetic/0294-relaxation.svg",
+        "/schematics/everkinetic/0294-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0295",
+      "title": "Stability Ball Abdominal Crunch",
+      "files": [
+        "/schematics/everkinetic/0295-relaxation.svg",
+        "/schematics/everkinetic/0295-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0296",
+      "title": "Exercise Ball Pull In",
+      "files": [
+        "/schematics/everkinetic/0296-relaxation.svg",
+        "/schematics/everkinetic/0296-tension.svg"
+      ]
+    },
+    {
+      "pictureId": "0298",
+      "title": "Barbell bent-over row",
+      "files": [
+        "/schematics/wger/Barbell-rear-delt-row-1.png",
+        "/schematics/wger/Barbell-rear-delt-row-2.png"
+      ]
+    },
+    {
+      "pictureId": "chest-supported-row",
+      "title": "Тяга гантелей на похилій лаві",
+      "files": [
+        "/schematics/app/chest-supported-row.png"
+      ]
+    },
+    {
+      "pictureId": "one-arm-cable-lateral",
+      "title": "Відведення однією рукою в кросовері на середню дельту",
+      "files": [
+        "/schematics/app/one-arm-cable-lateral.png"
+      ]
+    },
+    {
+      "pictureId": "one-arm-dumbbell-row",
+      "title": "Тяга однієї гантелі під нахилом",
+      "files": [
+        "/schematics/app/one-arm-dumbbell-row.png"
+      ]
+    },
+    {
+      "pictureId": "overhead-cable-rope",
+      "title": "Розгинання рук з канатом з-за голови",
+      "files": [
+        "/schematics/app/overhead-cable-rope.png"
+      ]
+    },
+    {
+      "pictureId": "reverse-pec-deck",
+      "title": "Зворотній метелик",
+      "files": [
+        "/schematics/app/reverse-pec-deck.png"
+      ]
+    },
+    {
+      "pictureId": "side-lying-lateral",
+      "title": "Відведення однією рукою лежачи",
+      "files": [
+        "/schematics/app/side-lying-lateral.png"
+      ]
+    },
+    {
+      "pictureId": "single-leg-rdl",
+      "title": "Румунська тяга на одній нозі",
+      "files": [
+        "/schematics/app/single-leg-rdl.png"
+      ]
+    }
+  ]
+}
