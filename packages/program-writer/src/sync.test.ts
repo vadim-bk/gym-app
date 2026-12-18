@@ -301,7 +301,7 @@ it("lap stops when the current lap has no record of the last Workout", async () 
   const result = await run("lap", ["--repo", repoDir], process.env);
   expect(result.status, result.stderr).toBe(1);
   expect(result.stdout + result.stderr).toContain(
-    "На Mac немає 8-го Тренування з кола 2. Відкрий застосунок на телефоні з інтернетом.",
+    "На Mac немає 8-го Тренування з кола 2. Треба відкрити застосунок на телефоні з інтернетом.",
   );
 });
 
@@ -332,7 +332,7 @@ it("lap goes on when the last Workout is logged, when told to run anyway, or whe
   const firstLap = await run("lap", ["--repo", empty], process.env);
   expect(firstLap.status).toBe(1);
   expect(firstLap.stdout + firstLap.stderr).toContain(
-    "На Mac немає 8-го Тренування з кола 1. Відкрий застосунок на телефоні з інтернетом.",
+    "На Mac немає 8-го Тренування з кола 1. Треба відкрити застосунок на телефоні з інтернетом.",
   );
 
   const repoDir = initRepo();
