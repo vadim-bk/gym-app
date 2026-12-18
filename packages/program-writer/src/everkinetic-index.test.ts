@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { expect, it } from "vitest";
-import { schematicFrames } from "../../../apps/gym/src/schematics/frames.js";
+import { CHANGED_DRAWINGS, schematicFrames } from "../../../apps/gym/src/schematics/frames.js";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 const publicRoot = path.join(repoRoot, "apps/gym/public");
@@ -371,12 +371,11 @@ it("lists every bundled schematic so the Writer can pick a drawing without scann
   expect(alsoShownFromWeb).toEqual(["0244"]);
   expect(pictures).toHaveLength(everkineticIds.size + webFiles.length / 2 + wgerFiles.length / 2 + appFiles.length - alsoShownFromWeb.length);
 
-  const framesSource = readFileSync(path.join(repoRoot, "apps/gym/src/schematics/frames.ts"), "utf8");
   for (const entry of pictures) {
     const expectedTitle = ENGLISH_TITLES[entry.pictureId] ?? APP_TITLES[entry.pictureId];
     expect(expectedTitle, entry.pictureId).toBeDefined();
     expect(entry.title, entry.pictureId).toBe(expectedTitle);
-    if (APP_TITLES[entry.pictureId] !== undefined) expect(framesSource).toContain(entry.title);
+    if (APP_TITLES[entry.pictureId] !== undefined) expect(CHANGED_DRAWINGS, entry.pictureId).toContain(entry.title);
     expect(entry.files, entry.pictureId).toEqual(shownPaths(entry.pictureId));
     for (const file of entry.files) {
       expect(file.startsWith("/schematics/"), file).toBe(true);
