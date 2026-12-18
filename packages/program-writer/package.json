@@ -8,7 +8,8 @@
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "report": "node --experimental-strip-types --import ./src/register-ts.mjs src/report-cli.ts"
   },
   "dependencies": {
     "@gym/core": "workspace:*"
