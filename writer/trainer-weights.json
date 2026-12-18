@@ -1,0 +1,218 @@
+{
+  "rows": [
+    {
+      "exerciseId": "barbell-bench-press",
+      "trainerName": "Жим штанги лежачі на горизонтальній лавці",
+      "week": 4,
+      "sets": [
+        { "role": "warm-up", "count": 1, "reps": 20, "weightKg": 20 },
+        { "role": "warm-up", "count": 1, "reps": 12, "weightKg": 40 },
+        { "role": "working", "count": 3, "reps": 10, "weightKg": 55 }
+      ]
+    },
+    {
+      "exerciseId": "lat-pulldown",
+      "trainerName": "Вертикальна тяга",
+      "week": 4,
+      "sets": [
+        { "role": "working", "count": 4, "reps": 15, "weightKg": { "min": 30, "max": 40 } }
+      ]
+    },
+    {
+      "exerciseId": "standing-cable-crossover",
+      "trainerName": "Кросовер",
+      "week": 4,
+      "sets": [
+        { "role": "working", "count": 4, "reps": 15, "weightKg": { "min": 15, "max": 20 } }
+      ]
+    },
+    {
+      "exerciseId": "seated-cable-row",
+      "trainerName": "Горизонтальна тяга нижнього блока",
+      "week": 4,
+      "sets": [
+        { "role": "working", "count": 4, "reps": 20, "weightKg": { "min": 30, "max": 35 } }
+      ]
+    },
+    {
+      "exerciseId": "standing-barbell-curl",
+      "trainerName": "Стоячи підйом на біцепс грифом",
+      "week": 4,
+      "sets": [
+        { "role": "working", "count": 4, "reps": 12, "weightKg": null }
+      ]
+    },
+    {
+      "exerciseId": "crunch",
+      "trainerName": "Прес, скручення",
+      "week": 4,
+      "sets": [
+        { "role": "working", "count": 3, "reps": 30, "weightKg": null }
+      ]
+    },
+    {
+      "exerciseId": "leg-extension",
+      "trainerName": "Розгинання в тренажері на ноги",
+      "week": 4,
+      "sets": [
+        { "role": "working", "count": 4, "reps": 15, "weightKg": { "min": 30, "max": 40 } }
+      ]
+    },
+    {
+      "exerciseId": "leg-press",
+      "trainerName": "Жим ногами",
+      "week": 4,
+      "sets": [
+        { "role": "working", "count": 4, "reps": 15, "weightKg": { "min": 50, "max": 100 } }
+      ]
+    },
+    {
+      "exerciseId": "lying-leg-curl",
+      "trainerName": "Згинання в тренажері на ноги",
+      "week": 4,
+      "sets": [
+        { "role": "working", "count": 4, "reps": 15, "weightKg": { "min": 20, "max": 35 } }
+      ]
+    },
+    {
+      "exerciseId": "hip-adduction-machine",
+      "trainerName": "Зведення в тренажері на ноги",
+      "week": 4,
+      "sets": [
+        { "role": "working", "count": 4, "reps": 20, "weightKg": { "min": 20, "max": 25 } }
+      ]
+    },
+    {
+      "exerciseId": "seated-dumbbell-shoulder-press",
+      "trainerName": "Жим сидячи гантелей на плечі",
+      "week": 4,
+      "sets": [
+        { "role": "working", "count": 2, "reps": 15, "weightKg": { "min": 8, "max": 10 } },
+        { "role": "working", "count": 2, "reps": 12, "weightKg": { "min": 12, "max": 14 } }
+      ]
+    },
+    {
+      "exerciseId": "standing-dumbbell-lateral-raise",
+      "trainerName": "Махи гантелей в сторони стоячи",
+      "week": 4,
+      "sets": [
+        { "role": "working", "count": 4, "reps": 15, "weightKg": { "min": 4, "max": 6 } }
+      ]
+    },
+    {
+      "exerciseId": "back-extension",
+      "trainerName": "Гіперекстензія",
+      "week": 4,
+      "sets": [
+        { "role": "working", "count": 4, "reps": 15, "weightKg": 5 }
+      ]
+    },
+    {
+      "exerciseId": "incline-barbell-bench-press",
+      "trainerName": "Жим лежачі штанги під нахилом",
+      "week": 4,
+      "sets": [
+        { "role": "warm-up", "count": 1, "reps": 20, "weightKg": 20 },
+        { "role": "working", "count": 2, "reps": 12, "weightKg": 35 },
+        { "role": "working", "count": 3, "reps": 10, "weightKg": { "min": 40, "max": 45 } }
+      ]
+    },
+    {
+      "exerciseId": "hammer-strength-lever-pulldown",
+      "trainerName": "Ричажна тяга вертикальна",
+      "week": 4,
+      "sets": [
+        { "role": "working", "count": 4, "reps": 12, "weightKg": { "min": 30, "max": 40 } }
+      ]
+    },
+    {
+      "exerciseId": "push-up",
+      "trainerName": "Віджимання",
+      "week": 4,
+      "sets": [
+        { "role": "working", "count": 3, "reps": 10, "weightKg": null }
+      ]
+    },
+    {
+      "exerciseId": "barbell-bent-over-row",
+      "trainerName": "Тяга в нахилі зі штангою",
+      "week": 4,
+      "sets": [
+        { "role": "working", "count": 4, "reps": 12, "weightKg": { "min": 30, "max": 45 } }
+      ]
+    },
+    {
+      "exerciseId": "overhead-cable-rope-extension",
+      "trainerName": "Розгинання в блоці з канатом стоячи із голови на тріцепс",
+      "week": 4,
+      "sets": [
+        { "role": "working", "count": 4, "reps": 15, "weightKg": { "min": 15, "max": 25 } }
+      ]
+    },
+    {
+      "exerciseId": "smith-squat",
+      "trainerName": "Присідання в сміті",
+      "week": 3,
+      "sets": [
+        { "role": "warm-up", "count": 1, "reps": 20, "weightKg": 0 },
+        { "role": "working", "count": 3, "reps": 12, "weightKg": { "min": 40, "max": 45 } }
+      ]
+    },
+    {
+      "exerciseId": "incline-dumbbell-press",
+      "trainerName": "Жим лежачі під нахилом з гантелями",
+      "week": 3,
+      "sets": [
+        { "role": "working", "count": 4, "reps": 12, "weightKg": { "min": 10, "max": 16 } }
+      ]
+    },
+    {
+      "exerciseId": "pec-deck",
+      "trainerName": "Бабочка",
+      "week": 3,
+      "sets": [
+        { "role": "working", "count": 4, "reps": 15, "weightKg": { "min": 25, "max": 30 } }
+      ]
+    },
+    {
+      "exerciseId": "standing-one-arm-overhead-dumbbell-extension",
+      "trainerName": "Стоячи розгинання однією рукою із голови на тріцепс",
+      "week": 3,
+      "sets": [
+        { "role": "working", "count": 4, "reps": 15, "weightKg": { "min": 5, "max": 8 } }
+      ]
+    },
+    {
+      "exerciseId": "assisted-pull-up",
+      "trainerName": "підтягування в гравітрроні",
+      "week": 2,
+      "sets": [
+        { "role": "working", "count": 4, "reps": 15, "weightKg": null }
+      ]
+    },
+    {
+      "exerciseId": "dips",
+      "trainerName": "Бруси",
+      "week": 2,
+      "sets": [
+        { "role": "working", "count": 4, "reps": { "min": 10, "max": 12 }, "weightKg": null }
+      ]
+    },
+    {
+      "exerciseId": "flat-dumbbell-fly",
+      "trainerName": "Розводки гантелей на горизонтальній лавці",
+      "week": 1,
+      "sets": [
+        { "role": "working", "count": 4, "reps": 12, "weightKg": { "min": 8, "max": 10 } }
+      ]
+    },
+    {
+      "exerciseId": "rope-pushdown",
+      "trainerName": "Розгинання в блоці з канатом на тріцепс",
+      "week": 1,
+      "sets": [
+        { "role": "working", "count": 4, "reps": 15, "weightKg": { "min": 15, "max": 25 } }
+      ]
+    }
+  ]
+}
