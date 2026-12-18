@@ -162,7 +162,7 @@ export function lap(options: LapOptions): number {
   });
   if (finished || options.anyway) return 0;
   process.stderr.write(
-    `На Mac немає ${program.workouts.length}-го Тренування з кола ${lapNumber}. Треба відкрити застосунок на телефоні з інтернетом.\n`,
+    `На Mac немає ${program.workouts.length}-го Тренування з кола ${lapNumber}. Відкрий застосунок на телефоні з інтернетом.\n`,
   );
   return 1;
 }
