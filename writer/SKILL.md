@@ -47,7 +47,7 @@ When he reports a change to schedule, injuries, equipment, or goal:
    - A and B open with different upper-body compounds. 11 of the 14 Exercise places in a pair go to the upper body. Legs get one Exercise of about 3 sets in each Workout. Abs get 3–4 sets at the end of one Workout.
    - A Deload is due when `deloadDue` is true in the report. The first A and B then carry `deload: true`: same weight, half the sets, reps at the bottom of the range.
    - Keep each main compound for about 2 Programs. Replace it earlier on a Stall or a knee-pain reason. Replace any Exercise that caused knee pain.
-   - Rotate 1–2 accessories per muscle, chosen from those not used recently. No swaps inside a Program.
+   - Rotate 1–2 accessories per muscle, chosen from those not used recently. An Exercise stays the same across the Workouts of one Program.
    - No supersets unless he asked for them in check-in. Drop sets: up to 2 per Workout, only on the last set of an isolation Exercise on a machine or the cable crossover.
    - Ladders are free; each set's rep range sits inside the Exercise's range.
    - Effort: compounds 2–3 reps in reserve, isolation 1–2. The last set on a machine may go to failure. No planned failure on heavy free-weight compounds.
@@ -60,9 +60,9 @@ When he reports a change to schedule, injuries, equipment, or goal:
 8. **Program review**: Present the review in Ukrainian under these six headings:
    - `Тренування A і B` — exercise by exercise, with sets, reps, weights, ladders marked (`драбинка`), and every first weight visible.
    - `Підходи за тиждень` — table of weekly fractional sets per muscle: target (`Ціль`), last Program (`Минула програма`), new Program (`Нова програма`).
-   - `Що змінилось` — what changed and why (stalls, pain swaps, accessory rotation, volume steps, Deload).
+   - `Що змінилось` — what changed and why (stalls, pain reasons, accessory rotation, volume steps, Deload).
    - `Скільки тренувань на тиждень виходило` — `workoutsPerWeek` from `writer/report.json`.
    - `Нові вправи` — each new Exercise outside the starting catalogue with its Ukrainian `hint`, drawing `pictureId` and `caption`, or `без малюнка`. He can accept or reject each before starting.
    - `Зауваження` — the soft-check `warnings` from `check`.
 
-9. **Approval & Push**: If the lifter asks for any swap or change (for example «заміни це», equal sets instead of a ladder, or rejecting a new Exercise), rewrite the Program and return to step 7 (`check`). Nothing reaches the backend until he approves. On his explicit OK, run `pnpm --filter @gym/program-writer push -- --program writer/programs/<id>.json`.
+9. **Approval & Push**: If the lifter asks for any change (for example «заміни це», equal sets instead of a ladder, or rejecting a new Exercise), rewrite the Program and return to step 7 (`check`). Nothing reaches the backend until he approves. On his explicit OK, run `pnpm --filter @gym/program-writer push -- --program writer/programs/<id>.json`.
