@@ -10,6 +10,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "report": "node --experimental-strip-types --import ./src/register-ts.mjs src/report-cli.ts",
+    "check": "node --experimental-strip-types --import ./src/register-ts.mjs src/check-cli.ts",
     "pull": "node --experimental-strip-types --import ./src/register-ts.mjs src/sync-cli.ts pull",
     "lap": "node --experimental-strip-types --import ./src/register-ts.mjs src/sync-cli.ts lap",
     "push": "node --experimental-strip-types --import ./src/register-ts.mjs src/sync-cli.ts push"
