@@ -4,7 +4,14 @@ Thumbs.db
 
 # Local scratch & agent workspace
 .scratch/
-.agents/
+.agents/*
+!.agents/skills/
+.agents/skills/*
+!.agents/skills/program-writer/
+!.agents/skills/program-writer/**
+.claude/skills/*
+!.claude/skills/program-writer/
+!.claude/skills/program-writer/**
 
 # Dependencies & build
 node_modules/
