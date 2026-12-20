@@ -239,6 +239,20 @@ it("fails reps-and-effort alone when a compound working set is under 8 reps", ()
   expect(written.failures).toEqual(["reps-and-effort"]);
 });
 
+it("passes reps-and-effort when a repsOnly compound uses 16-20 reps", () => {
+  const workouts = validWorkouts();
+  for (const item of workouts) {
+    if (item.label !== "A") continue;
+    item.prescriptions[0] = prescribe(item.id, "push-up", 3, {
+      main: true,
+      reps: { min: 16, max: 20 },
+    });
+  }
+  const written = run({ program: program(workouts) });
+  expect(written.failures).toEqual([]);
+  expect(written.warnings).toEqual([]);
+});
+
 it("fails sets-per-exercise alone when a compound has 5 working sets", () => {
   const workouts = validWorkouts();
   workouts[0]!.prescriptions[0] = prescribe("a1", "barbell-bench-press", 5, { main: true });
@@ -326,10 +340,10 @@ it("warns volume-target without failing when legs weekly sets sit outside 4-6", 
     );
     if (legs) legs.setGroups = [working(4, compoundReps, compoundRir)];
   }
-  const plan = program(workouts);
-  const baseline = run({ program: plan });
+  const next = program(workouts);
+  const baseline = run({ program: next });
   const written = run({
-    program: plan,
+    program: next,
     report: matchingReport(baseline.setsPerMuscle),
   });
   expect(written.failures).toEqual([]);

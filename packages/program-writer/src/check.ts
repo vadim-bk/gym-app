@@ -182,8 +182,8 @@ function repsOutside(exercise: Exercise, reps: Quantity): boolean {
   if (reps === null) return true;
   const bounds = repBounds(reps);
   if (bounds.some((value) => value < 8)) return true;
-  if (exercise.kind === "compound") return bounds.some((value) => value < 8 || value > 15);
-  if (exercise.repsOnly) return bounds.some((value) => value < 8 || value > 20);
+  if (exercise.repsOnly) return bounds.some((value) => value > 20);
+  if (exercise.kind === "compound") return bounds.some((value) => value > 15);
   return bounds.some((value) => value < 12 || value > 20);
 }
 
