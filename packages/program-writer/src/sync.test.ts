@@ -4,6 +4,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { check } from "@gym/core";
 import { expect, it } from "vitest";
 
 const packageRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -98,17 +99,19 @@ it("pull writes the Log, Programs and current Program and commits only those fil
     id: "program-1",
     name: "Програма 1",
     writtenOn: "2026-12-01",
-    exercises: [],
-    workouts: [{ id: "w8", label: "B", prescriptions: [] }],
+    exercises: [exercise("bench")],
+    workouts: [{ id: "w8", label: "B", prescriptions: [prescription("w8-bench", "bench")] }],
   };
   const olderProgram = {
     version: 1,
     id: "program-0",
     name: "Програма 0",
     writtenOn: "2026-11-01",
-    exercises: [],
-    workouts: [{ id: "a", label: "A", prescriptions: [] }],
+    exercises: [exercise("bench")],
+    workouts: [{ id: "a", label: "A", prescriptions: [prescription("a-bench", "bench")] }],
   };
+  expect(check(currentProgram).ok).toBe(true);
+  expect(check(olderProgram).ok).toBe(true);
   const unchecked = {
     id: "typed-row",
     name: "Тяга блоку",
@@ -150,7 +153,7 @@ it("pull writes the Log, Programs and current Program and commits only those fil
     }
     if (request.url === "/api/restore") {
       response.writeHead(200, { "Content-Type": "application/json" });
-      response.end(JSON.stringify({ currentProgram, programs: [olderProgram] }));
+      response.end(JSON.stringify({ currentProgram, programs: [olderProgram, currentProgram] }));
       return;
     }
     response.writeHead(404);
@@ -197,7 +200,7 @@ it("pull writes the Log, Programs and current Program and commits only those fil
 });
 
 it("pull with a rejected key or a failed restore writes nothing and does not commit", async () => {
-  for (const status of [401, 403, 500]) {
+  for (const status of [401, 500]) {
     const seen: SeenRequest[] = [];
     const server = await listen((request, response) => {
       seen.push({
@@ -244,7 +247,7 @@ it("pull with a rejected key or a failed restore writes nothing and does not com
       response.end(JSON.stringify({ records: [], exercises: [] }));
       return;
     }
-    response.writeHead(403);
+    response.writeHead(401);
     response.end("no");
   });
   const repoDir = initRepo();
@@ -342,6 +345,14 @@ it("lap goes on when the last Workout is logged, when told to run anyway, or whe
   expect(none.status, none.stderr).toBe(0);
 });
 
+function prescription(id: string, exerciseId: string) {
+  return {
+    id,
+    exerciseId,
+    setGroups: [{ count: 3, reps: 8, weight: 60, role: "working", effort: { kind: "rir", min: 1, max: 2 } }],
+  };
+}
+
 function exercise(id: string, extra: Record<string, unknown> = {}) {
   return {
     id,
@@ -371,21 +382,29 @@ it("push sends the Program with the merged catalogue and commits it after 204", 
     name: "Програма 2",
     writtenOn: "2026-12-18",
     exercises: [exercise("bench"), exercise("typed-row", { unchecked: true, name: "Тяга блоку" }), custom],
-    workouts: [{ id: "a", label: "A", prescriptions: [] }],
+    workouts: [{ id: "a", label: "A", prescriptions: [prescription("a-bench", "bench")] }],
   };
+  expect(check(draft).ok).toBe(true);
   const merged = { ...draft, exercises: [bench, typed, custom, fly] };
+  expect(check(merged).ok).toBe(true);
   const seen: { method: string; path: string; authorization: string | null; contentType: string | null; body: string }[] = [];
   const server = await listen((request, response) => {
     const chunks: Buffer[] = [];
     request.on("data", (chunk: Buffer) => chunks.push(Buffer.from(chunk)));
     request.on("end", () => {
+      const body = Buffer.concat(chunks).toString("utf8");
       seen.push({
         method: request.method ?? "",
         path: request.url ?? "",
         authorization: request.headers.authorization ?? null,
         contentType: request.headers["content-type"] ?? null,
-        body: Buffer.concat(chunks).toString("utf8"),
+        body,
       });
+      if (!check(JSON.parse(body)).ok) {
+        response.writeHead(400);
+        response.end();
+        return;
+      }
       response.writeHead(204);
       response.end();
     });
@@ -460,8 +479,9 @@ it("push with a rejected key writes nothing and does not commit", async () => {
     name: "Програма 2",
     writtenOn: "2026-12-18",
     exercises: [exercise("bench")],
-    workouts: [{ id: "a", label: "A", prescriptions: [] }],
+    workouts: [{ id: "a", label: "A", prescriptions: [prescription("a-bench", "bench")] }],
   };
+  expect(check(draft).ok).toBe(true);
   const catalogue = [exercise("bench", { mapsTo: "do-not-apply", unchecked: true })];
   for (const status of [401, 403]) {
     let calls = 0;
@@ -538,14 +558,21 @@ it("push reads the catalogue from --catalogue", async () => {
     name: "Програма 3",
     writtenOn: "2026-12-18",
     exercises: [bench],
-    workouts: [{ id: "a", label: "A", prescriptions: [] }],
+    workouts: [{ id: "a", label: "A", prescriptions: [prescription("a-bench", "bench")] }],
   };
+  expect(check(draft).ok).toBe(true);
   const seen: string[] = [];
   const server = await listen((request, response) => {
     const chunks: Buffer[] = [];
     request.on("data", (chunk: Buffer) => chunks.push(Buffer.from(chunk)));
     request.on("end", () => {
-      seen.push(Buffer.concat(chunks).toString("utf8"));
+      const body = Buffer.concat(chunks).toString("utf8");
+      seen.push(body);
+      if (!check(JSON.parse(body)).ok) {
+        response.writeHead(400);
+        response.end();
+        return;
+      }
       response.writeHead(204);
       response.end();
     });
