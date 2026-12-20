@@ -268,11 +268,14 @@ function deloadVolumeFail(program: ProgramDocument): boolean {
     if (!workout?.deload) continue;
     const normal = followingNormal(program, index, workout.label);
     if (!normal) return true;
-    if (workoutWorkingSets(workout) !== Math.round(workoutWorkingSets(normal) / 2)) return true;
     const normalByExercise = new Map<string, number>();
+    let expectedWorkingSets = 0;
     for (const prescription of normal.prescriptions) {
-      normalByExercise.set(prescription.exerciseId, workingSets(prescription));
+      const sets = workingSets(prescription);
+      normalByExercise.set(prescription.exerciseId, sets);
+      expectedWorkingSets += Math.max(1, Math.round(sets / 2));
     }
+    if (workoutWorkingSets(workout) !== expectedWorkingSets) return true;
     for (const prescription of workout.prescriptions) {
       const normalSets = normalByExercise.get(prescription.exerciseId);
       if (normalSets === undefined) return true;

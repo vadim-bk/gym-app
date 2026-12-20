@@ -282,6 +282,23 @@ it("fails movement-patterns alone when the first A and B omit a hip hinge", () =
   expect(written.failures).toEqual(["movement-patterns"]);
 });
 
+it("passes deload-volume when a 3-set Program halves each Prescription to 2 working sets", () => {
+  const workouts = [
+    workoutA("a1", 3, true),
+    workoutB("b1", 3, true),
+    workoutA("a2", 3),
+    workoutB("b2", 3),
+    workoutA("a3", 3),
+    workoutB("b3", 3),
+    workoutA("a4", 3),
+    workoutB("b4", 3),
+  ];
+  const written = run({ program: program(workouts) });
+  expect(written.failures).toEqual([]);
+  expect(written.warnings).toEqual([]);
+  expect(workouts[0]!.prescriptions.every((prescription) => prescription.setGroups[0]?.count === 2)).toBe(true);
+});
+
 it("skips set-count checks on a Deload pair and checks deload-volume against Workouts 3 and 4", () => {
   const workouts = [
     workoutA("a1", 2, true),
